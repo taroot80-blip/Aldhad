@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>تحدّي س&amp;ج - حيدر الهزيم</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
+    <link rel="manifest" href="manifest-alsad.json">
+    <link rel="apple-touch-icon" href="assets/icons/alsad-apple-touch.png">
+    <meta name="theme-color" content="#F1E6CF">
+    <link rel="stylesheet" href="assets/tailwind.css">
+    <link href="assets/cairo.css" rel="stylesheet">
+    <link href="assets/theme.css" rel="stylesheet">
+    <script src="assets/confetti.min.js"></script>
+    <link rel="stylesheet" href="assets/play/play.css">
+    <!-- ============================================================
+         🪔 القادمُ من المدرسةِ يلبس «مكتبةَ القنديل» قبل أوّلِ رسم
+         (مراجعةُ المالك ٢٠٢٦-٠٩-١٨: «أرى لعبةَ س&ج كأنّها كيانٌ مستقلٌّ
+         في وسطِ منصّةٍ مسبوكةٍ بقوّة»)
+         ============================================================
+         اللوحُ صفحةٌ مشتركةٌ بين الأكاديميةِ والمدرسة، وكان يُرسَم بقشرةِ
+         الأكاديمية (Cairo · النيليّ) لكليهما. و`alsad-theme.css` تعيد
+         تعريفَ رموزِ الأكاديمية (--vellum · --royal · --gold …) على
+         `[data-skin="madrasa"]`، فيكفي أن يُوسَم الجذرُ وتُحمَّل القشرةُ
+         **قبل أن يُرسَم شيء** — لا بعد تحميلِ play.js فتومض الأكاديميةُ
+         ثمّ تتبدّل. وعقدُ الاختيارِ (`frsan-selection`) يحمل المصدرَ. -->
+    <script>
+    (function () {
+        try {
+            var s = JSON.parse(sessionStorage.getItem('frsan-selection') || 'null');
+            if (!s || s.source !== 'madrasa') return;
+            document.documentElement.setAttribute('data-skin', 'madrasa');
+            document.title = 'تحدّي س&ج — دار الصاد';
+            ['assets/deck-fonts.css', 'alsad/assets/alsad-theme.css'].forEach(function (h) {
+                var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l);
+            });
+            var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#F1E6CF');
+        } catch (e) {}
+    })();
+    </script>
+</head>
+<body>
+    <div id="world-transition" class="world-transition"></div>
+    <div id="screen-flash" class="flash-overlay"></div>
+
+    <!-- ============================================================
+         شريطُ الأدوات السفليّ (مراجعة المالك ٢٠٢٦-٠٩)
+         ============================================================
+         كانت ثلاثةُ أزرارٍ عائمةً في ثلاثة مواضع: البيتُ يسارًا، وملءُ
+         الشاشة يمينًا، والملاحظاتُ فوقه — فيحجب الأعلى ركنَ اللوح.
+         فصارت **سطرًا واحدًا في الأسفل**، متمركزًا، بأرضيةٍ خفيفةٍ
+         تفصله عن اللوح، ولا يحجب خانةً: اللوحُ يترك له مكانًا أسفلَه
+         (`--toolbar-h`)، ومعه هامشُ الشاشة الآمن (safe-area) للجوّال. -->
+    <div id="util-bar" class="fixed inset-x-0 z-[9999] flex justify-center items-center gap-[2vw] pointer-events-none"
+         style="bottom:calc(1.2vh + env(safe-area-inset-bottom))">
+      <a href="alsad-qal3a.html#tool/duel" onclick="event.preventDefault(); leaveToHome();" title="العودة للمنصة"
+         class="util-btn pointer-events-auto bg-slate-800/80 backdrop-blur border-2 border-indigo-500 p-[1.1vh] rounded-full text-white shadow-[0_0_2vh_rgba(99,102,241,0.6)] flex justify-center items-center"
+         style="text-decoration:none">
+        <span class="w-[3.2vh] h-[3.2vh] flex items-center justify-center text-[2.6vh] leading-none">🏠</span>
+      </a>
+      <button onclick="openFeedbackModal()" title="أرسل ملاحظة أو اقتراحًا"
+         class="util-btn pointer-events-auto bg-slate-800/80 backdrop-blur border-2 border-indigo-500 p-[1.1vh] rounded-full text-white shadow-[0_0_2vh_rgba(99,102,241,0.6)] flex justify-center items-center">
+        <span class="w-[3.2vh] h-[3.2vh] flex items-center justify-center text-[2.6vh] leading-none">📩</span>
+      </button>
+      <button onclick="toggleFullscreen()" title="ملء الشاشة"
+         class="util-btn pointer-events-auto bg-slate-800/80 backdrop-blur border-2 border-indigo-500 p-[1.1vh] rounded-full text-white shadow-[0_0_2vh_rgba(99,102,241,0.6)] flex justify-center items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-[3.2vh] h-[3.2vh]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+      </button>
+    </div>
+
+    <!-- ===== شاشة إعداد الفرق (الوضع الجماعي) ===== -->
+    <div id="setup-portal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/80 backdrop-blur-xl transition-opacity duration-500 hidden opacity-0">
+        <div class="bg-white border-2 rounded-[3vh] animate-pop relative w-[96vw] max-w-[1000px] max-h-[96vh] overflow-y-auto scrollable p-[3vh] text-center" style="border-color:var(--line);box-shadow:0 0 5vh rgba(var(--shadow-rgb),.15)">
+            <h1 class="tv-text-3xl font-black m-0" style="color:var(--gold-deep);text-shadow:0 0 2vh rgba(184,134,11,.3)">🕯️ استعدّ لدخول التحدي</h1>
+            <p id="setup-subtitle" class="text-slate-600 tv-text-md font-bold mt-[1vh] mb-[2vh]"></p>
+
+            <!-- إعدادات الجولة: عدد الفرق وزمن الإجابة -->
+            <div class="flex flex-col md:flex-row gap-[1.5vh] justify-center items-center mb-[2vh]">
+                <div class="bg-slate-50 rounded-[1.5vh] border border-slate-200 p-[1vh] flex items-center gap-[1vh]">
+                    <span class="text-slate-600 tv-text-sm font-bold">👥 عدد الفرق:</span>
+                    <div id="teams-count-seg" class="flex rounded-[1.5vh] overflow-hidden border border-slate-300">
+                        <button class="pick-btn tv-text-md font-bold on" data-n="2">٢</button>
+                        <button class="pick-btn tv-text-md font-bold" data-n="3">٣</button>
+                        <button class="pick-btn tv-text-md font-bold" data-n="4">٤</button>
+                    </div>
+                </div>
+                <div class="bg-slate-50 rounded-[1.5vh] border border-slate-200 p-[1vh] flex items-center gap-[1vh]">
+                    <span class="text-slate-600 tv-text-sm font-bold">⏳ زمن الإجابة:</span>
+                    <div id="timer-seg" class="flex rounded-[1.5vh] overflow-hidden border border-slate-300">
+                        <button class="pick-btn tv-text-md font-bold" data-t="30">٣٠ث</button>
+                        <button class="pick-btn tv-text-md font-bold on" data-t="40">٤٠ث</button>
+                        <button class="pick-btn tv-text-md font-bold" data-t="60">٦٠ث</button>
+                        <button class="pick-btn tv-text-md font-bold" data-t="90">٩٠ث</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-[1.5vh] justify-center mb-[2vh]">
+                <div id="team1-wrap" class="flex-1 bg-rose-50 p-[1.5vh] rounded-[2vh] border border-rose-300">
+                    <label id="team1-label" class="block text-rose-600 font-black mb-[.5vh] tv-text-md">⚔️ الفرقة الأولى</label>
+                    <input id="team1-input" class="w-full text-center tv-text-lg p-[1vh] rounded-[1.5vh] bg-white text-slate-900 outline-none border-2 border-rose-200 focus:border-rose-500" placeholder="الفرقة الأولى">
+                </div>
+                <div id="team2-wrap" class="flex-1 bg-cyan-50 p-[1.5vh] rounded-[2vh] border border-cyan-300">
+                    <label id="team2-label" class="block text-cyan-700 font-black mb-[.5vh] tv-text-md">⚔️ الفرقة الثانية</label>
+                    <input id="team2-input" class="w-full text-center tv-text-lg p-[1vh] rounded-[1.5vh] bg-white text-slate-900 outline-none border-2 border-cyan-200 focus:border-cyan-500" placeholder="الفرقة الثانية">
+                </div>
+                <div id="team3-wrap" class="flex-1 bg-emerald-50 p-[1.5vh] rounded-[2vh] border border-emerald-300">
+                    <label id="team3-label" class="block text-emerald-700 font-black mb-[.5vh] tv-text-md">⚔️ الفرقة الثالثة</label>
+                    <input id="team3-input" class="w-full text-center tv-text-lg p-[1vh] rounded-[1.5vh] bg-white text-slate-900 outline-none border-2 border-emerald-200 focus:border-emerald-500" placeholder="الفرقة الثالثة">
+                </div>
+                <div id="team4-wrap" class="flex-1 bg-amber-50 p-[1.5vh] rounded-[2vh] border" style="display:none;border-color:#fcd34d">
+                    <label id="team4-label" class="block text-amber-700 font-black mb-[.5vh] tv-text-md">⚔️ الفرقة الرابعة</label>
+                    <input id="team4-input" class="w-full text-center tv-text-lg p-[1vh] rounded-[1.5vh] bg-white text-slate-900 outline-none border-2 border-amber-200" placeholder="الفرقة الرابعة">
+                </div>
+            </div>
+            <button onclick="startGame()" class="w-2/3 text-white font-black tv-text-2xl py-[1.3vh] rounded-[2vh] border-2 animate-pulse" style="background:linear-gradient(180deg,var(--royal-bright),var(--royal));border-color:var(--royal);box-shadow:0 0 3vh rgba(54,46,140,.45)">🕯️ افتح الباب!</button>
+        </div>
+    </div>
+
+    <!-- ===== التطبيق ===== -->
+    <div id="game-app" class="hidden">
+        <header class="flex-shrink-0 flex flex-col gap-[1vh] w-full z-10 pb-[1vh] pt-[1vh]">
+            <div class="flex justify-between items-center w-full px-[1vw]">
+                <div class="flex-1 text-right">
+                    <span id="turn-indicator" class="inline-block bg-indigo-900/80 text-indigo-200 tv-text-md font-bold px-[2vh] py-[.5vh] rounded-full border-2 border-indigo-500 whitespace-nowrap">
+                        <span id="turn-label"></span>
+                    </span>
+                </div>
+                <div class="flex-1 text-center">
+                    <span id="board-title" class="tv-text-md font-black text-slate-600"></span>
+                </div>
+                <div class="flex-1 text-left flex justify-end gap-[1vw]">
+                    <button id="global-undo-btn" onclick="undoLast()" class="hidden bg-amber-600/90 hover:bg-amber-500 text-white border-2 border-amber-400 tv-text-md font-bold px-[2vh] py-[.5vh] rounded-full whitespace-nowrap">🔙 تراجع</button>
+                    <button onclick="promptEndGame()" class="tv-text-md font-bold px-[2vh] py-[.5vh] rounded-full whitespace-nowrap border-2" style="background:#1e293b;color:#fff;border-color:#64748b">إنهاء 🏁</button>
+                </div>
+            </div>
+            <div id="teams-row" class="flex justify-center gap-[1.5vw] w-full px-[2vw]">
+                <div id="team1-box" class="score-box flex-1 p-[1vh] text-center border-b-[.8vh] border-rose-500 flex flex-col justify-center">
+                    <div id="team1-display" class="text-slate-700 tv-text-md font-black truncate">الفرقة الأولى</div>
+                    <div class="tv-text-3xl font-black text-rose-600 leading-none" id="score-1">٠</div>
+                    <div class="tv-text-md leading-none" id="hearts-1">❤️❤️❤️</div>
+                </div>
+                <div id="team2-box" class="score-box flex-1 p-[1vh] text-center border-b-[.8vh] border-cyan-500 flex flex-col justify-center">
+                    <div id="team2-display" class="text-slate-700 tv-text-md font-black truncate">الفرقة الثانية</div>
+                    <div class="tv-text-3xl font-black text-cyan-600 leading-none" id="score-2">٠</div>
+                    <div class="tv-text-md leading-none" id="hearts-2">❤️❤️❤️</div>
+                </div>
+                <div id="team3-box" class="score-box flex-1 p-[1vh] text-center border-b-[.8vh] border-emerald-500 flex flex-col justify-center">
+                    <div id="team3-display" class="text-slate-700 tv-text-md font-black truncate">الفرقة الثالثة</div>
+                    <div class="tv-text-3xl font-black text-emerald-600 leading-none" id="score-3">٠</div>
+                    <div class="tv-text-md leading-none" id="hearts-3">❤️❤️❤️</div>
+                </div>
+                <div id="team4-box" class="score-box flex-1 p-[1vh] text-center border-b-[.8vh] border-amber-500 flex-col justify-center" style="display:none">
+                    <div id="team4-display" class="text-slate-700 tv-text-md font-black truncate">الفرقة الرابعة</div>
+                    <div class="tv-text-3xl font-black text-amber-600 leading-none" id="score-4">٠</div>
+                    <div class="tv-text-md leading-none" id="hearts-4">❤️❤️❤️</div>
+                </div>
+            </div>
+            <!-- شريط الوضع الفردي -->
+            <div id="solo-row" class="hidden justify-center gap-[1.5vw] w-full px-[2vw]">
+                <div class="score-box flex-1 p-[1vh] text-center border-b-[.8vh] border-amber-500 flex flex-col justify-center">
+                    <div class="text-slate-700 tv-text-md font-black">✨ النقاط</div>
+                    <div class="tv-text-3xl font-black text-amber-600 leading-none" id="solo-score">0</div>
+                </div>
+                <div class="score-box flex-1 p-[1vh] text-center border-b-[.8vh] border-rose-500 flex flex-col justify-center">
+                    <div class="text-slate-700 tv-text-md font-black">القلوب</div>
+                    <div class="tv-text-lg font-black leading-none" id="solo-hearts">❤️❤️❤️</div>
+                </div>
+                <div class="score-box flex-1 p-[1vh] text-center border-b-[.8vh] border-emerald-500 flex flex-col justify-center">
+                    <div class="text-slate-700 tv-text-md font-black">✅ أعرفها</div>
+                    <div class="tv-text-3xl font-black text-emerald-600 leading-none" id="solo-known">0</div>
+                </div>
+                <div class="score-box flex-1 p-[1vh] text-center border-b-[.8vh] border-amber-500 flex flex-col justify-center">
+                    <div class="text-slate-700 tv-text-md font-black">↻ أراجعها</div>
+                    <div class="tv-text-3xl font-black text-amber-600 leading-none" id="solo-review">0</div>
+                </div>
+                <div class="score-box flex-1 p-[1vh] text-center border-b-[.8vh] border-indigo-500 flex flex-col justify-center">
+                    <div class="text-slate-700 tv-text-md font-black">📋 المتبقي</div>
+                    <div class="tv-text-3xl font-black text-indigo-600 leading-none" id="solo-left">0</div>
+                </div>
+            </div>
+        </header>
+
+        <div id="game-board" class="flex-1 min-h-0 w-full z-10 grid gap-[1vw] px-[1vw]" style="padding-bottom:calc(8vh + env(safe-area-inset-bottom))"></div>
+    </div>
+
+    <!-- ===== نافذة السؤال ===== -->
+    <div id="question-modal" class="fixed inset-0 modal-overlay z-[100] flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white border-[.5vh] border-indigo-300 rounded-[3vh] shadow-[0_0_5vh_rgba(99,102,241,0.15)] relative w-[96vw] max-w-[1200px] h-[96vh] flex flex-col p-[2vh]">
+            <button onclick="cancelQuestion()" class="absolute top-[1.5vh] left-[1.5vh] text-slate-400 hover:text-slate-900 tv-text-2xl font-black z-50" title="إلغاء">&times;</button>
+            <!-- زر الملاحظات 📩: موضع صريح أعلى اليسار (بجوار زر الإغلاق) بعيدًا عن
+                 مؤقّت الوقت أعلى اليمين — كان يعتمد على صنف Tailwind يسقط في RTL
+                 فيلتصق باليمين ويحجب المؤقّت؛ التثبيت هنا بأنماط مباشرة يمنع ذلك. -->
+            <div id="question-feedback-mount" style="position:absolute;top:1.5vh;left:5vh;right:auto;z-index:50"></div>
+            <div class="text-center relative flex-shrink-0">
+                <span id="modal-category" class="text-indigo-600 font-black tv-text-md block"></span>
+                <div id="modal-turn-status" class="bg-indigo-900/60 border-2 border-indigo-500 text-indigo-100 py-[.4vh] px-[1.6vh] rounded-full inline-block my-[.6vh] tv-text-sm font-bold"></div>
+                <div id="timer-container" class="absolute right-[1vh] top-0 w-[8vh] h-[8vh]">
+                    <div id="timer-ring" class="w-full h-full rounded-full flex items-center justify-center" style="background:conic-gradient(var(--gold) 0deg, var(--line) 0deg); box-shadow:0 0 1.5vh rgba(var(--shadow-rgb),.2)">
+                        <div class="rounded-full flex items-center justify-center" style="width:82%;height:82%;background:var(--vellum-card)">
+                            <span id="timer-text" class="tv-text-2xl font-black" style="color:var(--ink)">40</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="question-wrap" class="flex-shrink-0 flex flex-col items-center justify-center min-h-[10vh] mt-[1vh]">
+                <h2 id="modal-question" class="tv-text-2xl font-black text-slate-900 leading-tight m-0 text-center"></h2>
+                <div id="hint-container" class="mt-[1vh] w-full flex justify-center">
+                    <button id="btn-get-hint" onclick="useHint()" class="bg-amber-600/80 hover:bg-amber-500 border border-amber-400 text-white font-bold py-[.4vh] px-[1.6vh] rounded-full tv-text-sm shadow-[0_0_1vh_rgba(245,158,11,0.5)] animate-pulse">📜 استعن بالمخطوطة (يُضعف الضياء ٥٠٪)</button>
+                    <div id="hint-text-display" class="hidden bg-amber-900/80 border-2 border-amber-500 text-amber-200 py-[.7vh] px-[2.2vh] rounded-[1.5vh] tv-text-sm font-bold">التلميح: <span id="modal-hint-content" class="text-white"></span></div>
+                </div>
+            </div>
+            <!-- خيارات الاختيار من متعدد (تظهر فقط للأسئلة التي تحمل opts) -->
+            <div id="mc-options" class="hidden min-h-0 scrollable grid gap-[1vh] my-[1vh] w-full max-w-[900px] mx-auto"></div>
+            <div id="answer-section" class="hidden flex-1 min-h-0 flex flex-col justify-center my-[1vh]">
+                <div class="bg-emerald-50 border-2 border-emerald-300 rounded-[2vh] p-[2vh] text-center h-full flex flex-col">
+                    <!-- سطر «الإجابة» يظهر فقط للأسئلة بلا خيارات (كشف فقط)؛ أما أسئلة
+                         الاختيار من متعدد فالجواب الصحيح مُضاء بالذهبي أصلًا فلا داعي لتكراره. -->
+                    <!-- 📖 لوحةُ القراءة: حكمُ المعلّمِ لا تصحيحُ الآلة -->
+                    <div id="qiraa-note" class="qr-note flex-shrink-0" style="display:none">
+                        <div class="qr-note-t">📖 يقرأُ قائدُ الفريقِ المقطعَ جهرًا</div>
+                        <div class="qr-note-d">فإنْ أتقنَ القراءةَ <b>كسبَ السؤال</b> — امنحْه نقاطَه. وإنْ أخطأَ <b>خسِرَه</b> — أغلقْ بلا نقاط.</div>
+                    </div>
+                    <h3 id="answer-heading" class="tv-text-xl font-black text-emerald-700 mb-[1vh] flex-shrink-0">الإجابة: <span id="modal-answer" class="text-slate-900"></span></h3>
+                    <!-- 📗🤖✏️ مصدرُ الجوابِ صريحًا (أمرُ المالك ٢٠٢٦-٠٩-١٨): من مفتاحِ
+                         الوزارة، أو من صياغتِنا، أو جوابُ المعلّمِ بعدَ تحريرِه. -->
+                    <div id="answer-origin" class="ans-origin flex-shrink-0" style="display:none"></div>
+                    <!-- التمرير على الحاوية وحدها، لا داخل كل لوحة.
+                         كانت كلٌّ من اللوحتين صندوقًا مستقلًّا بارتفاعٍ متساوٍ
+                         (flex-1) وoverflow خاصّ به، فإذا ضاقت الشاشة صار كلُّ
+                         صندوقٍ نافذةً بارتفاع سطرين يُقتطع فيها الشرحُ ويختفي
+                         عنوانه — يبدو للعين نصًّا متراكبًا مقطوعًا (خللٌ صوّره
+                         المالك على iPad وiPhone). الآن تأخذ كلُّ لوحةٍ ارتفاعها
+                         الطبيعي، والتمريرُ واحدٌ لهما معًا فلا يُقتطع سطر. -->
+                    <div id="answer-panels" class="flex flex-col md:flex-row gap-[1.5vh] flex-1 min-h-0 text-right scrollable">
+                        <div id="explanation-panel" class="flex-1 md:min-h-0 bg-indigo-50 rounded-[1.5vh] p-[2vh] border-r-[.8vh] border-indigo-400">
+                            <h4 class="tv-text-sm font-black text-indigo-700 mb-[.4vh]">✨ ضياء المعرفة:</h4>
+                            <p id="modal-explanation" class="tv-text-xl text-slate-800 leading-relaxed font-bold"></p>
+                        </div>
+                        <div id="effect-panel" class="flex-1 md:min-h-0 bg-amber-50 rounded-[1.5vh] p-[2vh] border-r-[.8vh] border-amber-400">
+                            <h4 class="tv-text-sm font-black text-amber-700 mb-[.4vh]">✨ الأثر البلاغي:</h4>
+                            <p id="modal-effect" class="tv-text-xl text-amber-800 leading-relaxed font-bold"></p>
+                        </div>
+                    </div>
+                    <!-- م٥: إشارة المصدر الموجزة بعد الجواب (نص البرومبت) — كتابُ
+                         الميدان المعتمد من سجل الأراضي (land.book)، لا عزوٌ لسؤالٍ
+                         بعينه لأن البنوك لا تحمله (الأمانة: لا يُدَّعى ما ليس مقيَّدًا).
+                         والصفحةُ والنصُّ والخلافات في القلعة، لا هنا. -->
+                    <div id="modal-source" class="tv-text-sm font-bold text-slate-500 mt-[1vh] flex-shrink-0" style="display:none"></div>
+                    <!-- ✏️ تحريرُ الجوابِ — لحسابِ المديرِ وحدَه، ويُسقِط وسمَ 🤖 -->
+                    <div id="owner-edit" class="oe-wrap flex-shrink-0" style="display:none">
+                        <div class="oe-bar">
+                            <button type="button" id="btn-owner-edit" class="oe-btn">✏️ حرِّرِ الجواب</button>
+                            <button type="button" id="btn-owner-reset" class="oe-btn oe-btn-ghost" style="display:none">↩︎ ردُّ الأصل</button>
+                        </div>
+                        <!-- ⚑ نافذةٌ عائمةٌ لا صندوقٌ في ذيلِ اللوحة: شريطُ أزرارِ اللعبِ
+                             مثبَّتٌ في الأسفلِ فكان يحجب زرَّ الحفظِ (قِيسَ في متصفّح). -->
+                        <div id="owner-edit-box" class="oe-box hidden">
+                            <div class="oe-card">
+                                <div class="oe-title">✏️ تحريرُ الجوابِ — لحسابِ المدير</div>
+                                <label class="oe-lbl" for="oe-a">الجواب</label>
+                                <textarea id="oe-a" class="oe-ta" rows="2"></textarea>
+                                <label class="oe-lbl" for="oe-exp">الشرح</label>
+                                <textarea id="oe-exp" class="oe-ta" rows="4"></textarea>
+                                <div class="oe-bar">
+                                    <button type="button" id="oe-save" class="oe-btn oe-btn-gold">💾 احفظْ</button>
+                                    <button type="button" id="oe-cancel" class="oe-btn oe-btn-ghost">إلغاء</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- أزرار الوضع الجماعي -->
+            <div id="group-controls" class="mt-auto flex-shrink-0 bg-slate-50 p-[1.5vh] rounded-[2vh] border border-slate-200">
+                <div id="award-container" class="flex gap-[1vw] w-full mb-[1vh]">
+                    <button id="award-1" onclick="awardPoints(1)" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-black py-[1vh] rounded-[1.5vh] tv-text-md border border-rose-400 truncate px-[1vh]">✨ <span id="btn-team1-name">الأولى</span></button>
+                    <button id="award-2" onclick="awardPoints(2)" class="flex-1 bg-cyan-600 hover:bg-cyan-500 text-white font-black py-[1vh] rounded-[1.5vh] tv-text-md border border-cyan-400 truncate px-[1vh]">✨ <span id="btn-team2-name">الثانية</span></button>
+                    <button id="award-3" onclick="awardPoints(3)" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-black py-[1vh] rounded-[1.5vh] tv-text-md border border-emerald-400 truncate px-[1vh]">✨ <span id="btn-team3-name">الثالثة</span></button>
+                    <button id="award-4" onclick="awardPoints(4)" class="flex-1 bg-amber-600 hover:bg-amber-500 text-white font-black py-[1vh] rounded-[1.5vh] tv-text-md border border-amber-400 truncate px-[1vh]" style="display:none">✨ <span id="btn-team4-name">الرابعة</span></button>
+                </div>
+                <div class="flex gap-[1vw] w-full">
+                    <button id="btn-skip-turn" onclick="skipTurn()" class="flex-1 bg-orange-600 hover:bg-orange-500 text-white font-black py-[1vh] rounded-[1.5vh] tv-text-lg border border-orange-400">⏩ تحويل الدور</button>
+                    <button id="btn-show-answer" onclick="revealAnswer()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-black py-[1vh] rounded-[1.5vh] tv-text-lg border border-indigo-400">👀 كشف الإجابة</button>
+                    <button onclick="closeNoPoints()" class="flex-[.8] bg-slate-700 hover:bg-red-600 text-white font-black py-[1vh] rounded-[1.5vh] tv-text-md border border-slate-500">إغلاق ❌</button>
+                </div>
+            </div>
+            <!-- أزرار الوضع الفردي -->
+            <div id="solo-controls" class="hidden mt-auto flex-shrink-0 bg-slate-50 p-[1.5vh] rounded-[2vh] border border-slate-200">
+                <button id="solo-reveal-btn" onclick="revealAnswer()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black py-[1.2vh] rounded-[1.5vh] tv-text-xl border border-indigo-400">👀 أظهر الإجابة</button>
+                <div id="solo-assess" class="hidden gap-[1vw] w-full mt-[1vh]" style="display:none">
+                    <button onclick="soloMark('known')" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-black py-[1.2vh] rounded-[1.5vh] tv-text-lg border border-emerald-400">✅ أعرفها</button>
+                    <button onclick="soloMark('review')" class="flex-1 bg-amber-600 hover:bg-amber-500 text-white font-black py-[1.2vh] rounded-[1.5vh] tv-text-lg border border-amber-400">↻ أراجعها لاحقًا</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== نافذة النتيجة ===== -->
+    <div id="winner-modal" class="fixed inset-0 modal-overlay z-[200] flex items-center justify-center hidden opacity-0 transition-opacity duration-1000">
+        <div class="bg-white border-[.8vh] rounded-[3vh] animate-pop relative w-[96vw] max-w-[1000px] max-h-[96vh] overflow-y-auto scrollable p-[3vh] text-center" style="border-color:var(--gold);box-shadow:0 0 10vh rgba(184,134,11,.28)">
+            <div class="text-[7vh] mb-[1vh] animate-bounce">🏰</div>
+            <h1 id="winner-title" class="tv-text-3xl font-black m-0" style="color:var(--gold-deep);text-shadow:0 0 2vh rgba(184,134,11,.35)">اكتمل التحدي!</h1>
+            <div id="winner-body" class="my-[2vh]"></div>
+            <div class="flex flex-row gap-[2vh] justify-center">
+                <button id="btn-back-primary" onclick="try{sessionStorage.setItem('frsan-from-game','1')}catch(e){}; location.href='alsad-qal3a.html#tool/duel'" class="flex-[2] text-white font-black tv-text-xl py-[1vh] rounded-[1.5vh] border" style="background:linear-gradient(180deg,var(--royal-bright),var(--royal));border-color:var(--royal)">⚔️ عودة إلى المبارزات</button>
+                <button onclick="restartSame()" class="flex-1 bg-slate-600 hover:bg-slate-500 text-white font-black tv-text-lg py-[1vh] rounded-[1.5vh] border border-slate-400">🔄 نفس الإعداد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== تأكيد الإنهاء ===== -->
+    <div id="confirm-end-modal" class="fixed inset-0 z-[400] flex items-center justify-center bg-slate-900/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-300 p-[2vh]">
+        <div class="bg-white border-2 border-red-400 rounded-[3vh] p-[4vh] text-center shadow-[0_0_5vh_rgba(220,38,38,0.15)] animate-pop w-full max-w-[600px]">
+            <h2 class="tv-text-2xl font-black text-slate-900 mb-[3vh]">هل تريد إنهاء الجولة وإعلان النتيجة؟</h2>
+            <div class="flex gap-[2vh] justify-center">
+                <button onclick="confirmEndGame()" class="flex-1 bg-red-600 hover:bg-red-500 text-white font-black tv-text-xl py-[1.5vh] rounded-[1.5vh] border-2 border-red-400/50">نعم، أنهِ</button>
+                <button onclick="cancelEndGame()" class="flex-1 bg-slate-600 hover:bg-slate-500 text-white font-black tv-text-xl py-[1.5vh] rounded-[1.5vh] border-2 border-slate-400/50">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/arabic-num.js"></script>
+    <script src="assets/prefs.js"></script>
+    <script src="assets/harakat.js"></script>
+    <script src="data/topics.js"></script>
+    <script src="data/school-topics.js"></script>
+    <script src="data/counts.js"></script>
+    <script src="data/bank-manifest.js"></script>
+    <script>window.FRSAN_FEEDBACK_NO_FLOAT = true; /* له زرُّه في الشريط السفليّ */</script>
+    <script src="data/feedback-endpoint.js"></script>
+    <script src="assets/lazy-load.js"></script>
+    <script src="assets/src-kind.js"></script>
+    <script src="alsad/data/school-nusus.js"></script>
+    <script src="assets/qiraa-bank.js"></script>
+    <script src="assets/board-engine.js"></script>
+<script src="assets/review-memory.js"></script>
+    <script src="assets/world-state.js"></script>
+    <script src="assets/honors.js"></script>
+    <script src="assets/academy/feedback.js"></script>
+    <script src="alsad/data/alsad-endpoint.js"></script>
+    <script src="alsad/assets/account.js"></script>
+    <script src="assets/game-edit.js"></script>
+    <script src="alsad/assets/classroom.js"></script>
+    <script src="assets/play/play.js"></script>
+    <script>
+    if('serviceWorker' in navigator){
+        window.addEventListener('load', function(){
+            navigator.serviceWorker.register('service-worker.js').catch(function(e){ console.warn('SW registration failed', e); });
+        });
+    }
+    </script>
+</body>
+</html>

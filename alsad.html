@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-skin="madrasa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دارُ الصاد — المنصّة المدرسيّة</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2210%22 fill=%22%23F1E6CF%22/><rect x=%226%22 y=%226%22 width=%2288%22 height=%2288%22 rx=%226%22 fill=%22none%22 stroke=%22%234A2F1D%22 stroke-width=%224%22/><text x=%2250%22 y=%2276%22 font-size=%2266%22 font-family=%22serif%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%238C2F1E%22>%D8%B5</text></svg>">
+    <link rel="manifest" href="manifest-alsad.json">
+    <link rel="apple-touch-icon" href="assets/icons/alsad-apple-touch.png">
+    <meta name="theme-color" content="#F1E6CF">
+    <link href="assets/cairo.css" rel="stylesheet">
+    <link href="assets/deck-fonts.css" rel="stylesheet">
+    <link href="assets/theme.css" rel="stylesheet">
+<link href="alsad/assets/alsad-theme.css" rel="stylesheet">
+<link href="alsad/assets/alsad-wheel.css" rel="stylesheet">
+    <style>
+        .frsan-skip{position:absolute;right:1rem;top:-6rem;background:var(--c-brand);color:#fff;padding:.5rem 1rem;border-radius:var(--r-sm);font-weight:700;z-index:100000;text-decoration:none}
+        .frsan-skip:focus{top:1rem}
+        body { font-family:var(--f-ui); background:var(--c-bg); color:var(--c-ink); margin:0; min-height:100vh; padding:2.5rem 1rem 4rem; box-sizing:border-box; }
+        .madrasa-wrap { max-width:900px; margin:0 auto; }
+    </style>
+</head>
+<body>
+    <a class="frsan-skip" href="#madrasa-mount">تخطَّ إلى المحتوى</a>
+    <!-- ============================================================
+         مدخلُ المنصّة المدرسيّة (رابطٌ مستقلّ — خدمةُ «madrasa» في
+         render.yaml). القشرةُ في alsad/assets/alsad-shell.js وبوابةُ
+         اللعب في alsad/assets/school-mode.js — هذا الملفُّ حاويةُ
+         تركيبٍ فقط. والقصّةُ الافتتاحيّةُ قصّةُ المدرسة نفسِها
+         (alsad/assets/intro-alsad.js) — أوّلَ دخولٍ للجهاز.
+         والقفلُ بحسابٍ (alsad/assets/account.js) لا يقع إلّا بعد نشر
+         الوركر وضبط عنوانه في alsad/data/alsad-endpoint.js.
+         ============================================================ -->
+    <div class="madrasa-wrap">
+        <main id="madrasa-mount" tabindex="-1"></main>
+    </div>
+
+    <script src="alsad/assets/icons.js"></script>
+    <script src="assets/arabic-num.js"></script>
+    <script src="assets/prefs.js"></script>
+    <script src="data/topics.js"></script>
+    <script src="data/school-topics.js"></script>
+    <script src="data/counts.js"></script>
+    <script src="alsad/data/school-registry.js"></script>
+    <script src="alsad/data/school-curriculum.js"></script>
+    <script src="alsad/data/school-teacher.js"></script>
+    <script src="data/audio-manifest.js"></script>
+    <script>window.FRSAN_FEEDBACK_NO_FLOAT = true; /* له زرُّه في المدخل */</script>
+    <script src="data/feedback-endpoint.js"></script>
+    <script src="assets/world-state.js"></script>
+    <script src="assets/honors.js"></script>
+    <script src="assets/academy/audio-manager.js"></script>
+    <script src="alsad/assets/school-mode.js"></script>
+    <script src="assets/academy/feedback.js"></script>
+    <script src="alsad/data/alsad-endpoint.js"></script>
+    <script src="alsad/assets/account.js"></script>
+    <script src="alsad/assets/classroom.js"></script>
+    <script src="alsad/assets/alsad-path.js"></script>
+    <script src="alsad/assets/intro-alsad.js"></script>
+    <script src="alsad/assets/alsad-shell.js"></script>
+    <script src="alsad/assets/sw-update.js"></script>
+    <script>
+        window.FrsanMadrasa.mount(document.getElementById('madrasa-mount'));
+    </script>
+    <script>
+    if('serviceWorker' in navigator){
+        window.addEventListener('load', function(){
+            navigator.serviceWorker.register('service-worker.js').catch(function(e){ console.warn('SW registration failed', e); });
+        });
+    }
+    </script>
+</body>
+</html>

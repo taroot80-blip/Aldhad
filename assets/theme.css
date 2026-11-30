@@ -1,0 +1,217 @@
+/* ============================================================
+   نظام الهوية البصرية الموحّد — منصة فرسان العربية
+   ============================================================
+   توكينز مشتقة حرفيًا من الكتاب المرجعي للتصميم (النسخة المعتمدة
+   الأولى): مخطوطة مُذهَّبة (Vellum) دافئة، أزرق ملكي وذهب محجوزان
+   للحظات الهوية والإنجاز، وسبعة ألوان شعارية للممالك تُستخدم شعارًا
+   لا خلفية عشوائية. أصناف .frsan-btn-* و.frsan-card مطابقة لعيّنات
+   الكتاب الحيّة (.btn-primary/.btn-gold/.btn-ghost/.territory-card).
+   ============================================================ */
+:root{
+  --vellum:#F5EEDA;
+  --vellum-deep:#E8DDBF;
+  --vellum-card:#FCF8ED;
+  --ink:#231A11;
+  --ink-soft:#584A37;
+  --ink-faint:#6E5F49;  /* كان #8A7A62 (٣٫٦:١) — رُفع إلى ≥٤٫٥ للنصّ الصغير (إتاحة ٢٠٢٦-٠٩) */
+  --royal:#352C8E;
+  --royal-bright:#4C40C0;
+  --gold-deep:#8A6512;
+  --gold:#B8860B;
+  --gold-bright:#EFC257;
+  --line:#DBCDA4;
+  --shadow-rgb:34,24,8;
+
+  /* توكينز مساعدة للترقية البصرية — تضيف عمقًا وسطوعًا دون تبديل الهوية */
+  --line-soft:#E7DBBB;
+  --gold-tint:rgba(184,134,11,.13);
+  --royal-tint:rgba(53,44,142,.10);
+  --radius-card:20px;
+  --shadow-soft:0 4px 14px rgba(var(--shadow-rgb),.09), 0 1px 3px rgba(var(--shadow-rgb),.06);
+  --shadow-lift:0 16px 36px rgba(var(--shadow-rgb),.18), 0 4px 10px rgba(var(--shadow-rgb),.10);
+  --sheen-top:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 46%);
+
+  --k-nahw:#0E7490;
+  --k-sarf:#A15C07;
+  --k-balagha:#A21CAF;
+  --k-imla:#78350F;
+  --k-mantiq:#3F6212;
+  --k-usul:#9F1239;
+  --k-madrasa:#7C3AED;
+
+  --ok:#15803D;
+  --warn:#B91C1C;
+
+  --font-display:'Cairo',system-ui,sans-serif;
+  --font-body:'Cairo',system-ui,sans-serif;
+}
+
+.frsan-btn{
+  position:relative; overflow:hidden;
+  font-family:var(--font-display); font-weight:900; font-size:15px; border:none; cursor:pointer;
+  padding:.8rem 1.6rem; border-radius:999px;
+  transition:transform .18s cubic-bezier(.2,.8,.3,1.1), box-shadow .18s ease, filter .18s ease, opacity .18s ease, border-color .18s ease;
+  text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:.4em;
+  white-space:nowrap; letter-spacing:.01em;
+}
+/* لمعة علوية ناعمة تُضفي بروزًا زجاجيًّا على الأزرار الملوّنة */
+.frsan-btn-primary::before, .frsan-btn-gold::before{
+  content:""; position:absolute; top:0; right:0; bottom:0; left:0; inset:0; border-radius:inherit; pointer-events:none;
+  background:var(--sheen-top); opacity:.9; mix-blend-mode:screen;
+}
+.frsan-btn:hover{ transform:translateY(-2px); }
+.frsan-btn:active{ transform:translateY(0) scale(.985); }
+.frsan-btn:focus-visible{ outline:3px solid var(--gold-bright); outline-offset:2px; }
+.frsan-btn:disabled{ opacity:.4; cursor:not-allowed; transform:none; box-shadow:none; }
+.frsan-btn-primary{
+  background:linear-gradient(165deg, var(--royal-bright), var(--royal) 78%);
+  color:#fff; box-shadow:0 8px 20px rgba(53,44,142,.34), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.frsan-btn-primary:hover{ box-shadow:0 12px 28px rgba(53,44,142,.42), inset 0 1px 0 rgba(255,255,255,.28); filter:saturate(1.06); }
+.frsan-btn-gold{
+  background:linear-gradient(165deg, var(--gold-bright), var(--gold) 82%);
+  color:#3a2704; box-shadow:0 8px 20px rgba(184,134,11,.36), inset 0 1px 0 rgba(255,255,255,.5);
+  text-shadow:0 1px 0 rgba(255,255,255,.22);
+}
+.frsan-btn-gold:hover{ box-shadow:0 12px 30px rgba(184,134,11,.46), inset 0 1px 0 rgba(255,255,255,.6); filter:brightness(1.04); }
+.frsan-btn-ghost{ background:linear-gradient(180deg, var(--vellum-card), #F7F0DE); color:var(--ink); border:2px solid var(--line); box-shadow:var(--shadow-soft); }
+.frsan-btn-ghost:hover{ border-color:var(--gold); box-shadow:0 8px 20px rgba(var(--shadow-rgb),.14); }
+.frsan-btn-ghost.on, .frsan-btn-ghost.active{ background:linear-gradient(165deg, var(--royal-bright), var(--royal) 78%); color:#fff; border-color:var(--royal); box-shadow:0 8px 20px rgba(53,44,142,.34); }
+.frsan-btn-danger{ background:var(--vellum-card); color:var(--warn); border:2px solid var(--warn); }
+.frsan-btn-danger:hover{ box-shadow:0 8px 18px rgba(185,28,28,.24); }
+.frsan-btn-sm{ padding:.55rem 1rem; font-size:13px; }
+.frsan-btn-lg{ padding:1rem 2.2rem; font-size:19px; }
+
+.frsan-card{
+  position:relative;
+  background:linear-gradient(168deg, var(--vellum-card) 0%, #F8F1DF 100%);
+  border:1.5px solid var(--line); border-radius:var(--radius-card);
+  box-shadow:var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,.6);
+}
+/* خيط ذهبيّ رقيق داخليّ يمنح البطاقة إطار مخطوطةٍ مُذهّب دون ثقل */
+.frsan-card::after{
+  content:""; position:absolute; top:3px; right:3px; bottom:3px; left:3px; inset:3px; border-radius:calc(var(--radius-card) - 4px);
+  border:1px solid var(--gold-tint); pointer-events:none;
+}
+.frsan-panel{
+  position:relative;
+  background:linear-gradient(168deg, var(--vellum-card) 0%, #F7F0DD 100%);
+  border:1.5px solid var(--line); border-radius:22px;
+  box-shadow:var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.frsan-ink{ color:var(--ink); }
+.frsan-ink-soft{ color:var(--ink-soft); }
+.frsan-ink-faint{ color:var(--ink-faint); }
+.frsan-gold-text{ color:var(--gold-deep); }
+
+/* ============================================================
+   تفاعل عام لأي بطاقة قابلة للنقر — قاعة/باب/بطاقة جاهزة/رحلة/صف.
+   قاعدة واحدة تُحيي كل سطح تفاعلي في الأكاديمية دفعة واحدة (كل
+   البطاقات القابلة للنقر مبنية كـ<button class="frsan-card"> في كل
+   وحدات assets/academy/*.js) دون لمس أي ملف JS لهذا الغرض وحده.
+   ============================================================ */
+button.frsan-card{
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease;
+}
+button.frsan-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-lift);
+  border-color:var(--gold);
+}
+button.frsan-card:hover::after{ border-color:rgba(184,134,11,.4); }
+button.frsan-card:active{ transform:translateY(-1px); }
+button.frsan-card:focus-visible{ outline:3px solid var(--gold-bright); outline-offset:2px; }
+button.frsan-card[aria-disabled="true"]{ transition:none; }
+button.frsan-card[aria-disabled="true"]:hover{ transform:none; box-shadow:none; border-color:var(--line); }
+
+/* بطاقات رحلات المدخل: هوية لونية مميّزة لكل رحلة عبر --journey-accent
+   (يُمرَّرها journey-router.js اختياريًا، لا افتراض لونٍ ثابت هنا). */
+.frsan-journey-card{ --journey-accent:var(--royal); position:relative; }
+.frsan-journey-card:hover{
+  border-color:var(--journey-accent);
+  box-shadow:var(--shadow-lift), 0 0 0 1px var(--journey-accent) inset;
+}
+.frsan-journey-card:hover::after{ border-color:var(--journey-accent); border-color:color-mix(in srgb, var(--journey-accent) 32%, transparent); }
+/* هالة لونية خفيفة تتوهّج خلف أيقونة الرحلة عند التحويم */
+.frsan-journey-icon{
+  display:inline-block; transition:transform .28s cubic-bezier(.2,.8,.3,1.3), filter .28s ease;
+  filter:drop-shadow(0 3px 6px rgba(var(--shadow-rgb),.18));
+}
+.frsan-journey-card:hover .frsan-journey-icon{
+  transform:scale(1.16) rotate(-4deg);
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.25));
+  filter:drop-shadow(0 6px 14px color-mix(in srgb, var(--journey-accent) 45%, transparent));
+}
+
+/* دخول متدرّج للبطاقات عند أول عرض — لا يُعاد تشغيله عبر :hover. */
+@keyframes frsanCardIn{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:translateY(0);} }
+.frsan-enter{ animation:frsanCardIn .45s ease both; }
+.frsan-enter:nth-child(1){ animation-delay:0s; }
+.frsan-enter:nth-child(2){ animation-delay:.07s; }
+.frsan-enter:nth-child(3){ animation-delay:.14s; }
+.frsan-enter:nth-child(4){ animation-delay:.21s; }
+.frsan-enter:nth-child(5){ animation-delay:.28s; }
+.frsan-enter:nth-child(n+6){ animation-delay:.32s; }
+
+/* انتقال بسيط عند تبديل شاشة كاملة (المدخل ↔ رحلة). */
+@keyframes frsanFadeIn{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:translateY(0);} }
+.frsan-fade-in{ animation:frsanFadeIn .35s ease both; }
+
+@media (prefers-reduced-motion: reduce){
+  button.frsan-card, .frsan-journey-icon, .frsan-enter, .frsan-fade-in{ animation:none !important; transition:none !important; }
+  /* أصناف الحركة العامة في لوحة اللعب (animate-pulse على «افتح الباب»
+     و«استعن بالمخطوطة» وشارة الدور…) لم تكن مشمولة، فتبقى الشاشة نابضةً
+     أمام من طلب تسكين الحركة — وهي شاشة صفٍّ يُنظر إليها طويلًا. */
+  .animate-pulse, .animate-bounce, .animate-ping, .animate-spin{ animation:none !important; }
+}
+
+/* ============================================================
+   جوّ الأكاديمية البصري — زخارف خفيفة الوزن (CSS/SVG فقط، صفر صور).
+   ============================================================ */
+.frsan-atmosphere{ position:absolute; top:0; right:0; bottom:0; left:0; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+.frsan-corner{ position:absolute; color:var(--line); opacity:.55; }
+.frsan-corner-tl{ top:-4px; right:-4px; transform:scaleX(-1); }
+.frsan-corner-tr{ top:-4px; left:-4px; }
+
+/* ذرّات ضوء هادئة — حركة بطيئة جدًّا، تُعطَّل كليًّا تحت تقليل الحركة. */
+.frsan-motes i{
+  position:absolute; width:3px; height:3px; border-radius:50%;
+  background:var(--gold-bright); opacity:.35; animation:frsanMote 9s ease-in-out infinite;
+}
+.frsan-motes i:nth-child(1){ top:12%; right:8%; animation-delay:0s; }
+.frsan-motes i:nth-child(2){ top:28%; right:22%; animation-delay:2.2s; }
+.frsan-motes i:nth-child(3){ top:18%; left:14%; animation-delay:4.1s; }
+.frsan-motes i:nth-child(4){ top:34%; left:28%; animation-delay:6.3s; }
+@keyframes frsanMote{
+  0%, 100%{ transform:translateY(0); opacity:.25; }
+  50%{ transform:translateY(-14px); opacity:.55; }
+}
+
+/* رفّ كتب صامت أسفل مدخل الأكاديمية — شرائط لونية بسيطة بألوان القاعات
+   السبع نفسها، تلميحًا بصريًّا لتنوّع الأراضي قبل حتى اختيار رحلة. */
+.frsan-shelf{
+  position:absolute; bottom:0; left:0; right:0; height:34px;
+  display:flex; align-items:flex-end; justify-content:center; gap:3px;
+  opacity:.4; mask-image:linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  -webkit-mask-image:linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+.frsan-book-spine{ width:9px; border-radius:2px 2px 0 0; }
+
+@media (prefers-reduced-motion: reduce){
+  .frsan-motes i{ animation:none !important; opacity:.3; }
+}
+@media (max-width: 480px){
+  .frsan-atmosphere{ display:none; } /* على الجوال الصغير: أولوية للمحتوى، لا زخرفة خلفية */
+}
+
+/* شارة "قاعة جديدة" — تظهر مرة واحدة فقط أول ما تُفتح قاعة (hall-progress-glimmer.js). */
+.frsan-new-badge{
+  flex:none; font-size:.7rem; font-weight:800; padding:.2rem .55rem; border-radius:999px;
+  background:linear-gradient(180deg, var(--gold-bright), var(--gold)); color:#2b1c02;
+  animation:frsanBadgeIn .5s cubic-bezier(.2,.8,.3,1.3) both, frsanBadgePulse 2s ease-in-out .5s 2;
+}
+@keyframes frsanBadgeIn{ from{ opacity:0; transform:scale(.5);} to{ opacity:1; transform:scale(1);} }
+@keyframes frsanBadgePulse{ 0%,100%{ box-shadow:0 0 0 rgba(232,185,74,0);} 50%{ box-shadow:0 0 10px rgba(232,185,74,.7);} }
+@media (prefers-reduced-motion: reduce){
+  .frsan-new-badge{ animation:none !important; }
+}

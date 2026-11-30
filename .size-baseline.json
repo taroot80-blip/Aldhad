@@ -1,0 +1,12 @@
+{
+ "limit": 1500,
+ "data_files": [
+  "banks/*",
+  "alsad/data/*",
+  "data/*",
+  "tools/test-*.js"
+ ],
+ "files": {
+  "alsad/assets/mu3allim.js": 19186
+ }
+}

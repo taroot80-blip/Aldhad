@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-skin="madrasa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نماذج إعداد الدروس — دليل المعلّم</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📔</text></svg>">
+<link href="../../assets/cairo.css" rel="stylesheet">
+<link href="general.css" rel="stylesheet">
+<link href="school.css" rel="stylesheet">
+<!-- 🪔 مكتبةُ القنديل (مراجعةُ المالك ٢٠٢٦-٠٩-١٨): كانت الملخّصاتُ بقشرةِ الأكاديميةِ
+     (Cairo · general.css) فبدت كيانًا ثالثًا؛ والقشرةُ تعيد تعريفَ رموزِها كلِّها. -->
+<link href="../../assets/deck-fonts.css" rel="stylesheet">
+<link href="../assets/alsad-theme.css" rel="stylesheet">
+<!-- ============================================================
+     أربعُ حصصٍ كاملةٍ مُعَدَّةٍ بأسئلتها وإجاباتها النموذجيّة —
+     تُبنى الصفحةُ من `alsad/data/school-lesson-models.js` وحدَه.
+     ============================================================ -->
+<style>
+  .tabs { display:flex; justify-content:center; gap:.5rem; margin:0 0 1.2rem; flex-wrap:wrap; }
+  .tab { font-family:inherit; font-weight:900; font-size:.9rem; padding:.45rem 1.05rem; border-radius:999px;
+    border:2px solid var(--line); background:var(--card); color:var(--ink-soft); cursor:pointer; }
+  .tab.on { border-color:var(--gold); background:rgba(184,134,11,.14); color:var(--gold-deep); }
+  .qa { border-right:4px solid var(--gold); padding:.2rem .8rem; margin:.7rem 0; }
+  .qa .q { font-weight:900; color:var(--royal); line-height:1.85; }
+  .qa .a { margin-top:.3rem; padding:.4rem .7rem; border-radius:.5rem; background:rgba(30,120,90,.07);
+    border:1px solid var(--line); line-height:1.95; }
+  .qa .a::before { content:'الإجابة النموذجية: '; font-weight:900; color:var(--ok,#1e785a); }
+  .qa .open { margin-top:.3rem; color:var(--ink-soft); font-weight:800; font-size:.88rem; }
+  table.g { width:100%; border-collapse:collapse; margin:.6rem 0; font-size:.88rem; }
+  table.g th, table.g td { border:1px solid var(--line); padding:.4rem .55rem; vertical-align:top; text-align:right; }
+  table.g th { background:rgba(184,134,11,.1); font-weight:900; }
+  .ras { font-size:.88rem; }
+  h3.sec { margin:1.2rem 0 .4rem; color:var(--gold-deep); border-bottom:1px solid var(--line); padding-bottom:.2rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="icon">📔</div>
+  <h1>نماذج إعداد الدروس</h1>
+  <p>أربعُ حصصٍ كاملةٍ بأسئلتها وإجاباتها النموذجيّة — كما وضعها التوجيه الفنّي</p>
+</header>
+
+<div class="tabs" id="tabs"></div>
+<div id="body"></div>
+
+<div style="text-align:center"><a class="back" href="../../alsad-qal3a.html">🏰 عودة إلى قلعة المدرسة</a></div>
+</div>
+
+<script src="../data/school-lesson-models.js"></script>
+<script>
+(function () {
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  var M = window.FRSAN_SCHOOL_MODELS;
+  var cur = (location.hash || '').replace('#', '') || M.MODELS[0].id;
+  if (!M.byId(cur) && cur !== '_tanbih') cur = M.MODELS[0].id;
+
+  function qaHtml(list) {
+    return (list || []).map(function (x) {
+      return '<div class="qa"><div class="q">' + esc(x.q) + '</div>' +
+        (x.a ? '<div class="a">' + esc(x.a) + '</div>'
+             : '<div class="open">— سؤالٌ مفتوحٌ، لم تُعطِ الوثيقةُ له جوابًا.</div>') + '</div>';
+    }).join('');
+  }
+  function ul(arr) { return '<ul>' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+
+  function secHtml(s) {
+    var h = '<h3 class="sec">' + esc(s.name) + '</h3>';
+    if (s.lead) h += '<p>' + esc(s.lead) + '</p>';
+    if (s.items) h += ul(s.items);
+    if (s.note) h += '<div class="note">⚠️ ' + esc(s.note) + '</div>';
+    if (s.qa) h += qaHtml(s.qa);
+    if (s.nawatij) h += '<div class="note">الناتج رقم ' + esc(s.nawatij) + '</div>';
+    return h;
+  }
+
+  function modelHtml(m) {
+    var h = '<div class="card scope"><h2>' + esc(m.name) + '</h2>' +
+      '<p><span class="term">الدرس:</span> ' + esc(m.dars) + '</p>' +
+      '<table class="g ras">' + m.ras.map(function (r) {
+        return '<tr><th style="width:26%">' + esc(r.k) + '</th><td>' + esc(r.v) + '</td></tr>';
+      }).join('') + '</table>' +
+      '<div class="note">📖 دليل المعلّم — ص ' + esc(m.pages) + ' · فيه ' + M.qaCount(m.id) + ' سؤالًا مُجابًا</div></div>';
+
+    h += '<section class="card">';
+    if (m.nawatij && m.nawatij.length) {
+      h += '<h3 class="sec">نواتج التعلّم المستهدفة</h3><ol>' +
+        m.nawatij.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ol>';
+    }
+    (m.sections || []).forEach(function (s) { h += secHtml(s); });
+
+    (m.amthila || []).forEach(function (a) {
+      h += '<h3 class="sec">' + esc(a.name) + (a.dup ? ' <span style="color:var(--ink-soft);font-weight:700">(كذا في الوثيقة)</span>' : '') + '</h3><ol>' +
+        a.list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+    });
+    (m.aqsam || []).forEach(function (s) { h += secHtml(s); });
+
+    if (m.mukhattat) {
+      h += '<h3 class="sec">' + esc(m.mukhattat.name) + '</h3><table class="g"><tr>' +
+        m.mukhattat.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>' +
+        m.mukhattat.rows.map(function (r) {
+          return '<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td></tr>';
+        }).join('') + '</table>';
+    }
+    if (m.awraq) h += '<h3 class="sec">' + esc(m.awraq.name) + '</h3>' + qaHtml(m.awraq.bunood);
+    (m.sections2 || []).forEach(function (s) { h += secHtml(s); });
+
+    if (m.qaida) {
+      h += '<h3 class="sec">' + esc(m.qaida.name) + '</h3><p>' + esc(m.qaida.lead) + '</p>' +
+        m.qaida.bunood.map(function (b) {
+          return '<div class="qa"><div class="q">' + esc(b.name) + '</div><div class="a">' + esc(b.what) + '</div></div>';
+        }).join('');
+    }
+    (m.anshita || []).forEach(function (a) {
+      h += '<h3 class="sec">' + esc(a.name) + '</h3>';
+      if (a.q) h += qaHtml([{ q: a.q, a: a.a }]);
+      if (a.bunood) h += qaHtml(a.bunood);
+      if (a.i3rab) h += ul(a.i3rab);
+    });
+    (m.tadribat || []).forEach(function (s) { h += secHtml(s); });
+
+    if (m.wajib) h += '<h3 class="sec">الواجب</h3><p>' + esc(m.wajib) + '</p>';
+    if (m.jahd) h += '<h3 class="sec">' + esc(m.jahd.name) + '</h3>' + ul(m.jahd.items);
+    h += '<div class="src">📖 دليل المعلّم — ص ' + esc(m.pages) + '</div></section>';
+    return h;
+  }
+
+  function tanbihHtml() {
+    return '<section class="card"><h2>⚠️ ما في الوثيقة من سهوٍ ومقصود</h2>' +
+      '<p>يُنقَل النصُّ كما هو ولا يُصحَّح في المتن:</p><ul>' +
+      M.TANBIH.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section>';
+  }
+
+  function render() {
+    document.getElementById('tabs').innerHTML =
+      M.MODELS.map(function (m) {
+        return '<button type="button" class="tab' + (m.id === cur ? ' on' : '') + '" data-m="' + m.id + '">' +
+          esc(m.name.replace('نموذج إعداد درس ', '')) + '</button>';
+      }).join('') +
+      '<button type="button" class="tab' + (cur === '_tanbih' ? ' on' : '') + '" data-m="_tanbih">⚠️ تنبيهات</button>';
+    var html = cur === '_tanbih' ? tanbihHtml() : modelHtml(M.byId(cur));
+    html += '<section class="card"><div class="src">📎 ' + esc(M.SOURCE.body) + ' — ' + esc(M.SOURCE.jiha) +
+      ' (' + esc(M.SOURCE.pages) + ')</div></section>';
+    document.getElementById('body').innerHTML = html;
+    document.querySelectorAll('.tab').forEach(function (b) {
+      b.addEventListener('click', function () {
+        cur = b.getAttribute('data-m');
+        try { history.replaceState(null, '', '#' + cur); } catch (e) {}
+        render();
+        window.scrollTo(0, 0);
+      });
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

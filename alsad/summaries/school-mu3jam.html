@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-skin="madrasa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الثروة اللغوية — معجم المقرَّر (الثانوية)</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+<link href="../../assets/cairo.css" rel="stylesheet">
+<link href="general.css" rel="stylesheet">
+<link href="school.css" rel="stylesheet">
+<!-- 🪔 مكتبةُ القنديل (مراجعةُ المالك ٢٠٢٦-٠٩-١٨): كانت الملخّصاتُ بقشرةِ الأكاديميةِ
+     (Cairo · general.css) فبدت كيانًا ثالثًا؛ والقشرةُ تعيد تعريفَ رموزِها كلِّها. -->
+<link href="../../assets/deck-fonts.css" rel="stylesheet">
+<link href="../assets/alsad-theme.css" rel="stylesheet">
+<!-- ============================================================
+     معجمُ الثروة اللغويّة — ما يُسأل عنه الطالبُ بنصِّ الوثيقة
+     ============================================================
+     نصَّت خطّةُ التوزيع: «يلتزم واضعو الاختبارات (القصيرة والنهائية)
+     بالسؤال عن (الترادف والمفرد والجمع) وفق سياقاتها في النصوص
+     المقرَّرة». فهذه الصفحةُ **تعرض ذلك المعجمَ كما هو** لكلِّ نصٍّ من
+     نصوص الصفَّين الحادي عشر والثاني عشر.
+
+     ⚑ ولا نصَّ مكتوبًا بيدٍ ههنا: تُبنى الصفحةُ من `alsad/data/school-plan.js`
+     (المفرَّغِ من صور صفحات الوثيقة)، فإذا بُدِّلت الخطّةُ بُدِّلت
+     الصفحةُ معها. ولا مقابلاتٍ من عندنا: الوثيقةُ لم تُعطِها إلّا في
+     «المعنى السياقيّ»، والباقي يُبحَث في **المعجم الوسيط** بنصِّ
+     توجيهها — فلا يُخترَع للطالب معنًى يُنسَب إلى المقرَّر.
+     ============================================================ -->
+<style>
+  .grades { display:flex; justify-content:center; gap:.6rem; margin:0 0 1.4rem; flex-wrap:wrap; }
+  .gbtn { font-family:inherit; font-weight:900; font-size:.95rem; padding:.5rem 1.3rem; border-radius:999px;
+    border:2px solid var(--line); background:var(--card); color:var(--ink-soft); cursor:pointer; }
+  .gbtn.on { border-color:var(--gold); background:rgba(184,134,11,.14); color:var(--gold-deep); }
+  .word { display:inline-block; background:rgba(54,46,140,.07); border:1px solid var(--line);
+    border-radius:.5rem; padding:.15rem .6rem; margin:.15rem .1rem; font-weight:800; color:var(--royal); }
+  .siyaq b { color:var(--gold-deep); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="icon">📚</div>
+  <h1>الثروة اللغوية — معجم المقرَّر</h1>
+  <p>ما يُسأل عنه في الاختبارات القصيرة والنهائية · الفصل الأول ٢٠٢٦ / ٢٠٢٧</p>
+</header>
+
+<div class="grades" id="grades"></div>
+<div id="body"></div>
+
+<div style="text-align:center"><a class="back" href="../../alsad-qal3a.html">🏰 عودة إلى قلعة المدرسة</a></div>
+</div>
+
+<script src="../data/school-plan.js"></script>
+<script>
+(function () {
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  var P = window.FRSAN_SCHOOL_PLAN;
+  var GRADES = [{ n: 11, name: 'الصف الحادي عشر' }, { n: 12, name: 'الصف الثاني عشر' }];
+  var cur = 11;
+  var hash = (location.hash || '').replace('#', '');
+  if (hash === 'g12') cur = 12;
+
+  function words(list) { return list.map(function (w) { return '<span class="word">' + esc(w) + '</span>'; }).join(' '); }
+
+  function render() {
+    document.getElementById('grades').innerHTML = GRADES.map(function (g) {
+      return '<button type="button" class="gbtn' + (g.n === cur ? ' on' : '') + '" data-g="' + g.n + '">' + esc(g.name) + '</button>';
+    }).join('');
+    var rows = (P.MU3JAM[cur] || []);
+    var html =
+      '<div class="card scope"><h2>📐 كيف يُسأل عنه</h2><ul>' +
+        P.MU3JAM.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') +
+      '</ul></div>' +
+      '<nav class="card"><h2>📑 النصوص</h2><ul>' +
+        rows.map(function (r, i) { return '<li><a href="#n' + i + '">' + esc(r.nass) + '</a></li>'; }).join('') +
+      '</ul></nav>' +
+      rows.map(function (r, i) {
+        return '<section class="card" id="n' + i + '">' +
+          '<h2>' + esc(r.nass) + '</h2>' +
+          '<h3>المترادف <span style="font-weight:700;color:var(--ink-soft)">— هاتِ مرادفَ كلٍّ منها بحسب سياقه في النصّ</span></h3>' +
+          '<p>' + words(r.taraduf) + '</p>' +
+          '<h3>المفرد والجمع</h3><p>' + words(r.jam3) + '</p>' +
+          '<h3>التصريف</h3><p>' + words([r.tasrif]) + ' <span style="color:var(--ink-soft);font-weight:700">— استخدمْ تصريفًا من هذا الجذر في جملةٍ تامّة.</span></p>' +
+          '<h3>المعنى السياقيّ</h3>' +
+          '<div class="note siyaq"><b>' + esc(r.siyaq.word) + '</b>: ' +
+            r.siyaq.ma3ani.map(esc).join(' · ') + '</div>' +
+        '</section>';
+      }).join('') +
+      ((P.MU3JAM.tanbih && P.MU3JAM.tanbih[cur])
+        ? '<section class="card"><h2>⚠️ تنبيهٌ وتصحيحٌ من التوجيه الفنّيّ</h2><ul>' +
+            P.MU3JAM.tanbih[cur].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section>'
+        : '') +
+      '<section class="card"><h2>📎 المصدر</h2><div class="src">' + esc(P.SOURCE.body) + ' — ' + esc(P.SOURCE.docs[0]) + '</div></section>';
+    document.getElementById('body').innerHTML = html;
+    document.querySelectorAll('.gbtn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        cur = +b.getAttribute('data-g');
+        try { history.replaceState(null, '', '#g' + cur); } catch (e) {}
+        render();
+      });
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

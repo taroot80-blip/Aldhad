@@ -1,0 +1,45 @@
+/* أنماط الملخّصات العامة الشاملة — محلّية بالكامل (بلا اتصال). هوية الرقّ الذهبي/النيلي. */
+:root{
+  --vellum:#faf6ec; --vellum-deep:#f0e8d6; --card:#fffdf7;
+  --ink:#2a2417; --ink-soft:#5c5340; --line:#d9cba8;
+  --gold:#b8860b; --gold-deep:#8a6512; --gold-bright:#e0a82e;
+  --royal:#362e8c; --royal-bright:#4b3fb0;
+}
+*{box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;margin:0;background:
+  radial-gradient(circle at 20% 0,rgba(184,134,11,.08),transparent 40%),
+  linear-gradient(160deg,var(--vellum),var(--vellum-deep));
+  color:var(--ink);line-height:1.85;padding:2.5rem 1rem 4rem;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto}
+header{text-align:center;margin-bottom:2rem;padding-bottom:1.2rem;border-bottom:3px double var(--gold)}
+header .icon{font-size:3rem;filter:drop-shadow(0 0 10px rgba(184,134,11,.4))}
+h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;color:var(--gold-deep);margin:.4rem 0 .2rem}
+header p{color:var(--ink-soft);font-weight:700;margin:0}
+h2{font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:900;color:var(--royal);
+  margin:2rem 0 .6rem;padding-right:.7rem;border-right:.5rem solid var(--gold);
+  background:linear-gradient(90deg,rgba(184,134,11,.1),transparent);border-radius:.3rem;padding:.4rem .7rem}
+h3{font-size:1.05rem;font-weight:900;color:var(--gold-deep);margin:1.1rem 0 .3rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;
+  padding:1.2rem 1.4rem;margin-bottom:1.2rem;box-shadow:0 6px 18px rgba(120,90,20,.08)}
+p{margin:.4rem 0}
+ul{margin:.4rem 0;padding-inline-start:1.4rem}
+li{margin:.25rem 0}
+.ex{color:var(--royal-bright);font-weight:700}
+.term{color:var(--gold-deep);font-weight:900}
+table{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:right}
+th{background:rgba(184,134,11,.14);color:var(--gold-deep);font-weight:900}
+tr:nth-child(even) td{background:rgba(184,134,11,.04)}
+.note{background:rgba(54,46,140,.07);border-right:.35rem solid var(--royal);
+  border-radius:.5rem;padding:.6rem .9rem;margin:.7rem 0;font-weight:700;color:var(--ink-soft)}
+.back{display:inline-block;margin-top:1.5rem;background:linear-gradient(180deg,var(--royal-bright),var(--royal));
+  color:#fff;font-weight:900;text-decoration:none;padding:.7rem 1.6rem;border-radius:999px;box-shadow:0 4px 14px rgba(54,46,140,.35)}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+/* فهرس ميادين صفحات mabhath-*: روابطُ مراسٍ داخل بطاقة، تُلوَّن بلون
+   الهوية النيليّ لا بأزرق المتصفّح الافتراضي. */
+.card a{color:var(--royal-bright);font-weight:700;text-decoration-color:var(--line)}
+.card a:hover{color:var(--royal);text-decoration-color:var(--gold)}
+nav.card ul{columns:2;column-gap:1.6rem}
+@media (max-width:520px){nav.card ul{columns:1}}
+/* المرساة لا تختفي تحت أعلى النافذة عند القفز إليها من رابط الميدان. */
+section.card{scroll-margin-top:1.2rem}

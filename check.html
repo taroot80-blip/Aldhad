@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحصُ الجهاز — دارُ الصاد</title>
+<!-- ============================================================
+     🩺 صفحةُ فحصِ الجهاز (٢٠٢٦-٠٩-١٢)
+     ============================================================
+     العلّةُ: فُتِحت المنصّةُ على تلفازٍ ذكيٍّ فبدا شكلُها مختلفًا ولم
+     يقع الدخول — ولا سبيلَ إلى معرفةِ السببِ من بعيد: أهو متصفّحٌ قديمٌ
+     لا يعرف نمطَنا؟ أم شبكةٌ لا تبلغ خادمَ الحسابات؟ أم مخزونٌ قديمٌ في
+     عاملِ الخدمة؟
+
+     فهذه صفحةٌ **تقول الجوابَ على الشاشةِ نفسِها**: تُكتَب بلا نمطٍ
+     خارجيٍّ ولا خطٍّ مجلوبٍ ولا صيغةٍ حديثةٍ في الشيفرة (ES5)، فتعمل
+     على أقدمِ متصفّحٍ يفتحها. ⛔ ولا تُرسِل شيئًا عن المستخدم: تقرأ
+     خصائصَ المتصفّحِ وتطرق بابَ الخادمِ طرقةً واحدةً بلا بيانات.
+     ============================================================ -->
+<style>
+body{font-family:Tahoma,Arial,sans-serif;background:#F2F7FE;color:#12294B;margin:0;padding:16px;line-height:1.8}
+h1{font-size:22px;margin:0 0 4px}
+p.sub{margin:0 0 14px;color:#5B7099;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;margin-bottom:14px;font-size:15px}
+td,th{border:1px solid #C3D9F7;padding:7px 9px;text-align:right;vertical-align:top}
+th{background:#DCE9FD;width:42%}
+.ok{color:#15803D;font-weight:bold}
+.no{color:#B91C1C;font-weight:bold}
+.warn{color:#B45309;font-weight:bold}
+.sec{font-size:17px;font-weight:bold;margin:18px 0 6px;color:#1E3A8A}
+button{font-family:inherit;font-size:16px;font-weight:bold;padding:10px 18px;margin:4px 6px 4px 0;
+  border:2px solid #C3D9F7;border-radius:8px;background:#fff;color:#12294B;cursor:pointer}
+button.go{background:#2563EB;color:#fff;border-color:#2563EB}
+#ua{font-size:12px;color:#5B7099;word-break:break-all}
+.note{background:#fff;border-right:6px solid #2563EB;padding:10px 12px;margin-bottom:14px;font-size:14px}
+</style>
+</head>
+<body>
+<h1>🩺 فحصُ هذا الجهاز</h1>
+<p class="sub">افتحْ هذه الصفحةَ على الجهازِ الذي لا تعمل عليه المنصّة، وصوِّرِ النتيجة.</p>
+
+<div class="note">إن كان شيءٌ في «نمطُ العرض» مكتوبًا بالأحمر فمتصفّحُ هذا الجهازِ أقدمُ من أن يعرفَ ذلك النمط — وهو سببُ اختلافِ الشكل.</div>
+
+<div class="sec">١) الجهازُ والمتصفّح</div>
+<table id="t-dev"></table>
+
+<div class="sec">٢) نمطُ العرض (CSS)</div>
+<table id="t-css"></table>
+
+<div class="sec">٣) قدراتُ الشيفرة (JS)</div>
+<table id="t-js"></table>
+
+<div class="sec">٤) الشبكةُ والخوادم</div>
+<table id="t-net"></table>
+
+<div class="sec">٥) مخزونُ الموقع</div>
+<table id="t-sw"></table>
+<button type="button" id="clear" class="go">🧹 امسحْ مخزونَ الموقعِ وأعِدِ التحميل</button>
+<button type="button" id="again">↻ أعِدِ الفحص</button>
+<p class="sub">«امسحْ مخزونَ الموقع» يحذف النسخةَ المحفوظةَ في هذا الجهازِ ويجلب أحدثَ نسخة — جرِّبْه أوّلًا إن بدا الشكلُ قديمًا. ⛔ ولا يمسّ حسابَك ولا تحضيرَك.</p>
+
+<div class="sec">٦) العنوانُ الكامل</div>
+<p id="ua"></p>
+
+<script>
+/* ES5 فقط — لا سهمَ ولا قوالبَ نصّيّةً ولا let/const */
+function row(tb, k, v, cls) {
+  var tr = document.createElement('tr');
+  var th = document.createElement('th'); th.appendChild(document.createTextNode(k));
+  var td = document.createElement('td');
+  if (cls) { var b = document.createElement('span'); b.className = cls; b.appendChild(document.createTextNode(v)); td.appendChild(b); }
+  else td.appendChild(document.createTextNode(v));
+  tr.appendChild(th); tr.appendChild(td); tb.appendChild(tr);
+}
+function yn(ok) { return ok ? '✔ نعم' : '✘ لا'; }
+function cls(ok) { return ok ? 'ok' : 'no'; }
+
+function chromeVer(ua) {
+  var m = /Chrome\/(\d+)/.exec(ua) || /CrOS\D+(\d+)/.exec(ua);
+  return m ? +m[1] : 0;
+}
+function supports(prop, val) {
+  try { return !!(window.CSS && CSS.supports && CSS.supports(prop, val)); } catch (e) { return false; }
+}
+/* فجوةُ الفليكس لا تُكتشَف بـ`CSS.supports` وحدَها (الشبكةُ تعرفها
+   والفليكسُ لا) — فتُقاس بعنصرين حقيقيَّين. */
+function flexGapOk() {
+  try {
+    var d = document.createElement('div');
+    d.style.display = 'flex'; d.style.flexDirection = 'column';
+    d.style.rowGap = '20px'; d.style.position = 'absolute'; d.style.visibility = 'hidden';
+    d.appendChild(document.createElement('i')); d.appendChild(document.createElement('i'));
+    document.body.appendChild(d);
+    var ok = d.scrollHeight >= 20;
+    document.body.removeChild(d);
+    return ok;
+  } catch (e) { return false; }
+}
+
+function run() {
+  var ua = navigator.userAgent;
+  document.getElementById('ua').innerHTML = '';
+  document.getElementById('ua').appendChild(document.createTextNode(ua));
+
+  var t = document.getElementById('t-dev'); t.innerHTML = '';
+  var cv = chromeVer(ua);
+  row(t, 'نسخةُ محرّكِ كروم', cv ? cv : 'غيرُ معروفة', cv ? (cv >= 111 ? 'ok' : cv >= 84 ? 'warn' : 'no') : 'warn');
+  row(t, 'الشاشة', screen.width + ' × ' + screen.height + ' نقطة');
+  row(t, 'النافذة', window.innerWidth + ' × ' + window.innerHeight);
+  row(t, 'اللغةُ والاتّجاه', navigator.language + ' · ' + (document.dir || '—'));
+  row(t, 'متّصلٌ بالشبكة', yn(navigator.onLine !== false), cls(navigator.onLine !== false));
+
+  var c = document.getElementById('t-css'); c.innerHTML = '';
+  var cssTests = [
+    ['خصائصُ الألوان المتغيّرة', supports('--x', '1'), 'كروم ٤٩'],
+    ['الشبكة (grid)', supports('display', 'grid'), 'كروم ٥٧'],
+    ['موضعٌ مختصر (inset)', supports('inset', '0'), 'كروم ٨٧'],
+    ['فجوةُ الفليكس (flex gap)', flexGapOk(), 'كروم ٨٤'],
+    ['خلطُ الألوان (color-mix)', supports('color', 'color-mix(in srgb, red 50%, blue)'), 'كروم ١١١'],
+    ['ضبابيّةُ الخلفيّة', supports('backdrop-filter', 'blur(4px)'), 'كروم ٧٦'],
+    ['نسبةُ الأبعاد', supports('aspect-ratio', '1/1'), 'كروم ٨٨'],
+    ['خطُّ الويب woff2', (function () { try { return !!(window.FontFace); } catch (e) { return false; } })(), 'كروم ٣٥']
+  ];
+  for (var i = 0; i < cssTests.length; i++) {
+    row(c, cssTests[i][0] + ' — يحتاج ' + cssTests[i][2], yn(cssTests[i][1]), cls(cssTests[i][1]));
+  }
+
+  var j = document.getElementById('t-js'); j.innerHTML = '';
+  var ls = false;
+  try { localStorage.setItem('__t', '1'); ls = localStorage.getItem('__t') === '1'; localStorage.removeItem('__t'); } catch (e) { ls = false; }
+  row(j, 'حفظُ البياناتِ في الجهاز (localStorage)', yn(ls), cls(ls));
+  row(j, 'نداءُ الشبكة (fetch)', yn(typeof fetch === 'function'), cls(typeof fetch === 'function'));
+  row(j, 'الوعود (Promise)', yn(typeof Promise === 'function'), cls(typeof Promise === 'function'));
+  row(j, 'عاملُ الخدمة (Service Worker)', yn(!!navigator.serviceWorker), cls(!!navigator.serviceWorker));
+  row(j, 'حشوُ النصّ (padStart)', yn(!!String.prototype.padStart), cls(!!String.prototype.padStart));
+  row(j, 'مرورُ القوائم (NodeList.forEach)', yn(!!(window.NodeList && NodeList.prototype.forEach)), cls(!!(window.NodeList && NodeList.prototype.forEach)));
+
+  var n = document.getElementById('t-net'); n.innerHTML = '';
+  row(n, 'أصلُ هذه الصفحة', location.origin);
+  row(n, 'خادمُ الحسابات', 'يُجرَّب…', 'warn');
+  row(n, 'ملفُّ النمطِ من الموقع', 'يُجرَّب…', 'warn');
+  var netRows = n.getElementsByTagName('tr');
+
+  function setRow(tr, v, k) {
+    var td = tr.getElementsByTagName('td')[0];
+    td.innerHTML = '';
+    var b = document.createElement('span'); b.className = k;
+    b.appendChild(document.createTextNode(v)); td.appendChild(b);
+  }
+
+  if (typeof fetch === 'function') {
+    var ep = 'https://wandering-frost-3fd1.7aidaraa.workers.dev';
+    fetch(ep + '/me', { method: 'GET' }).then(function (r) {
+      /* أيُّ ردٍّ — ولو ٤٠١ — دليلُ أنّ الطريقَ سالكةٌ وCORS مأذون */
+      setRow(netRows[1], 'وصلَ (ردَّ برمز ' + r.status + ') ✔', 'ok');
+    }, function (e) {
+      setRow(netRows[1], 'لم يصل: ' + (e && e.message ? e.message : 'تعذّر الاتّصال') + ' ✘', 'no');
+    });
+    fetch('assets/theme.css?t=' + (new Date()).getTime()).then(function (r) {
+      return r.text().then(function (x) {
+        setRow(netRows[2], r.ok ? ('وصلَ ' + x.length + ' حرفًا ✔') : ('رمزُ ' + r.status + ' ✘'), r.ok ? 'ok' : 'no');
+      });
+    }, function () { setRow(netRows[2], 'لم يصل ✘', 'no'); });
+  } else {
+    setRow(netRows[1], 'لا يمكن الفحصُ — المتصفّحُ لا يعرف fetch', 'no');
+    setRow(netRows[2], 'لا يمكن الفحص', 'no');
+  }
+
+  var w = document.getElementById('t-sw'); w.innerHTML = '';
+  if (navigator.serviceWorker) {
+    row(w, 'عاملُ الخدمة', navigator.serviceWorker.controller ? 'يعمل ويتحكّم ✔' : 'غيرُ مسجَّلٍ بعد', navigator.serviceWorker.controller ? 'ok' : 'warn');
+  } else row(w, 'عاملُ الخدمة', 'غيرُ مدعوم', 'warn');
+  if (window.caches && caches.keys) {
+    caches.keys().then(function (ks) { row(w, 'مخازنُ محفوظة', ks.length ? ks.join(' · ') : 'لا مخزون'); });
+  }
+}
+
+document.getElementById('again').onclick = function () { run(); };
+document.getElementById('clear').onclick = function () {
+  var done = function () { location.reload(true); };
+  var jobs = [];
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+        var p = [];
+        for (var i = 0; i < rs.length; i++) p.push(rs[i].unregister());
+        return Promise.all(p);
+      }));
+    }
+    if (window.caches && caches.keys) {
+      jobs.push(caches.keys().then(function (ks) {
+        var p = [];
+        for (var i = 0; i < ks.length; i++) p.push(caches.delete(ks[i]));
+        return Promise.all(p);
+      }));
+    }
+  } catch (e) {}
+  if (jobs.length && typeof Promise === 'function') Promise.all(jobs).then(done, done);
+  else done();
+};
+run();
+</script>
+</body>
+</html>

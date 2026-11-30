@@ -1,0 +1,127 @@
+{
+ "note": "سجلُّ **مرشَّحين للفحص** لا سجلُّ حقائق. كلُّ ما ههنا نقاطُ بدءٍ يجرّبها `moe discover --all` طلبًا فعليًّا، فما ردَّ ٢٠٠ سُجِّل بدليله في knowledge/moe/sources-discovered.json، وما لم يردَّ سُجِّل أنّه لم يُكتشَف. ولا يُنسَخ شيءٌ من ههنا إلى الكود، ولا يُعامَل بذر (seed) معاملةَ المصدرِ الرسميِّ قبل أن يُفحَص.",
+ "rules": {
+  "official": "نطاقاتُ moe.edu.kw وفروعُها وحدَها تُعَدُّ رسميّة",
+  "mirror": "مواقعُ إعادة النشر تُسجَّل بديلًا احتياطيًّا فقط، ولا تُعامَل مصدرًا رسميًّا",
+  "noGuessing": "لا يُضاف نطاقٌ إلى الكود لأنّه ظهر في بحثٍ خارجيّ — إنّما يُفحَص فيُسجَّل بنتيجته"
+ },
+ "allowedHosts": [
+  "moe.edu.kw",
+  "elibrary.moe.edu.kw",
+  "hasob.moe.edu.kw",
+  "e.gov.kw"
+ ],
+ "seeds": [
+  {
+   "id": "elibrary-home",
+   "url": "https://elibrary.moe.edu.kw/",
+   "kind": "home",
+   "status": "verified-200",
+   "origin": "أمرُ المالك ٢٠٢٦-٠٩",
+   "note": "المكتبةُ الإلكترونيّةُ الرسميّة — نقطةُ البدء",
+   "verifiedAt": "2026-09-06"
+  },
+  {
+   "id": "national-standards",
+   "url": "https://elibrary.moe.edu.kw/NationalStandards",
+   "kind": "curriculum",
+   "status": "verified-200",
+   "origin": "اقتراحُ ChatGPT (وسيطٌ خارجيّ) — لم يُفحَصْ بعد",
+   "note": "يُقال إنّه قسمُ «مصفوفات المدى والتتابع». لم يُتحقَّق منه — يُفحَص ويُسجَّل بنتيجته",
+   "verifiedAt": "2026-09-06"
+  },
+  {
+   "id": "students-library",
+   "url": "https://elibrary.moe.edu.kw/StudentsLibrary",
+   "kind": "books",
+   "status": "verified-200",
+   "origin": "اقتراحُ ChatGPT — لم يُفحَصْ بعد",
+   "note": "يُقال إنّها مكتبةُ الطالب (الكتبُ الدراسيّة)",
+   "verifiedAt": "2026-09-06"
+  },
+  {
+   "id": "teachers-library",
+   "url": "https://elibrary.moe.edu.kw/TeachersLibrary",
+   "kind": "books",
+   "status": "verified-200",
+   "origin": "اقتراحُ ChatGPT — لم يُفحَصْ بعد",
+   "note": "يُقال إنّها مكتبةُ المعلّم",
+   "verifiedAt": "2026-09-06"
+  },
+  {
+   "id": "moe-home",
+   "url": "https://www.moe.edu.kw/",
+   "kind": "portal",
+   "status": "unverified",
+   "origin": "أمرُ المالك",
+   "note": "الموقعُ الرسميُّ للوزارة — منه قسمُ الوثائق والأخبار"
+  },
+  {
+   "id": "hasob",
+   "url": "https://hasob.moe.edu.kw/",
+   "kind": "files",
+   "status": "unverified",
+   "origin": "اقتراحُ ChatGPT — نطاقٌ فرعيٌّ ذُكر أنّ فيه ملفَّ كتبٍ مباشرة",
+   "note": "⚠️ لم يُفحَص. لا يُبنى عليه شيءٌ حتى يظهر في صفحةٍ رسميّةٍ أو يردَّ بنفسه — ولم يظهر في أيِّ صفحةٍ رسميّةٍ فُحِصَتْ إلى ٢٠٢٦-٠٩-٠٦"
+  }
+ ],
+ "apis": {
+  "note": "واجهاتٌ استُخرِجَتْ من كودِ المكتبةِ المنشورِ نفسِه (app_studentslibrary.js · app_teacherslibrary.js) وجُرِّبَتْ فردَّتْ ٢٠٠ — ٢٠٢٦-٠٩-٠٦. ليست تخمينًا.",
+  "host": "https://elibrary.moe.edu.kw",
+  "lookups": {
+   "types": "GET /api/LibraryLookups/EducationTypes",
+   "stages": "GET /api/LibraryLookups/EducationStages/{educationTypeID}",
+   "grades": "GET /api/LibraryLookups/EducationGrades/{educationStageID}",
+   "subjects": "GET /api/LibraryLookups/EducationSubjects/{educationGradeID}"
+  },
+  "search": {
+   "endpoint": "POST /api/librarysearch",
+   "body": {
+    "BooksFor": "1=مكتبة الطالب · 2=مكتبة المعلّم",
+    "MoeYear": 2023,
+    "EducationTypeID": "int",
+    "EducationStageID": "int",
+    "EducationGradeID": "int",
+    "EducationSubjectID": "int",
+    "Term": "1|2"
+   },
+   "returns": [
+    "books",
+    "videos",
+    "examFiles"
+   ]
+  },
+  "download": {
+   "book": "GET /api/File/download/book/{bookFileID}",
+   "preview": "GET /api/File/preview/book/{bookFileID}",
+   "examFile": "GET /api/File/download/examfile/{educationExamFileID}"
+  },
+  "arabicSecondaryKeys": {
+   "educationTypeID": 8,
+   "educationStageID": 17,
+   "grades": {
+    "27": "العاشر",
+    "28": "الحادي عشر",
+    "29": "الثاني عشر"
+   },
+   "subjects": {
+    "27": {
+     "48": "اللغة العربية",
+     "49": "قواعد النحو والصرف",
+     "50": "فنون البلاغة"
+    },
+    "28": {
+     "60": "اللغة العربية",
+     "61": "قواعد النحو والصرف",
+     "62": "فنون البلاغة"
+    },
+    "29": {
+     "199": "اللغة العربية",
+     "76": "قواعد النحو والصرف"
+    }
+   },
+   "note": "الصفُّ ٢٩ لا مادّةَ «فنون البلاغة» له في قائمة الوزارة — والخطّةُ تُحيلُه إلى كتاب الحادي عشر"
+  },
+  "verified": "2026-09-06"
+ }
+}

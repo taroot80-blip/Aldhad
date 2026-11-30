@@ -1,0 +1,40 @@
+{
+  "_شرح": "معرِّفُ الجدول هو ما بين /d/ و/edit في رابط قوقل شيت. غيِّرْه هنا وحدَه — لا شيءَ آخرَ يُعدَّل.",
+  "_مجلَّد درايف": "https://drive.google.com/drive/folders/1frZgpg2X5PWyp1ztQ8eeOUAcetUI70MN",
+  "rest": {
+    "id": "1jKIvtwkkrkEiiPpUZPqXfvZfGOvGIaymT5StiF-GWYQ",
+    "أداة": "بنك",
+    "sheet": "١ — بنوك الأسئلة (العلوم)",
+    "يقابل": "content/rest.xlsx",
+    "رابط الجدول": "https://docs.google.com/spreadsheets/d/1jKIvtwkkrkEiiPpUZPqXfvZfGOvGIaymT5StiF-GWYQ/edit"
+  },
+  "school": {
+    "id": "1hzCG07Hw9EViCWF0BuuEXEHGiM6pQHS04tpG7AhMjIs",
+    "أداة": "بنك",
+    "sheet": "٢ — بنوك الأسئلة (المدرسة)",
+    "يقابل": "content/school.xlsx",
+    "رابط الجدول": "https://docs.google.com/spreadsheets/d/1hzCG07Hw9EViCWF0BuuEXEHGiM6pQHS04tpG7AhMjIs/edit"
+  },
+  "mantiq": {
+    "id": "1WXBv0YSMpLa1WjTMwBpWlgqIgqVsoN1KGHmvwEgO6Co",
+    "أداة": "بنك",
+    "sheet": "٤ — بنك مباحث الألفاظ (المنطق · أصول الفقه)",
+    "يقابل": "content/mantiq.xlsx",
+    "رابط الجدول": "https://docs.google.com/spreadsheets/d/1WXBv0YSMpLa1WjTMwBpWlgqIgqVsoN1KGHmvwEgO6Co/edit"
+  },
+  "content": {
+    "id": "1LeolUjeBaH9TwkbxHLO6GCrEV8LLd4qjxf4_cBwIUtU",
+    "أداة": "محتوى",
+    "sheet": "٣ — المحتوى العلمي (النحو · البلاغة · الصرف · التفسير · الملخّصات)",
+    "يقابل": "sheets_bank/المحتوى العلمي.xlsx  ←  data/**/*.js و content/summaries/*.json (تعديلٌ موضعيّ)",
+    "رابط الجدول": "https://docs.google.com/spreadsheets/d/1LeolUjeBaH9TwkbxHLO6GCrEV8LLd4qjxf4_cBwIUtU/edit"
+  },
+  "_أدوات": "لكلِّ جدولٍ أداتُه: «بنك» يُنزَّل كاملًا ويُكتَب فوق content/*.xlsx (sheets-to-xlsx.js)، و«محتوى» يُقابَل خليّةً خليّةً ويُرقَّع في موضعه من data/** (sheets-to-content.js). و«وثائق» بيتٌ لا مرآة: يُنشَأ التبويبُ الناقصُ ويُملأ مرّةً ولا يُكتَب فوقه أبدًا (docs-to-sheets.js). ولا تخلط الأدوات.",
+  "docs": {
+    "id": "1Bkcgq06L04t2Rt75dosxs11skuQvtddnZrYb8DvwCLE",
+    "أداة": "وثائق",
+    "sheet": "٥ — الخرائطُ والتقاريرُ العلمية",
+    "يقابل": "sheets_bank/وثائق.json  ←  تبويبٌ لكلِّ وثيقةٍ علمية (خرائطُ الكتب · تقاريرُ التدقيق · معاييرُ العمل)",
+    "رابط الجدول": "https://docs.google.com/spreadsheets/d/1Bkcgq06L04t2Rt75dosxs11skuQvtddnZrYb8DvwCLE/edit"
+  }
+}

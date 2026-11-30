@@ -1,0 +1,860 @@
+/* ============================================================
+   جِلدُ المنصّة المدرسيّة — «مكتبةُ القنديل» (هويّةُ دارِ الصاد، v792)
+   ============================================================
+   أمرُ المالك ٢٠٢٦-٠٩-١٦: «موافق على الهويّةِ البصريّةِ الجديدة لكن يبقى
+   الاسمُ دارَ الصاد» ثمّ «موافق على كلِّ شيء». والمواصفةُ كاملةً في
+   `docs/madrasa-design-system.md`.
+
+   **الاتّجاهُ واحد**: غرفةُ مطالعةٍ قديمة — رفوفُ جوز، وورقٌ اصفرَّ من القِدَم،
+   وخطٌّ عربيٌّ له أصل، وضوءُ قنديلٍ واحد. ⛔ **لا ذهبَ لامعَ ولا زجاج**، ولا
+   أزرقَ تطبيقات، ولا تدرّجاتِ نيون.
+   **والتمايزُ عن الأكاديميّة باقٍ**: هناك رَقٌّ **مُذهَّب**، وههنا ورقٌ وحبرٌ
+   وجلدٌ أخضرُ **بلا ذهب** — وحُمرةُ المخطوطاتِ للحرفِ الأوّلِ وحدَه.
+   **والأرضُ فاتحةٌ** كما أمرَ (لئلّا تُجهِد عيونَ الطلبةِ في فصلٍ مضاء).
+
+   ⚖️ **وما بقيَ من الانضباط** (قراراتُه الخمسة):
+     ١ — الخطّ: **Markazi Text** للواجهةِ والمتن، **Reem Kufi** للعناوين،
+         وAmiri للقرآنِ والشعر، وAref Ruqaa لحاشيةِ المعلّمِ وحدَها.
+     ٢ — لونٌ مُبرَزٌ واحد: **الجلدُ الأخضر**، **والنحاسُ المطفأُ للإنجازِ وحدَه**.
+     ٣ — أزرارُ التحكّمِ أيقوناتٌ خطّيّةٌ (`icons.js`) بلونِ الحبر.
+     ٤ — مسطّحٌ بلا توهّجٍ ولا لمعة — والضوءُ بقعةُ قنديلٍ واحدةٌ في الأرض.
+     ٥ — أربعُ حركات: تقليبٌ · حبرٌ · قنديلٌ · ختم — تسكن بطلبِ الجهاز.
+
+   ⚖️ **وطبقتان**: أوّليّاتٌ (`--paper-*` · `--walnut-*` · `--ink-*` · `--leather-*`
+   · `--rubric-*` · `--brass-*`) لا تُستعمَل في مكوِّن، ودلاليّاتٌ (`--c-*`) هي ما
+   يستعمله. ثمّ **خريطةُ الرموزِ القديمة** — فكلُّ صنفٍ قائمٍ يتبعها بلا تعديل.
+
+   ⛔ **ولا `color-mix()` بلا بديلٍ جاهز**: متصفّحُ تلفازِ الفصلِ ≈كروم ١٠٨.
+   ⚠️ و`.paper` في ركن المعلم **يبقى أبيضَ بحبرٍ أسود**: ورقةٌ تُطبَع.
+   ============================================================ */
+
+[data-skin="madrasa"] {
+  /* ---------- الأوّليّات ---------- */
+  --paper-0:#F8F1E1;   --paper-25:#F1E6CF;  --paper-50:#E9DCC0;  --paper-100:#E1D0AE; --paper-150:#CDB58C;
+  --walnut-400:#8A6A4A; --walnut-700:#4A2F1D; --walnut-900:#2B1C11;
+  --ink-500:#6E5B45;   --ink-700:#54432F;   --ink-900:#2A1F16;
+  --leather-50:#DCE3D2; --leather-200:#B4C4AF; --leather-500:#2F5A46; --leather-700:#1F4032;
+  --rubric-50:#F3DDD3; --rubric-600:#8C2F1E;
+  --brass-50:#EFE2C2;  --brass-400:#8A6A2E; --brass-700:#6B4F1C;
+  --lamp:#E7B366;
+
+  /* ---------- الدلاليّات ---------- */
+  --c-bg:var(--paper-25);               /* ورقٌ مصفرّ */
+  --c-surface:var(--paper-0);           /* صفحةٌ مرفوعة */
+  --c-surface-2:var(--paper-50);        /* ورقٌ أعمق */
+  --c-border:var(--paper-150);          /* مِسطرةُ الصفحة */
+  --c-border-soft:var(--paper-100);
+  --c-border-strong:var(--walnut-400);  /* ≥٣:١ — حافّةُ خشبٍ للحقولِ والأزرارِ الثانويّة */
+  --c-ink:var(--ink-900);               /* ≈١٣:١ حبرُ العفص */
+  --c-ink-2:var(--ink-700);             /* ≈٨:١ */
+  --c-ink-3:var(--ink-500);             /* ≈٥:١ — أدنى نصٍّ مقروء */
+  --c-brand:var(--leather-500);         /* جلدٌ أخضر — الورقُ عليه ≈٦٫٨:١ */
+  --c-brand-strong:var(--leather-700);  /* ≈٩:١ — نصٌّ أخضرُ صغير */
+  --c-brand-soft:var(--leather-50);
+  --c-brand-line:var(--leather-200);
+  --c-on-brand:var(--paper-0);
+  --c-spark:var(--brass-400);           /* ⛔ للإنجازِ وحدَه — نحاسٌ مطفأٌ لا ذهب */
+  --c-spark-ink:var(--brass-700);       /* ≈٦:١ */
+  --c-spark-soft:var(--brass-50);
+  --c-rubric:var(--rubric-600);         /* حُمرةُ المخطوطات — الحرفُ الأوّلُ وشارتُه وحدَهما */
+  --c-rubric-soft:var(--rubric-50);
+  --c-lamp:var(--lamp);                 /* ضوءٌ لا لون: بقعةٌ شعاعيّةٌ في الأرضِ وحدَها */
+  --c-success:#4E6B2E; --c-success-soft:#E3E8D2;
+  --c-danger:#9B2F22;  --c-danger-soft:#F3DDD3;
+  --c-warning:#8A5A12; --c-warning-soft:#F2E3C4;
+
+  /* ---------- الخطّ ---------- */
+  --f-ui:'Markazi Text','Noto Naskh Arabic','Tajawal','Cairo',Tahoma,serif;
+  --f-display:'Reem Kufi','Markazi Text','Tajawal',Tahoma,sans-serif;
+  --f-quran:'Amiri','Traditional Arabic','Sakkal Majalla',serif;
+  --f-note:'Aref Ruqaa','Markazi Text',serif;
+  /* Markazi أصغرُ عينًا من Tajawal — فالسلّمُ أكبرُ درجة، **وجذرُ الصفحةِ ١٨px**
+     (أدناه) فأصغرُ نصٍّ ≈١٧px على الحاسوبِ و١٦ على الهاتف. ⛔ ولا مقاسَ نصٍّ
+     بالـ`rem` الحرفيِّ دون `--fs-caption` في ملفٍّ مدرسيّ — الرموزُ وحدَها. */
+  --fs-display:2.25rem; --fs-h1:1.75rem; --fs-h2:1.4rem; --fs-h3:1.2rem;
+  --fs-body:1.125rem; --fs-ui:1.0625rem; --fs-small:1rem; --fs-caption:.9375rem;
+
+  /* ---------- الشكلُ والمسافاتُ والارتفاع ---------- */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px;
+  /* زوايا التجليدِ لا الفقاعات */
+  --r-sm:3px; --r-md:5px; --r-lg:8px; --r-pill:999px;
+  --e-0:none;
+  --e-1:0 1px 0 rgba(74,47,29,.08), 0 1px 3px rgba(74,47,29,.06);
+  --e-2:0 6px 16px rgba(74,47,29,.12), 0 2px 4px rgba(74,47,29,.07);
+  --e-3:0 18px 40px rgba(43,28,17,.22);
+  --tap:44px;
+  /* الملمس: أليافُ ورقٍ ٣٪ وبقعةُ قنديلٍ أعلى اليمين (اتّجاهُ القراءة) */
+  --tex-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tex-lamp:radial-gradient(ellipse 70% 38% at 94% 0%, rgba(231,179,102,.26), rgba(231,179,102,0) 70%);
+
+  /* ---------- الحركة: أربعٌ لا خامسَ لها ---------- */
+  --t-fast:120ms; --t-base:180ms; --t-slow:260ms;
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --ease-inout:cubic-bezier(.4,0,.2,1);
+
+  /* سهمُ الطيِّ الواحد — قناعٌ يُلوَّن بلونِ النصّ */
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+
+  /* ============================================================
+     خريطةُ الرموزِ القديمة ← الدلاليّة
+     ============================================================ */
+  --vellum:var(--c-bg);
+  --vellum-deep:var(--c-surface-2);
+  --vellum-card:var(--c-surface);
+  --ink:var(--c-ink);
+  --ink-soft:var(--c-ink-2);
+  --ink-faint:var(--c-ink-3);
+  --royal:var(--c-brand);
+  --royal-bright:var(--leather-200);
+  /* ⚖️ **`--gold` القديمُ «لونُ التمييز» لا الذهب** — فهو الجلدُ الأخضر. */
+  --gold:var(--c-brand);
+  --gold-deep:var(--c-brand-strong);
+  --gold-bright:var(--c-spark-soft);
+  --gold-tint:var(--c-brand-soft);
+  --royal-tint:var(--c-brand-soft);
+  --line:var(--c-border);
+  --line-soft:var(--c-border-soft);
+  --shadow-rgb:74,47,29;
+  --shadow-soft:var(--e-1);
+  --shadow-lift:var(--e-2);
+  --sheen-top:none;
+  --radius-card:var(--r-md);
+  /* ألوانُ المجالاتِ جلودُ كتبٍ لا ألوانُ شاشات */
+  --k-nahw:#2E5E6B; --k-sarf:#8A5A12; --k-balagha:#7A2E3E; --k-imla:#6B4F1C;
+  --k-madrasa:var(--c-brand);
+  --ok:var(--c-success);
+  --warn:var(--c-danger);
+  --font-display:var(--f-display);
+  --font-body:var(--f-ui);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="madrasa"] { --t-fast:0ms; --t-base:0ms; --t-slow:0ms; }
+}
+
+/* ============================================================
+   🔠 جذرُ المقاس (أمرُ المالك ٢٠٢٦-٠٩-١٦: «الخطُّ صغير… كبِّرْه دون أن
+   تفسدَ الجمالَ والتناسق»)
+   ============================================================
+   كلُّ مقاساتِ المنصّةِ المدرسيّةِ بالـ`rem`، فرفعُ الجذرِ يكبِّرها كلَّها
+   **بنسبةٍ واحدةٍ** — فيبقى التناسبُ بين العنوانِ والمتنِ والوسمِ كما صُمِّم.
+   ١٨px على الحاسوبِ (١٦ × ١١٢٫٥٪) و١٧ على الهاتف. */
+html[data-skin="madrasa"] { font-size:112.5%; }
+@media (max-width:640px) { html[data-skin="madrasa"] { font-size:106.25%; } }
+
+/* ============================================================
+   الأساس
+   ============================================================ */
+[data-skin="madrasa"] body {
+  font-family:var(--f-ui); background-color:var(--c-bg); color:var(--c-ink);
+  /* 🪔 الورقُ تحت القنديل: أليافٌ ٣٪ وبقعةُ ضوءٍ أعلى اليمين — لا تدرّجَ غيرُها */
+  background-image:var(--tex-lamp), var(--tex-grain);
+  background-repeat:no-repeat, repeat;
+  font-size:var(--fs-body); line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+[data-skin="madrasa"] :focus-visible { outline:3px solid var(--c-brand); outline-offset:2px; }
+/* الزرُّ يرث مقاسَ نصِّ صفحتِه — لا مقاسَ المتصفّحِ الافتراضيَّ (١٣px) الذي كان
+   يُصغِّر أزرارَ «افتحْ صفحتَه» (`.fold-open`) — وبأدنى خصوصيّةٍ فلا يغلب صنفًا */
+:where([data-skin="madrasa"]) button, :where([data-skin="madrasa"]) select { font-size:inherit; }
+[data-skin="madrasa"] h1, [data-skin="madrasa"] h2, [data-skin="madrasa"] h3 { font-weight:700; text-wrap:balance; }
+/* ✒️ **العناوينُ بالكوفيّ وحدَها** — والكوفيُّ للقصيرِ لا للفقرة، ووزنُه ٥٠٠/٧٠٠ */
+[data-skin="madrasa"] h1, [data-skin="madrasa"] h2 { font-family:var(--f-display); font-weight:500; letter-spacing:0; }
+[data-skin="madrasa"] #panel h2, [data-skin="madrasa"] .panel h2 { font-size:var(--fs-h1); line-height:1.4; margin:.25rem 0 .75rem; }
+[data-skin="madrasa"] #panel h3, [data-skin="madrasa"] .panel h3 { font-size:var(--fs-h3); color:var(--c-ink); }
+[data-skin="madrasa"] .frsan-gold-text { color:var(--c-brand-strong); }
+
+/* ============================================================
+   الأزرار — أساسيٌّ مصمَت · ثانويٌّ بحدّ · خطر
+   ============================================================
+   ⚖️ `.frsan-btn-gold` اسمٌ قديمٌ **للزرِّ الأساسيّ** في كلِّ الأدوات —
+   فيبقى الاسمُ ويصير الأزرقَ المصمَتَ بلا تدرّجٍ ولا لمعة. */
+[data-skin="madrasa"] .frsan-btn {
+  font-family:var(--f-ui); font-weight:600; font-size:var(--fs-ui); letter-spacing:0;
+  min-height:var(--tap); padding:.5rem 1.1rem; border-radius:var(--r-md); line-height:1.3;
+  transition:background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out),
+             box-shadow var(--t-fast) var(--ease-out), transform 80ms var(--ease-out);
+}
+[data-skin="madrasa"] .frsan-btn::before { display:none; }
+[data-skin="madrasa"] .frsan-btn:hover { transform:none; }
+[data-skin="madrasa"] .frsan-btn:active { transform:scale(.98); }
+[data-skin="madrasa"] .frsan-btn:focus-visible { outline:3px solid var(--c-brand); outline-offset:2px; }
+[data-skin="madrasa"] .frsan-btn-sm { min-height:36px; padding:.35rem .75rem; font-size:var(--fs-small); border-radius:var(--r-sm); }
+[data-skin="madrasa"] .frsan-btn-lg { min-height:52px; padding:.8rem 1.6rem; font-size:var(--fs-body); }
+[data-skin="madrasa"] .frsan-btn-gold,
+[data-skin="madrasa"] .frsan-btn-primary {
+  /* 📗 جلدٌ مشغول: خطٌّ داخليٌّ أفتحُ لا لمعة */
+  background:var(--c-brand); color:var(--c-on-brand); border:1px solid var(--c-brand-strong);
+  box-shadow:inset 0 0 0 1px rgba(248,241,225,.22); text-shadow:none;
+}
+[data-skin="madrasa"] .frsan-btn-gold:hover,
+[data-skin="madrasa"] .frsan-btn-primary:hover { background:var(--c-brand-strong); border-color:var(--c-brand-strong); box-shadow:inset 0 0 0 1px rgba(248,241,225,.22); filter:none; }
+[data-skin="madrasa"] .frsan-btn-ghost {
+  background:var(--c-surface); color:var(--c-ink); border:1px solid var(--c-border-strong); box-shadow:none;
+}
+[data-skin="madrasa"] .frsan-btn-ghost:hover { background:var(--c-surface-2); border-color:var(--c-ink-3); box-shadow:none; }
+[data-skin="madrasa"] .frsan-btn-ghost.on, [data-skin="madrasa"] .frsan-btn-ghost.active {
+  background:var(--c-brand-soft); color:var(--c-brand-strong); border-color:var(--c-brand); box-shadow:none;
+}
+[data-skin="madrasa"] .frsan-btn-danger { background:var(--c-surface); color:var(--c-danger); border:1px solid var(--c-danger); }
+[data-skin="madrasa"] .frsan-btn-danger:hover { background:var(--c-danger-soft); box-shadow:none; }
+[data-skin="madrasa"] .frsan-btn:disabled {
+  opacity:1; background:var(--c-surface-2); color:var(--c-ink-3); border-color:var(--c-border); cursor:not-allowed;
+}
+[data-skin="madrasa"] .frsan-badge { background:var(--c-brand); color:var(--c-on-brand); }
+
+/* 🖼️ الأيقونةُ الخطّيّةُ داخلَ الزرّ (`icons.js`) — والإيموجي خلفَها
+   مخفيٌّ بصريًّا فيبقى نصُّ الزرِّ كما كان لمن يقرؤه */
+[data-skin="madrasa"] .fi { width:1.25em; height:1.25em; flex:none; display:inline-block; vertical-align:-.25em; }
+[data-skin="madrasa"] .fi-e {
+  position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+[data-skin="madrasa"] .frsan-btn.fi-only { min-width:var(--tap); padding-inline:.6rem; }
+[data-skin="madrasa"] .frsan-btn-sm.fi-only { min-width:36px; padding-inline:.45rem; }
+
+/* 🏛️ **أيقونةُ المحتوى — المرحلةُ الأولى** (أمرُ المالك ٢٠٢٦-٠٩-١٧: «الإيموجي
+   يفقد المنصّةَ الفخامة… ابدأْ بالمرحلةِ الأولى»)
+   ▸ `fi-m` رمزُ بابِ اللوحِ وبطاقةِ الأداة — بلونِ الحبرِ الهادئ.
+   ▸ `fi-h` رمزُ صدرِ عنوانِ الأداة — بالجلدِ الأخضر، وهو لونُ التمييزِ الواحد.
+   ⚖️ **والقلمُ أدقُّ كلّما كبُرَ الرسم** (1.6 لا 2): خطٌّ ثخينٌ في ٤٠px يصير
+   كتلةً، والمخطوطُ خطٌّ لا كتلة. */
+[data-skin="madrasa"] .fi-m, [data-skin="madrasa"] .fi-h { stroke-width:1.6; }
+/* وأيقونةُ المتنِ (`fi-t`): في الجملةِ والزرِّ ذي الكلمات — بمقاسِ الحرفِ ولونِ النصِّ الذي تقومُ مقامَه */
+[data-skin="madrasa"] .fi-t { width:1.1em; height:1.1em; vertical-align:-.2em; margin-inline:.02em .12em; stroke-width:1.9; }
+[data-skin="madrasa"] .fi-m { width:1.1em; height:1.1em; color:var(--c-ink-2); display:block; margin-inline:auto; }
+[data-skin="madrasa"] .fi-h { width:.9em; height:.9em; color:var(--c-brand); vertical-align:-.06em; margin-inline-end:.4rem; }
+
+/* ============================================================
+   البطاقة — مسطّحةٌ بحدّ، بلا خيطٍ ذهبيٍّ ولا رفع
+   ============================================================ */
+[data-skin="madrasa"] .frsan-card,
+[data-skin="madrasa"] .frsan-panel,
+[data-skin="madrasa"] .frsan-journey-card {
+  background:var(--c-surface); border:1px solid var(--c-border); border-radius:var(--r-md); box-shadow:none;
+}
+[data-skin="madrasa"] .frsan-card::after { display:none; }
+[data-skin="madrasa"] button.frsan-card:hover { transform:none; box-shadow:var(--e-1); border-color:var(--c-border-strong); }
+[data-skin="madrasa"] button.frsan-card:active { transform:scale(.99); }
+
+/* ============================================================
+   الحقول — حدٌّ يُرى (٣:١) وحلقةُ تركيز
+   ============================================================ */
+[data-skin="madrasa"] select,
+[data-skin="madrasa"] textarea,
+[data-skin="madrasa"] input[type="text"], [data-skin="madrasa"] input[type="email"],
+[data-skin="madrasa"] input[type="password"], [data-skin="madrasa"] input[type="number"],
+[data-skin="madrasa"] input[type="date"], [data-skin="madrasa"] input[type="search"],
+[data-skin="madrasa"] input:not([type]) {
+  font-family:var(--f-ui); background:var(--c-surface); color:var(--c-ink);
+  border:1px solid var(--c-border-strong); border-radius:var(--r-sm); letter-spacing:0;
+}
+[data-skin="madrasa"] select:focus, [data-skin="madrasa"] textarea:focus, [data-skin="madrasa"] input:focus {
+  outline:none; border-color:var(--c-brand); box-shadow:0 0 0 3px var(--c-brand-line);
+}
+[data-skin="madrasa"] input::placeholder, [data-skin="madrasa"] textarea::placeholder { color:var(--c-ink-3); }
+[data-skin="madrasa"] input[type="checkbox"], [data-skin="madrasa"] input[type="radio"] { accent-color:var(--c-brand); }
+
+/* ============================================================
+   الطيُّ — سهمٌ واحدٌ في نهايةِ السطر
+   ============================================================
+   ⚖️ كان أربعةَ رموز (▸ ▾ ▶ ◀) في مواضعَ مختلفة. فالعلامةُ الأصليّةُ
+   تُخفى، وكلُّ `summary` بلا سهمٍ خاصٍّ يأخذ هذا — وما له نمطٌ خاصٌّ
+   يستعمل `--chev` نفسَه (`mu3allim.css` · `alsad-wheel.css`). */
+[data-skin="madrasa"] summary { list-style:none; }
+[data-skin="madrasa"] summary::-webkit-details-marker { display:none; }
+:where([data-skin="madrasa"] details) > summary { cursor:pointer; }
+:where([data-skin="madrasa"] details) > summary::after {
+  content:''; display:inline-block; width:.95em; height:.95em; margin-inline-start:.45em; vertical-align:-.12em;
+  background:currentColor; opacity:.55;
+  -webkit-mask:var(--chev) center/contain no-repeat; mask:var(--chev) center/contain no-repeat;
+  transition:transform var(--t-base) var(--ease-out);
+}
+:where([data-skin="madrasa"] details[open]) > summary::after { transform:rotate(180deg); }
+/* والبطاقةُ المطويّةُ سهمُها في نهايةِ سطرِها كسائرِ البطاقات */
+:where([data-skin="madrasa"] details.card) > summary { display:flex; align-items:center; gap:.4rem; }
+:where([data-skin="madrasa"] details.card) > summary::after { margin-inline-start:auto; flex:none; }
+/* 📩 زرُّ الملاحظةِ العائمُ (من `assets/academy/feedback.js`) بلونِ الواجهة */
+[data-skin="madrasa"] #frsan-fb-float { color:var(--c-brand-strong); }
+:where([data-skin="madrasa"] details[open]) > :not(summary) { animation:dad-appear var(--t-base) var(--ease-out); }
+
+/* ============================================================
+   الحركة — المفرداتُ الأربع
+   ============================================================
+   تقليب (ظهورُ الصفحة) · حبر (انكشافُ العنوانِ من اليمين) · قنديل (في القصّة) ·
+   ختم (الإنجاز — والصنفُ `dad-spark` اسمُه القديمُ باقٍ لمن يستدعيه) */
+@keyframes dad-appear { from { opacity:0; transform:translateX(-12px); } to { opacity:1; transform:none; } }
+@keyframes dad-ink { from { clip-path:inset(0 0 0 100%); } to { clip-path:inset(0); } }
+@keyframes dad-spark {
+  0% { transform:scale(1.12) rotate(-4deg); box-shadow:0 0 0 0 rgba(138,106,46,.55); }
+  60% { transform:scale(.98) rotate(0); box-shadow:0 0 0 4px rgba(138,106,46,.25); }
+  100% { transform:scale(1) rotate(0); box-shadow:0 0 0 6px rgba(138,106,46,0); }
+}
+[data-skin="madrasa"] .dad-spark { animation:dad-spark 180ms var(--ease-out) 1; }
+[data-skin="madrasa"] .dad-ink { animation:dad-ink 520ms var(--ease-out) both; }
+[data-skin="madrasa"] .frsan-fade-in, [data-skin="madrasa"] .frsan-enter { animation:dad-appear var(--t-base) var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  @keyframes dad-appear { from { opacity:0; } to { opacity:1; } }
+  @keyframes dad-spark { 0%, 100% { box-shadow:0 0 0 3px rgba(138,106,46,.6); } }
+  @keyframes dad-ink { from { opacity:0; } to { opacity:1; } }
+  [data-skin="madrasa"] *, [data-skin="madrasa"] *::before, [data-skin="madrasa"] *::after {
+    animation-iteration-count:1 !important; scroll-behavior:auto !important;
+  }
+}
+
+/* ============================================================
+   السويتشان: 🎒 متعلّم/👨‍🏫 معلّم · 🛡️ فردي/👥 جماعي
+   ============================================================
+   كانا في القلعة وحدَها، فصارا في **مدخل المنصّة** أيضًا (أمرُ المالك
+   ٢٠٢٦-٠٩-٠٥: «لازم يكون في أول صفحة») — فالأنماطُ نزلت ههنا كي
+   تشترك فيها الصفحتان بلا تكرار. */
+[data-skin="madrasa"] .switches { display:flex; justify-content:center; gap:.7rem; flex-wrap:wrap; margin:0 0 1.2rem; }
+[data-skin="madrasa"] .sw { display:inline-flex; align-items:center; gap:.5rem; cursor:pointer; font-family:inherit;
+  background:var(--c-surface); border:1px solid var(--c-border-strong); border-radius:var(--r-pill); padding:.28rem .6rem; }
+[data-skin="madrasa"] .sw .s { font-weight:700; white-space:nowrap; transition:opacity var(--t-base),color var(--t-base); }
+[data-skin="madrasa"] .sw .s.off { color:var(--c-ink-3); opacity:.6; }
+[data-skin="madrasa"] .sw .knob { position:relative; width:2.5rem; height:1.35rem; border-radius:var(--r-pill); flex:none;
+  background:var(--c-border-strong); transition:background var(--t-base); }
+[data-skin="madrasa"] .sw .knob.on { background:var(--c-brand); }
+[data-skin="madrasa"] .sw .knob i { position:absolute; top:.15rem; right:.15rem; width:1.05rem; height:1.05rem;
+  border-radius:50%; background:var(--c-surface); box-shadow:0 1px 3px rgba(0,0,0,.25); transition:all var(--t-base) var(--ease-out); }
+[data-skin="madrasa"] .sw .knob.on i { right:auto; left:.15rem; }
+
+/* ============================================================
+   شِعارُ الصاد في العناوين (أمرُ المالك ٢٠٢٦-٠٩-١٠)
+   ============================================================
+   حرفٌ واحدٌ يقوم مقامَ الرمز — **ونسخةٌ واحدةٌ منه**. 🪔 **وفي «مكتبةِ القنديل»
+   صارَ حرفًا أوّلَ مخطوطًا**: الصادُ بحُمرةِ المخطوطاتِ على رقعةِ ورقٍ بإطارِ
+   خطّين — لا تدرّجَ أزرقَ ولا حلقةَ ذهب. */
+[data-skin="madrasa"] .dad-mark {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:1.5em; height:1.5em; margin-inline-end:.3em; vertical-align:-.3em;
+  background:var(--c-surface); color:var(--c-rubric); border-radius:var(--r-sm);
+  font-family:var(--f-display); font-weight:700; line-height:1;
+  box-shadow:inset 0 0 0 1px var(--c-border-strong), inset 0 0 0 3px var(--c-surface), inset 0 0 0 4px var(--c-border);
+}
+/* 🎨 **والرقعةُ صارت نجمةً ثمانيّةً من Canva** (٢٠٢٦-٠٩-٢٧): خطّا جوزٍ وزخرفةٌ ذهبيّةٌ وحُمرةُ مخطوطٍ
+   في الأركان — والصادُ حرفٌ بخطِّ الدارِ في جوفِها لا صورة. والرقعةُ القديمةُ أعلاه بديلٌ إن غابت. */
+[data-skin="madrasa"] .dad-mark {
+  font-size:.76em; width:2.08em; height:2.08em; padding-bottom:.22em; box-sizing:border-box;
+  vertical-align:-.55em; border-radius:var(--r-sm);
+  background:var(--c-surface) url("../brand/emblem-frame.webp") center / cover no-repeat;
+  box-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+/* 🖼️ رسومُ الشاشاتِ الفارغة (Canva ٢٠٢٦-٠٩-٢٧) — فوقَ سطرِها، صغيرةٌ لا تزاحم */
+[data-skin="madrasa"] .illu { display:flex; flex-direction:column; align-items:center; gap:.4rem; text-align:center; }
+[data-skin="madrasa"] .illu img { width:min(9.5rem, 38vw); height:auto; mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(circle at center, #000 56%, transparent 72%);
+          mask-image:radial-gradient(circle at center, #000 56%, transparent 72%); }
+
+/* ============================================================
+   🧭 الصفحاتُ والرجوعُ الواحد (`pages.js` — القاعدتان العامّتان ٢٠٢٦-٠٩-١٦)
+   ============================================================
+   «لا فتحَ داخلَ الصفحةِ المفتوحة» · «زرُّ رجوعٍ واحدٌ ظاهرٌ مع مسار».
+   ▸ الطيّةُ المفتوحةُ صفحةً (`data-pg-cur`): كلُّ ما سواها على طريقِها
+     مخفيّ (`data-pg-hide`)، وعنوانُها رأسُ الصفحةِ لا يُضغَط.
+   ▸ الطيّةُ المفتوحةُ ابتداءً قسمٌ ثابتٌ (`data-pg-static`) بلا سهم.
+   ▸ زرُّ الرجوعِ الداخليُّ في الأدوات (`.sub-back`) مخفيٌّ — يضغطه زرُّ الرأس. */
+[data-skin="madrasa"] [data-pg-hide] { display:none !important; }
+[data-skin="madrasa"] details[data-pg-path] > summary { display:none !important; }
+[data-skin="madrasa"] details[data-pg-cur],
+[data-skin="madrasa"] details[data-pg-path] {
+  border:0 !important; background:transparent !important; box-shadow:none !important;
+  padding:0 !important; margin:0 !important; border-radius:0 !important; overflow:visible !important;
+}
+[data-skin="madrasa"] details[data-pg-cur]::before, [data-skin="madrasa"] details[data-pg-path]::before { display:none !important; }
+[data-skin="madrasa"] details[data-pg-cur] > summary {
+  pointer-events:none; cursor:default; display:block !important; font-size:var(--fs-h1) !important; font-weight:700 !important;
+  line-height:1.35; color:var(--c-ink) !important; padding:.25rem 0 .75rem !important; margin:0 !important;
+  background:none !important; border:0 !important;
+}
+[data-skin="madrasa"] details[data-pg-cur] > summary .faint,
+[data-skin="madrasa"] details[data-pg-cur] > summary .khz-desc { display:block; font-size:var(--fs-small); font-weight:500; margin-top:.2rem; }
+[data-skin="madrasa"] details[data-pg-cur] > summary::after,
+[data-skin="madrasa"] details[data-pg-cur] > summary .khz-name::after,
+[data-skin="madrasa"] details[data-pg-static] > summary::after,
+[data-skin="madrasa"] details[data-pg-static] > summary .khz-name::after { display:none !important; }
+[data-skin="madrasa"] details[data-pg-static] > summary { cursor:default; }
+[data-skin="madrasa"] details[data-pg-cur] > :not(summary) { animation:dad-appear var(--t-base) var(--ease-out); }
+[data-skin="madrasa"] #tool-mount .sub-back, [data-skin="madrasa"] #pg-mount .sub-back { display:none !important; }
+/* السطرُ العلويّ: رجوعٌ · مسارٌ · الصفُّ والفصلُ باهتَين */
+[data-skin="madrasa"] .mp-nav { flex-wrap:nowrap; align-items:center; }
+[data-skin="madrasa"] .mp-nav .mp-crumb { color:var(--c-ink); font-weight:700; font-size:var(--fs-ui); min-width:0; }
+[data-skin="madrasa"] .mp-nav .mp-ctx { color:var(--c-ink-3); font-size:var(--fs-caption); margin-inline-start:auto; white-space:nowrap; }
+@media (max-width:40rem) {
+  [data-skin="madrasa"] .mp-nav { flex-wrap:wrap; }
+  [data-skin="madrasa"] .mp-nav .mp-ctx { flex-basis:100%; margin:0; }
+}
+
+/* ============================================================
+   📐 عناوينُ الطيّاتِ على الهاتف · وأهدافُ اللمس (البندان ١٢ و١٣)
+   ============================================================
+   «ما يظهر للطالب» كان ينكسر سطرَين لأنّ وصفَه الباهتَ يزاحمه في السطر —
+   فالوصفُ تحتَ العنوان. وكلُّ ما يُلمَس ≥٤٠ بكسلًا، وكلُّ نصٍّ ≥١٣ بكسلًا. */
+:where([data-skin="madrasa"] details.card, [data-skin="madrasa"] details.pe-sec) > summary { flex-wrap:wrap; }
+:where([data-skin="madrasa"] details.card, [data-skin="madrasa"] details.pe-sec) > summary > .faint { order:3; flex-basis:100%; font-weight:500; }
+:where([data-skin="madrasa"] details.card, [data-skin="madrasa"] details.pe-sec) > summary::after { order:2; }
+[data-skin="madrasa"] small { font-size:var(--fs-caption); }
+@media (max-width:40rem) {
+  [data-skin="madrasa"] .acc-md-b { min-height:40px; padding-inline:.8rem; }
+  [data-skin="madrasa"] .tt select { min-height:40px; min-width:4.5rem; font-size:var(--fs-caption); }
+  [data-skin="madrasa"] .bk-l a, [data-skin="madrasa"] .pg-link { display:inline-flex; align-items:center; min-height:40px; padding-inline:.35rem; }
+  [data-skin="madrasa"] .acc-link { display:inline-flex; align-items:center; min-height:40px; }
+  [data-skin="madrasa"] .nv-i { min-width:40px; min-height:40px; }
+  [data-skin="madrasa"] input[type="checkbox"] { width:22px; height:22px; }
+}
+
+/* ============================================================
+   📩 الزرُّ العائمُ لا يحجب (أمرُ المالك ٢٠٢٦-٠٩-١٦ — البند ١)
+   ============================================================
+   كان يستقرُّ فوق حقولِ الدفترِ وصفوفِ القوائم. فأمران:
+   ▸ **هامشٌ سفليٌّ** يتّسع له، فآخرُ عنصرٍ في الصفحةِ لا يقع تحتَه.
+   ▸ **يغيب بالتمريرِ نازلًا ويعود صاعدًا** (`pages.js` يكتب `fb-away`). */
+/* ⚖️ **والهامشُ بقدرِ الصفِّ العائمِ لا أكثر** (قِيسَ ٢٠٢٦-٠٩-٢٠): الأزرارُ
+   الثلاثةُ **صفٌّ واحد** ارتفاعُه ٣rem عند ١٫١rem من الأسفل — أي ٤٫١rem،
+   فـ٥rem تكفيه وتزيد. ⚑ وكان ٥٫٥rem فجاوزت شاشةُ «صفّي» سقفَ ازدحامِها
+   ببكسلٍ واحد (٩٦١ من ٩٦٠)، **والسقفُ ينزل ولا يصعد**. */
+[data-skin="madrasa"] body { padding-bottom:calc(5rem + env(safe-area-inset-bottom)) !important; }
+[data-skin="madrasa"] #frsan-fb-float {
+  transition:transform var(--t-slow) var(--ease-out), opacity var(--t-slow) var(--ease-out) !important;
+}
+[data-skin="madrasa"] #frsan-fb-float.fb-away { transform:translateY(170%) !important; opacity:0 !important; pointer-events:none; }
+/* ⛶💾 والزرّانِ العائمانِ معه (أمرُ المالك ٢٠٢٦-٠٩-٢٠) — يغيبانِ نازلًا ويعودانِ صاعدًا */
+[data-skin="madrasa"] #frsan-ft-full, [data-skin="madrasa"] #frsan-ft-save {
+  transition:transform var(--t-slow) var(--ease-out), opacity var(--t-slow) var(--ease-out) !important;
+}
+[data-skin="madrasa"] #frsan-ft-full.fb-away, [data-skin="madrasa"] #frsan-ft-save.fb-away {
+  transform:translateY(170%) !important; opacity:0 !important; pointer-events:none;
+}
+
+/* ============================================================
+   🎞️ وما دام العرضُ قائمًا في الصفحةِ فلا شيءَ فوقَه (٢٠٢٦-٠٩-٢٠)
+   ============================================================
+   العرضُ إطارٌ يملأ الصفحةَ (`#frsan-deck-frame`)، فالأزرارُ العائمةُ
+   وشريطُ «نسخةٌ جديدة» لو بقيت لَرَكِبَت الشريحةَ أمام الصفّ. */
+body.deck-open #frsan-fb-float,
+body.deck-open #frsan-ft-full,
+body.deck-open #frsan-ft-save,
+body.deck-open #frsan-ft-msg,
+body.deck-open #frsan-sw-bar { display:none !important; }
+
+/* ============================================================
+   🪔 مكتبةُ القنديل — المكوّناتُ الخاصّة (v792)
+   ============================================================
+   ▸ **حافّةُ الرفّ**: رأسُ اللوحِ يقوم على خطٍّ من خشبِ الجوز.
+   ▸ **سطرُ الفهرس**: المسارُ بخطِّ المتنِ ٦٠٠ وفاصلُه «›».
+   ▸ **البطاقةُ ورقةٌ مرفوعة**: حدٌّ بلونِ المِسطرة وظلٌّ دافئٌ رفيع.
+   ▸ **حاشيةُ المعلّم** (`.dad-note`): رقعةٌ ولا دون ١٨px. */
+[data-skin="madrasa"] .frsan-card, [data-skin="madrasa"] .card { box-shadow:var(--e-1); }
+[data-skin="madrasa"] .mp-bar { border-bottom:1px solid var(--c-border); }
+[data-skin="madrasa"] .mp-nav .mp-crumb { font-weight:600; }
+[data-skin="madrasa"] .dad-note { font-family:var(--f-note); font-size:var(--fs-body); color:var(--c-ink-2);
+  border-inline-start:3px solid var(--c-rubric); padding-inline-start:.7rem; }
+[data-skin="madrasa"] .card-t { font-weight:700; }
+[data-skin="madrasa"] ::selection { background:var(--c-brand-soft); color:var(--c-ink); }
+
+/* ============================================================
+   🗄️ أرضُ الرفوف والورقُ البرديّ (أمرُ المالك ٢٠٢٦-٠٩-١٧)
+   ============================================================
+   اقتراحُه الأوّل: «الصورُ البنّيّةُ في خلفيّةِ القصّةِ جدًّا فخمة، ما رأيك
+   لو جعلنا المساحاتِ الفارغةَ في المنصّةِ نفسَ الصورة، لكن أيُّ محتوًى يبقى
+   في بوكسٍ ولونُه كما هو الآن حتّى لا يحجبَ اللونُ الغامقُ المحتوى؟».
+
+   ⚖️ **ولا تنقض «الأرضَ الفاتحة»** (أمرَه في «مكتبةِ القنديل»): علّتُها
+   المنصوصةُ إجهادُ العينِ بالقراءة، **والقراءةُ كلُّها على ورقٍ فاتحٍ كما
+   كانت** — وهو نصُّه حين رُوجِعَ: «النصوصُ تبقى ببوكسٍ فاتح، والغامقُ فقط
+   الخلفيّة». 📌 فالأمرُ يُقاس بعلّتِه لا بلفظِه.
+
+   ثمّ أتمَّها بثلاثةٍ (٠٩-١٧ بعد الصور):
+     ١ — «البوكساتُ الفاتحةُ تحتاج بروازَ إيحاءِ الورقِ البرديِّ القديم».
+     ٢ — «ولا تجعلْ كلمةً واحدةً على الداكنِ مباشرةً بلا تناظر».
+     ٣ — «ولعلْ لو جعلتَ على الخلفيّةِ قليلًا من التغبيشِ لكان أجمل».
+
+   ⚖️ **فصارت ثلاثُ طبقات**:
+     ▸ **الأرضُ**: رفوفٌ وكعوبُ كتبٍ بحوافَّ **مُدرَّجةٍ لا قاطعة** — وهو
+       «التغبيش». ⛔ ولا `filter:blur` على طبقةٍ ثابتةٍ ملءَ الشاشة: تلفازُ
+       الفصلِ ≈كروم ١٠٨ بمعالجٍ ضعيف، فالتدرّجُ يعطي الأثرَ بلا كلفةِ رسم.
+     ▸ **الورقُ**: كلُّ صندوقٍ **برديٌّ مُبرْوَز** — خيطٌ داخليٌّ مزدوجٌ
+       (فراغٌ فاتحٌ ثمّ خطُّ مِسطرة) وحوافُّ معتَّقةٌ بظِلٍّ داخليٍّ دافئ،
+       وأليافُ الورقِ انتقلت إليه من الجسم (فالجسمُ صارَ خشبًا).
+     ▸ **ولا لفظَ على الخشب**: كلُّ نصٍّ كان على الأرضِ صارَ في شريطٍ
+       برديٍّ مثلِه — الرأسُ والمسارُ ورأسُ الصنفِ وعنوانُ الأداةِ والتذييل.
+       ⛔ فلا `--c-on-shelf` بعد اليوم، ولا حبرٌ فاتحٌ على داكن.
+
+   ⚠️ و`.paper` لا تُمَسّ (ورقةٌ تُطبَع)، و`@media print` يردُّ الأرضَ بيضاء.
+   ============================================================ */
+[data-skin="madrasa"] {
+  --shelf-0:#191209;
+  /* 🌫️ **التغبيشُ ليونةُ حافّةٍ لا محوُ تفصيل** (استدراكُ المالك ٢٠٢٦-٠٩-١٧:
+     «التغبيشُ أزالَ تفاصيلَ الخلفيّة، فعالجِ الأمر»): أوّلُ تنفيذٍ مدَّ
+     التدرّجَ بين كلِّ لونَين فذابتِ الكعوبُ لطخةً واحدة، وزادَ الحجابُ ٧٨٪
+     فذهبَ ما بقيَ. ✅ **فالعلاجُ ثلاثةٌ**: لكلِّ كعبٍ **مساحةٌ ثابتةٌ** ثمّ
+     حافّةٌ ليّنةٌ في أربعةِ بكسلاتٍ لا في اثنَي عشر؛ وفُرِّقَ بين الكعوبِ
+     في **الإضاءةِ** لا في اللونِ وحدَه؛ وخُفِّضَ الحجابُ ٧٨٪ ← ٥٦٪
+     والظِّلُّ الجامعُ ٤٦٪ ← ٣٢٪.
+     📚 وزِيدَ **شريطُ عناوينِ الكعوب** (`--tex-shelf-labels`): بندٌ باهتٌ
+     يعبر الكتبَ في كلِّ رفّ — وهو ما يجعل العينَ تقرؤها كتبًا لا خطوطًا. */
+  --tex-shelf-spines:repeating-linear-gradient(90deg,
+    #4A3423 0px, #4A3423 20px, #382819 24px, #382819 40px,
+    #2F4A38 44px, #2F4A38 62px, #5C4229 66px, #5C4229 90px,
+    #6B3038 94px, #6B3038 110px, #392B1A 114px, #392B1A 138px,
+    #6E5628 142px, #6E5628 158px, #2A2016 162px, #2A2016 180px, #4A3423 184px);
+  /* لوحُ الرفّ: ظلٌّ تحتَ الكتبِ، ثمّ وجهُ اللوحِ مضاءً، ثمّ ظلُّه من أسفل */
+  --tex-shelf-planks:repeating-linear-gradient(180deg,
+    rgba(0,0,0,0) 0px, rgba(0,0,0,0) 84px,
+    rgba(9,6,4,.50) 92px, rgba(9,6,4,.58) 100px,
+    rgba(116,84,50,.58) 106px, rgba(96,69,41,.52) 122px,
+    rgba(7,5,3,.80) 130px, rgba(7,5,3,.45) 141px,
+    rgba(0,0,0,0) 152px);
+  /* ⛔ **وشريطُ العناوينِ سقطَ**: بندٌ فاتحٌ يعبُر العرضَ كلَّه مع لوحِ
+     الرفِّ الأفقيِّ فيصنعانِ **نقشًا مربّعًا كالقماش** لا رفًّا (بان بالصورة).
+     ✅ والتفصيلُ يُقرأ من الكعوبِ واللوحِ وحدَهما. */
+  /* 🎨 **ورفوفُ مكتبةٍ حقيقيّةٌ من Canva** (أمرُ المالك ٢٠٢٦-٠٩-٢٧: «استخدمْ كانفا لتطويرِ الهويّةِ
+     البصريّةِ فتصبح احترافيّةً أكثر مع المحافظةِ على نمطِ ولونِ الهويّةِ الحاليّة»): رفوفُ جوزٍ
+     وكعوبٌ بحُمرةٍ وخضرةٍ وكحليّ، وقنديلٌ نحاسيٌّ أعلى اليمين — **الغرفةُ نفسُها التي رسمها الكودُ
+     خطوطًا** فخرجت كالقماش. ⚖️ والحجابُ والظِّلُّ فوقَها كما كانا (فالتباينُ المقيسُ هو هو)،
+     والكعوبُ المرسومةُ تحتَها بديلٌ إن لم تُحمَّل الصورة. ⛔ ولا `filter` عليها — تلفازُ الفصل. */
+  --tex-shelf-photo:url("../brand/library-1920.webp");
+  --tex-shelf-veil:linear-gradient(rgba(21,15,10,.56), rgba(21,15,10,.56));
+  --tex-shelf-vign:radial-gradient(ellipse 74% 62% at 50% 38%, rgba(0,0,0,0), rgba(0,0,0,.32) 100%);
+  /* 📜 **حافّةُ البرديِّ من Canva** (أمرُ المالك ٢٠٢٦-٠٩-٢٧: «اجعلْ أطرافَ ورقِ البرديِّ
+     احترافيّةً من Canva»): كان الرسمُ خوارزميًّا (`tools/gen-papyrus-edge.js`)
+     يصنعُ تقصُّفًا هندسيًّا. ✅ **فصارت بلاطةَ Canva** — صورةً واحدةً لورقةٍ
+     برديّةٍ مقصَّفةِ الأطرافِ بأليافٍ حقيقيّةٍ وظِلٍّ طبيعيّ.
+     ⚙️ **والتقطيعُ تسعيٌّ** (`border-image` بـ`stretch`): زواياها الأربعُ ورقُ
+     الحافّةِ نفسِه، وأضلاعُها الأربعُ تُمَطُّ فيبدو الصندوقُ الطويلُ ورقةً واحدةً
+     لا بلاطاتٍ متكرّرة. **والحشوةُ خارجَ الحافّةِ شفّافةٌ** (`flood-fill` من
+     زوايا الأصل) فتظهر خشبةُ المكتبةِ من ورائها.
+     🎨 المرجعُ في Canva: `MAHWa5jAKKA`.
+     📐 والملفُّ في `alsad/brand/papyrus-tile.webp` — ⛔ لا يُحرَّر بيد. */
+  --edge-papyrus:url("../brand/papyrus-tile.webp");
+  --edge-w:14px;      /* وعاءُ محتوًى */
+  --edge-w-sm:11px;    /* لافتةٌ صغيرة */
+}
+[data-skin="madrasa"] body {
+  background-color:var(--shelf-0);
+  /* 🪔 والقنديلُ طبقةٌ تشتعل (`body::after` أدناه) لا لونٌ ثابتٌ في الأرض */
+  background-image:var(--tex-shelf-vign), var(--tex-shelf-veil), var(--tex-shelf-photo),
+                   var(--tex-shelf-planks), var(--tex-shelf-spines);
+  background-repeat:no-repeat, repeat, no-repeat, repeat, repeat;
+  background-size:auto, auto, cover, auto, auto;
+  background-position:center, center, 70% center, 0 0, 0 0;
+  background-attachment:fixed, fixed, fixed, fixed, fixed;
+  color:var(--c-ink);
+}
+/* 📱 والشاشةُ الضيّقةُ تأخذ الصورةَ الصغرى (١٠٨٠) — والقنديلُ في ثلثِها الأيمنِ لا يسقط */
+@media (max-width:900px) {
+  [data-skin="madrasa"] { --tex-shelf-photo:url("../brand/library-1080.webp"); }
+}
+
+/* ============================================================
+   📜 الورقُ البرديُّ المقصَّفُ — للصناديقِ وحدَها
+   ============================================================
+   ⚖️ **وتراجعَ المالكُ عن «لا كلمةً على الداكن»** (٢٠٢٦-٠٩-١٧): «هذا الأمرُ
+   أفسدَ جمالَ التصميم، أتراجعُ عنه، وبدَّلْه فقط بالتناظرِ بين الخطِّ
+   والخلفيّة». وصدقَ: كلُّ لفظٍ في شريطٍ جعلَ الصفحةَ أشرطةً متشابهةً بلا
+   تدرّجٍ بصريّ. **فالشرطُ صارَ التباينَ لا الصندوق**:
+     ▸ **الصندوقُ** (بطاقةٌ · بابٌ · لوحةٌ) ورقٌ برديٌّ مقصَّفُ الحافّة.
+     ▸ **والنصُّ الطليقُ** (الرأسُ · المسارُ · رأسُ الصنفِ · عنوانُ الأداةِ ·
+       التذييل) يبقى على الخشبِ بحبرٍ فاتحٍ **مقيسِ التباين** — ولا صندوقَ له.
+   📜 **والنصُّ على ورقِ البرديِّ مباشرةً** (أمرُ المالك ٢٠٢٦-٠٩-٢٨: «أريد النصَّ على
+      ورقِ البرديِّ مباشرةً دون وجودِ بوكسٍ بينهما، فيظهر كأنَّ النصَّ مكتوبٌ على
+      ورقِ البرديِّ مباشرةً»): كانَ الصندوقُ ورقةً بيضاءَ عليها زخرفةُ الحبَّ
+      (`--tex-grain`) وحولَها إطارُ برديٍّ مقصَّفٌ — فبانتِ الورقةُ ورقتَين. ✅
+      فذهبَ الأصلُ الأبيضُ والحبُّ، و`border-image` تكسبُ الكلمةَ `fill` فيمتدُّ
+      **مربّعُ البرديِّ الأوسطُ** (بعد القطع) على المتنِ كلِّه، فيقعُ النصُّ على
+      أليافِ البرديِّ نفسِها كأنّه بحبرِ قصبةٍ على الورقة. */
+[data-skin="madrasa"] :is(.frsan-card,.frsan-panel,.frsan-journey-card,.card,.wk-card,
+  .acc-card,.bd-btn,.door,.tool,.ptab,.mp-pick,details.dar) {
+  background:transparent;
+  background-clip:padding-box;
+  box-shadow:none;
+  border:var(--edge-w) solid transparent;
+  border-image:var(--edge-papyrus) 30 fill / var(--edge-w) / 0 stretch;
+  border-radius:0;
+  color:var(--c-ink);
+}
+/* وصفُّ القائمةِ ورقةٌ مقصّفةٌ أدقُّ حافّةً — فلا ينافِرُ ما حولَه باستقامةٍ */
+[data-skin="madrasa"] :is(.wk-row,.lsn-row) {
+  background:transparent; background-clip:padding-box;
+  border:var(--edge-w-sm) solid transparent;
+  border-image:var(--edge-papyrus) 30 fill / var(--edge-w-sm) / 0 stretch;
+  border-radius:0; box-shadow:none; color:var(--c-ink);
+}
+/* ⛔ وصفٌّ داخلَ بطاقةٍ لا يُقصَّف: ورقةٌ في ورقةٍ لا تكون */
+[data-skin="madrasa"] :is(.wk-card,.frsan-card,.card) :is(.wk-row,.lsn-row) {
+  border:1px solid var(--c-border); border-image:none; background-image:none;
+  border-radius:var(--r-sm);
+}
+/* والأصنافُ الداخليّةُ لا تُبرْوَز مرّتَين */
+[data-skin="madrasa"] :is(.frsan-card,.card,.acc-card) :is(.frsan-card,.card,.wk-card) {
+  box-shadow:inset 0 0 0 1px var(--c-border-soft); background-image:none;
+  border:1px solid var(--c-border); border-image:none; border-radius:var(--r-sm);
+}
+/* ⛔ **وزينةُ بطاقةِ الفهرسِ سقطت عن البابِ**: سطرٌ أحمرُ في رأسٍ مستقيمٍ وثقبٌ
+   في حافّةٍ مستقيمة — وحافّةُ البرديِّ مقصَّفةٌ فلا رأسَ لها يُخَطّ. */
+[data-skin="madrasa"] .bd-btn { border-top:var(--edge-w) solid transparent; }
+[data-skin="madrasa"] .bd-btn::after { display:none; }
+
+/* ============================================================
+   ✒️ النصُّ الطليقُ على الخشب — والشرطُ التباين
+   ============================================================
+   📊 مقيسٌ على أرضِ الرفوفِ (≈#1A130C بعد الحجاب):
+     `--c-on-shelf`   #F4EAD6 ≈ ١٤:١   — العنوانُ وما يُقرأ أوّلًا
+     `--c-on-shelf-2` #CBB99C ≈ ٨٫٥:١  — الثانويُّ والتذييل
+   ⛔ ولا ثالثَ أخفتُ منهما: ما دونَ ٧:١ يذوب في الخشب. */
+[data-skin="madrasa"] { --c-on-shelf:#F4EAD6; --c-on-shelf-2:#CBB99C; }
+/* ============================================================
+   ⚖️ **والقاعدةُ وراثةٌ لا قائمةٌ تُعَدّ** (شكوى المالك ٢٠٢٦-٠٩-١٧ بالصورة:
+   «ما يبين الكلامُ في بعضِ أماكنِ المنصّة»)
+   ============================================================
+   كان الحبرُ الفاتحُ يُعلَّق **موضعًا موضعًا** (v796)، فكلُّ نصٍّ لم يخطرْ
+   على البالِ بقيَ داكنًا على الخشبِ لا يُقرأ — وقِيسَ فوُجِدت **ثمانيةَ عشرَ
+   موضعًا**: «القراءة» و«— من سورة الرُّوم» و«كيف يُدرَّب» في سجلِّ الإنجاز،
+   و«المجال» في الاختبار، و«— ٧٧ حصةً» في العنوان (١٫٢:١ و١٫٦:١ و٢٫٩:١).
+
+   ✅ **فانقلبَ الأصل**: الأرضُ خشبٌ، فالحبرُ الفاتحُ **يُورَث من الجسم**،
+   و**يردُّه داكنًا كلُّ عنصرٍ يرسم أرضًا فاتحةً بنفسِه** — وأبناؤه يرثون
+   منه. فما زِيدَ من نصٍّ بعد اليومَ يصحُّ بلا قاعدةٍ جديدة.
+   ⚖️ **والشرطُ أن تكون قائمةُ الردِّ تامّةً**: أُحصِيَت من DOM الحيِّ (كلُّ
+   عنصرٍ إضاءةُ أرضِه > ٠٫٣٥ في كلِّ شاشةٍ وكلِّ دور) لا من الذاكرة،
+   ويحرسها «contrast» في tools/audit-ui.js — وهو يمسك الوجهَين: داكنًا على
+   داكنٍ وفاتحًا على فاتح.
+   ⛔ فلا يُزاد لونٌ لموضعٍ بعينِه — يُزاد إلى إحدى القائمتَين. */
+[data-skin="madrasa"] body { color:var(--c-on-shelf-2); }
+[data-skin="madrasa"] :is(
+  .frsan-card, .frsan-panel, .frsan-journey-card, .card, .wk-card, .wk-row, .lsn-row,
+  .acc-card, .bd-btn, .door, .tool, .ptab, .mp-pick, .note, .paper, .preview,
+  .tt, table, th, td, input, textarea, select, .q-body, .sheet, .prev-body, .chip,
+  .sol-sheet, .lesson
+) { color:var(--c-ink); }
+/* ⚖️ **والملوَّنُ بلونِه يتبع أرضَه كذلك** — وهما صنفان لا ثالثَ لهما:
+   ① **الباهتُ** (`.faint` وأخواتُه) يُشتَقُّ من الحبرِ الجاري نفسِه
+     (`currentColor`) فيصحُّ على الورقِ وعلى الخشبِ بلا قاعدتَين.
+   ② **الوصلةُ** بخضرةِ الجلدِ تغيب على الخشب، فتُرفَع إلى درجتِه الفاتحةِ
+     **إن لم تكن داخلَ صندوقٍ فاتح** — والصناديقُ هي قائمةُ الردِّ نفسُها. */
+[data-skin="madrasa"] :is(.faint, .muted, .meta, .hint) {
+  color:var(--c-ink-3);
+  color:color-mix(in srgb, currentColor 78%, transparent);
+}
+/* ⚖️ **والباهتُ على الخشبِ يُشَدُّ** (شكوى المالك ٢٠٢٦-٠٩-١٧: «أجد بعضَ
+   محتوياتِ المنصّةِ غيرَ واضحة»): ٧٨٪ من الحبرِ تكفي على الورقِ الفاتح،
+   وتخفُتُ على الرفوفِ الداكنةِ في مقاسِ التعليق — وأكثرُ ما شكا منه بقايا
+   سطورٍ باهتةٍ خارجَ الصناديق. فتُرفَع إلى ٩٢٪ **خارجَ الصناديقِ وحدَها**،
+   والقائمةُ هي قائمةُ الردِّ نفسُها فلا تفترق القواعد. */
+/* ⚠️ **والصندوقُ نفسُه ليس ابنَ صندوق** (زلّةُ v801 عادت ٢٠٢٦-٠٩-١٧):
+   `:not(… *)` يستثني الأبناءَ لا الصندوقَ — فشارةُ المزامنةِ وهي ورقةٌ
+   بنفسِها أخذت حبرَ الخشبِ الفاتحَ على ورقٍ فاتحٍ (١٫٧:١). فيُستثنى
+   الصندوقُ وأبناؤه معًا. */
+[data-skin="madrasa"] :is(.faint, .muted, .meta, .hint):not(:is(
+  .frsan-card, .frsan-panel, .frsan-journey-card, .card, .wk-card, .wk-row, .lsn-row,
+  .acc-card, .bd-btn, .door, .tool, .ptab, .mp-pick, .note, .paper, .preview,
+  .tt, table, th, td, input, textarea, select, .q-body, .sheet, .prev-body, .chip,
+  .sol-sheet, .lesson
+)):not(:is(
+  .frsan-card, .frsan-panel, .frsan-journey-card, .card, .wk-card, .wk-row, .lsn-row,
+  .acc-card, .bd-btn, .door, .tool, .ptab, .mp-pick, .note, .paper, .preview,
+  .tt, table, th, td, input, textarea, select, .q-body, .sheet, .prev-body, .chip,
+  .sol-sheet, .lesson
+) *) {
+  color:var(--c-on-shelf-2);
+  color:color-mix(in srgb, currentColor 92%, transparent);
+}
+/* ⚖️ **والباهتُ الذي هو ورقةٌ بنفسِه يُشتَقُّ من حبرِ الورق** (٢٠٢٦-٠٩-١٧):
+   `color-mix(currentColor…)` يقرأ الحبرَ **الموروثَ** لا المردودَ في السطرِ
+   نفسِه — فعنصرٌ باهتٌ يرسم أرضًا فاتحةً يأخذ حبرَ الخشبِ الفاتحَ ويخفى.
+   فيُصرَّح له بحبرِ الورقِ نصًّا. */
+[data-skin="madrasa"] :is(.faint, .muted, .meta, .hint):is(
+  .frsan-card, .frsan-panel, .frsan-journey-card, .card, .wk-card, .wk-row, .lsn-row,
+  .acc-card, .bd-btn, .door, .tool, .ptab, .mp-pick, .note, .paper, .preview,
+  .tt, table, th, td, input, textarea, select, .q-body, .sheet, .prev-body, .chip,
+  .sol-sheet, .lesson
+) {
+  color:var(--c-ink-3);
+  color:color-mix(in srgb, var(--c-ink) 78%, transparent);
+}
+
+[data-skin="madrasa"] :is(a, .pg-link, .lnk, .again-row):not(:is(
+  .frsan-card, .frsan-panel, .frsan-journey-card, .card, .wk-card, .wk-row, .lsn-row,
+  .acc-card, .bd-btn, .door, .tool, .ptab, .mp-pick, .note, .paper, .preview,
+  .tt, table, th, td, input, textarea, select, .q-body, .sheet, .prev-body, .chip,
+  .sol-sheet, .lesson
+) *, .frsan-btn, .frsan-card, .card, .bd-btn, .door, .tool, .ptab, .mp-pick, .wk-row, .lsn-row) { color:var(--leather-200); }
+
+
+[data-skin="madrasa"] .q-h1, [data-skin="madrasa"] .bd-mn,
+[data-skin="madrasa"] .mp-nav .mp-crumb, [data-skin="madrasa"] .acc-bar .who,
+/* ⚠️ **ورأسُ الشاشةِ الثالثُ كان حبرًا داكنًا على خشبٍ داكن** (١٫٢:١ —
+   كشفَه المالكُ ٢٠٢٦-٠٩-١٧ في «حلِّ الكتاب»، ولم يمسِكْه حارسٌ لأنّ الشاشةَ
+   خلفَ بابَين لم يكن يزورُهما). فالعناوينُ على الخشبِ حبرُها حبرُ الخشب. */
+[data-skin="madrasa"] #panel > h2, [data-skin="madrasa"] .panel > h2,
+[data-skin="madrasa"] #panel > h3, [data-skin="madrasa"] .panel > h3 { color:var(--c-on-shelf); }
+[data-skin="madrasa"] .q-eyebrow, [data-skin="madrasa"] .q-foot .q-ver,
+[data-skin="madrasa"] .path, [data-skin="madrasa"] .view-t, [data-skin="madrasa"] .bd-mh,
+[data-skin="madrasa"] .mp-nav .mp-ctx, [data-skin="madrasa"] .mp-bar .mp-crumb,
+[data-skin="madrasa"] .acc-bar, [data-skin="madrasa"] .mp-sec,
+[data-skin="madrasa"] #panel > .lead, [data-skin="madrasa"] .panel > .lead,
+/* ⛔ **إلّا ما رسمَ ورقتَه بنفسِه**: `chip` شارةٌ على ورقٍ فاتحٍ وإن كانت
+   ابنةَ اللوحِ مباشرةً — فحبرُ الخشبِ عليها يخفيها (١٫٧:١). */
+[data-skin="madrasa"] #panel > .faint:not(.chip), [data-skin="madrasa"] .panel > .faint:not(.chip),
+[data-skin="madrasa"] #panel > .soon, [data-skin="madrasa"] .panel > .soon { color:var(--c-on-shelf-2); }
+[data-skin="madrasa"] .acc-bar .role { color:var(--leather-200); }
+/* والخطوطُ الفاصلةُ تُرى على الخشبِ لا على الورق */
+[data-skin="madrasa"] .q-head { border-bottom:1px solid rgba(244,234,214,.28); box-shadow:none; }
+[data-skin="madrasa"] .bd-marhala, [data-skin="madrasa"] .mp-bar, [data-skin="madrasa"] .mp-nav {
+  border-bottom-color:rgba(244,234,214,.22);
+}
+/* وأيقونةُ عنوانِ الأداةِ تُفتَح لونًا: الجلدُ الغامقُ يغيب على الخشب */
+[data-skin="madrasa"] .fi-h { color:var(--leather-200); }
+/* وحلقةُ التركيزِ تُرى على الخشب */
+[data-skin="madrasa"] :focus-visible { outline-color:var(--c-lamp); }
+
+/* 🖨️ والطباعةُ على ورقٍ أبيضَ بحافّةٍ مستقيمةٍ وحبرٍ أسود */
+@media print {
+  [data-skin="madrasa"] body { background:#fff !important; }
+  [data-skin="madrasa"] :is(.frsan-card,.card,.bd-btn,.acc-card) {
+    border:1px solid #999 !important; border-image:none !important; background-image:none !important;
+  }
+  [data-skin="madrasa"] :is(.q-h1,.q-eyebrow,.bd-mn,.bd-mh,.path,.q-foot .q-ver,
+    .mp-nav .mp-crumb,.mp-nav .mp-ctx,#panel > h2,.panel > h2) { color:#111 !important; }
+}
+
+/* 📏 **والحافّةُ تأكل من الحشوِ لا من الصفحة** (٢٠٢٦-٠٩-١٧): حافّةُ البرديِّ
+   ١٤px لكلِّ جانبٍ زادت كلَّ صندوقٍ ٢٨px طولًا، فجاوزت ثلاثُ شاشاتٍ سقفَ
+   ازدحامِها (`journey-density.js`) — والسقفُ لا يُرفَع إلّا بأمرِ المالك.
+   فالحشوُ الداخليُّ يضيق بقدرِ ما اتّسعت الحافّة: البصرُ يرى الفراغَ نفسَه
+   (حافّةٌ + حشوٌ)، والصفحةُ تعود إلى طولِها. */
+[data-skin="madrasa"] { --edge-w:12px; --edge-w-sm:9px; }
+[data-skin="madrasa"] .card { padding:.55rem .85rem; margin-bottom:.7rem; }
+[data-skin="madrasa"] .frsan-card.fold-open { padding:.4rem .8rem; margin-bottom:.45rem; }
+[data-skin="madrasa"] .wk-row { padding:.35rem .8rem; margin-bottom:.4rem; }
+[data-skin="madrasa"] .lsn-row { padding:.3rem .7rem; }
+[data-skin="madrasa"] .wk-card { padding:.7rem .95rem; margin:.2rem 0 1rem; }
+[data-skin="madrasa"] #panel > h2, [data-skin="madrasa"] .panel > h2 { margin:.15rem 0 .55rem; }
+/* وجدولُ الحصصِ في «صفّي» أضيقُ خانةً بقدرِ ما بقيَ فوقَ السقف (٩٦٧/٩٦٠) */
+[data-skin="madrasa"] .tt th, [data-skin="madrasa"] .tt td { padding:.12rem .3rem; }
+[data-skin="madrasa"] .card { margin-bottom:.6rem; }
+
+/* ============================================================
+   🪔 القنديلُ يشتعل مرّةً عند فتحِ كلِّ صفحة (أمرُ المالك ٢٠٢٦-٠٩-١٧ — البند ٣)
+   ============================================================
+   بقعةُ الضوءِ كانت لونًا ثابتًا في أرضِ الجسم. فصارت طبقةً ثابتةً خلفَ المحتوى
+   (`z-index:-1` فوقَ الأرضِ تحتَ الورق) تشتعل ثانيةً واحدةً ثمّ تسكن — وهي
+   «قنديل» من المفرداتِ الأربعِ المعتمدة. ⚖️ **وإعادتُها بلا إعادةِ رسم**: اسمانِ
+   لحركةٍ واحدةٍ يتبادلهما `data-lamp` على الجسمِ عند كلِّ تنقّلٍ (`render()` في
+   القلعة) — فتبديلُ اسمِ الحركةِ يعيدها والعنصرُ باقٍ. ولا تدور بلا نهاية. */
+[data-skin="madrasa"] body { position:relative; }
+[data-skin="madrasa"] body::after {
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:var(--tex-lamp); background-repeat:no-repeat;
+  opacity:0; animation:lamp-a 1.1s var(--ease-inout) .08s 1 forwards;
+}
+[data-skin="madrasa"] body[data-lamp="1"]::after { animation-name:lamp-b; }
+@keyframes lamp-a { from { opacity:0; } 55% { opacity:.55; } to { opacity:1; } }
+@keyframes lamp-b { from { opacity:0; } 55% { opacity:.55; } to { opacity:1; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="madrasa"] body::after { animation:none; opacity:1; }
+}
+
+/* ============================================================
+   🔐 بطاقةُ الدخول: بردي على الرفوفِ ولسانا دفتر (البند ١)
+   ============================================================
+   كانت مستطيلًا أبيضَ بزوايا مدوّرةٍ وتبويبَين حبّتَين — نموذجَ تطبيقاتٍ بعد
+   مشهدِ المكتبة. فالبطاقةُ برديٌّ (من القائمةِ أصلًا)، والتبويبانِ لسانا دفترٍ
+   يقفان على مِسطرةٍ، والقفلُ بحُمرةِ المخطوطاتِ، والعنوانُ بالكوفيّ. */
+[data-skin="madrasa"] .acc-card { padding:1.2rem 1.1rem 1rem; }
+[data-skin="madrasa"] .acc-ic { color:var(--c-rubric); font-size:2.2rem; margin-bottom:.2rem; }
+[data-skin="madrasa"] .acc-ic .fi { width:1.3em; height:1.3em; stroke-width:1.5; }
+[data-skin="madrasa"] .acc-h { font-family:var(--f-display); font-weight:500; font-size:var(--fs-h2); letter-spacing:0; margin:.2rem 0 .9rem; }
+[data-skin="madrasa"] .acc-tabs {
+  background:transparent; border-radius:0; padding:0 .4rem; gap:.3rem; margin-bottom:1.1rem;
+  border-bottom:1px solid var(--c-border-strong); align-items:flex-end;
+}
+[data-skin="madrasa"] .acc-tab {
+  border-radius:3px 3px 0 0; margin-bottom:-1px; min-height:38px; padding:.4rem .6rem .35rem;
+  background:var(--c-surface-2); border:1px solid var(--c-border); border-bottom-color:var(--c-border-strong);
+  color:var(--c-ink-3); font-weight:600;
+}
+[data-skin="madrasa"] .acc-tab.on {
+  background:var(--c-surface); border-color:var(--c-border-strong); border-bottom-color:var(--c-surface);
+  color:var(--c-brand-strong); box-shadow:none; font-weight:700;
+}
+[data-skin="madrasa"] .acc-role { border-radius:3px; }
+[data-skin="madrasa"] .acc-role.on { border-color:var(--c-brand); background:var(--c-brand-soft); }
+
+/* ============================================================
+   🔏 الزرُّ ختمٌ لا كتلة (البند ٥)
+   ============================================================
+   كان الأساسيُّ مستطيلًا مصمَتًا بزوايا ٥px وسطَ ورقٍ مقصَّفٍ. فصار **ختمَ جلدٍ**:
+   زوايا تجليدٍ ٢px، حافّةٌ من الجلدِ الغامقِ، خيطٌ داخليٌّ فاتحٌ كحافّةِ الجلدِ
+   المشغول، وظِلُّ ضغطٍ سفليٌّ يرفعه عن الورق؛ وعند الضغطِ ينزل فيه.
+   والثانويُّ ورقٌ بحافّةِ جوزٍ وظِلٍّ أرقّ. ⛔ لا تدرّجَ ولا لمعة. */
+[data-skin="madrasa"] .frsan-btn { border-radius:2px; }
+[data-skin="madrasa"] .frsan-btn-sm { border-radius:2px; }
+[data-skin="madrasa"] .frsan-btn-gold, [data-skin="madrasa"] .frsan-btn-primary {
+  border:1px solid var(--leather-700);
+  box-shadow:inset 0 0 0 1px rgba(248,241,225,.26), inset 0 1px 0 rgba(255,255,255,.10),
+             0 1px 0 var(--walnut-900), 0 2px 2px rgba(0,0,0,.22);
+  text-shadow:0 1px 0 rgba(0,0,0,.22);
+}
+[data-skin="madrasa"] .frsan-btn-gold:hover, [data-skin="madrasa"] .frsan-btn-primary:hover {
+  background:var(--c-brand-strong); border-color:var(--walnut-900);
+  box-shadow:inset 0 0 0 1px rgba(248,241,225,.26), inset 0 1px 0 rgba(255,255,255,.10),
+             0 1px 0 var(--walnut-900), 0 2px 2px rgba(0,0,0,.22);
+}
+[data-skin="madrasa"] .frsan-btn-gold:active, [data-skin="madrasa"] .frsan-btn-primary:active {
+  transform:translateY(1px); box-shadow:inset 0 0 0 1px rgba(248,241,225,.26), inset 0 2px 3px rgba(0,0,0,.25);
+}
+[data-skin="madrasa"] .frsan-btn-ghost {
+  box-shadow:0 1px 0 rgba(74,47,29,.22);
+}
+[data-skin="madrasa"] .frsan-btn-ghost:active { transform:translateY(1px); box-shadow:none; }
+[data-skin="madrasa"] .frsan-btn:disabled { box-shadow:none; text-shadow:none; }
+
+/* ============================================================
+   🏷️ اسمٌ تحت الرمزِ عند اللمس (أمرُ المالك ٢٠٢٦-٠٩-٢٠)
+   ============================================================
+   📏 **قِيسَت الشاشاتُ الثمانِ في متصفّحٍ حقيقيّ** قبلَ هذا التغيير
+   (كلماتُ النصِّ التفسيريِّ وعددُ العناصرِ الفاعلةِ في كلِّ شاشة):
+   **١٩٦ كلمةَ تفسيرٍ في المنصّةِ كلِّها، و٢٫٣ كلمةً لكلِّ عنصرٍ فاعل**،
+   وأطولُ شاشةٍ ٩٨٨px. ⚖️ **فالحشوُ ليس العلّة** — وكانت الفرضيّةُ أنّه
+   هو، فكذّبها القياس.
+
+   ✅ **والعلّةُ المقيسةُ: ستّةُ أزرارٍ في اللوحِ رموزٌ عاريةٌ بلا اسمٍ
+   ظاهر** — ⚙️ · 🔄 · 🚪 · ⛶ · 💾 · 📩. ولكلٍّ منها `title` و`aria-label`
+   منذ أمرِ المالك ٢٠٢٦-٠٩-١٥ («إيموجي دالٌّ يكفي») — **لكنّ `title` لا
+   يظهر باللمس**: لا تلميحةَ في المتصفّحِ على اللوحيِّ والهاتف، وهما
+   جهازا المعلّم. فمن لا يعرف الرمزَ لا يجد ما يسأله.
+
+   ⚖️ **والاختيارُ اختيارُه** (٢٠٢٦-٠٩-٢٠): عُرِضَ عليه «اسمٌ تحت كلِّ
+   رمزٍ دائمًا» كتطبيقاتِ البنوكِ، **فاختارَ «اسمٌ عند اللمسِ فقط»** —
+   فالشكلُ يبقى نظيفًا والاسمُ يجيء عند الطلب.
+
+   ⛔ **ولا نصَّ يُكتَب ههنا**: المحتوى `attr(aria-label)` — فمصدرُ
+   الاسمِ الزرُّ نفسُه، فلا يفترقُ ما يقرؤه قارئُ الشاشةِ عمّا تراه العين.
+   ============================================================ */
+[data-skin="madrasa"] .fhint { position:relative; overflow:visible; }
+[data-skin="madrasa"] .fhint::after {
+  content:attr(aria-label);
+  position:absolute; inset-inline-start:50%; top:calc(100% + .35rem);
+  transform:translateX(50%);
+  white-space:nowrap; pointer-events:none; z-index:10000;
+  font-size:.72rem; font-weight:700; line-height:1;
+  padding:.3rem .5rem; border-radius:2px;
+  color:var(--c-paper,#F1E6CF); background:var(--walnut-900,#2A1F16);
+  box-shadow:0 2px 6px rgba(15,23,42,.28);
+  opacity:0; transition:opacity .14s ease;
+}
+/* ⬆️ والعائمُ في الهامشِ السفليِّ اسمُه فوقَه لا تحتَه، فلا يخرج من الشاشة */
+[data-skin="madrasa"] #frsan-fb-float.fhint::after,
+[data-skin="madrasa"] #frsan-ft-full.fhint::after,
+[data-skin="madrasa"] #frsan-ft-save.fhint::after {
+  top:auto; bottom:calc(100% + .35rem);
+}
+[data-skin="madrasa"] .fhint:hover::after,
+[data-skin="madrasa"] .fhint:focus::after,
+[data-skin="madrasa"] .fhint:focus-visible::after { opacity:1; }
+/* ⛔ ومن طلبَ تقليلَ الحركةِ فلا انتقالَ — يظهر ويغيب */
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="madrasa"] .fhint::after { transition:none; }
+}

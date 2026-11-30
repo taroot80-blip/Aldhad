@@ -1,0 +1,187 @@
+/* ============================================================
+   عجلةُ الدخولِ وشاشةُ الاختيار — إعادةُ الترتيب (٢٠٢٦-٠٩-٠٦)
+   ============================================================
+   أمرُ المالك: «عجلةٌ مقسَّمة» ثمّ شاشةُ المرحلةِ والفصل، **وكلُّ شاشةٍ
+   تملأ الشاشةَ ولا يظهر شيءٌ أسفلَها**.
+   ============================================================ */
+
+/* ---- الشاشةُ: عنوانٌ وسهمُ رجوعٍ ثمّ متنٌ واحد ---- */
+/* 🎞️ «ظهور» — أولى المفرداتِ الأربع (نظامُ الصاد ٢٠٢٦-٠٩-١٦) */
+.mp-screen { animation: mp-in var(--t-base,.18s) var(--ease-out,ease) both; }
+@keyframes mp-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { .mp-screen { animation:none; } }
+
+.mp-bar { display:flex; align-items:center; gap:.6rem; margin-bottom:1rem; flex-wrap:wrap; }
+.mp-bar .mp-crumb { color:var(--c-ink-2,var(--ink-faint)); font-size:var(--fs-small,.875rem); font-weight:500; }
+/* ⛔ `.mp-h` و`.mp-sub` سقطتا مع عبارتَيهما (أمرُ المالك ٢٠٢٦-٠٩-١٣) */
+
+/* ---- العجلة: أربعةُ أرباعٍ حول محور ---- */
+.wheel-wrap { display:flex; justify-content:center; padding:.4rem 0 1.2rem; }
+.wheel {
+  --r: min(78vw, 26rem);
+  position:relative; width:var(--r); height:var(--r);
+  border-radius:50%; overflow:hidden;
+  box-shadow:var(--shadow-lift); background:var(--vellum-card);
+  display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr;
+}
+.wheel .wedge {
+  appearance:none; border:0; margin:0; cursor:pointer; background:var(--vellum-card);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:.25rem; padding:12% 10%; text-align:center; color:var(--ink);
+  font-family:inherit; position:relative; transition:background .18s, transform .18s;
+  outline-offset:-4px;
+}
+.wheel .wedge::before {
+  content:''; position:absolute; inset:0; background:var(--wa,var(--royal));
+  opacity:.07; transition:opacity .18s;
+}
+.wheel .wedge:hover::before, .wheel .wedge:focus-visible::before { opacity:.18; }
+.wheel .wedge:focus-visible { outline:3px solid var(--wa,var(--royal)); }
+.wheel .wedge.on::before { opacity:.24; }
+.wheel .wedge .w-ic { font-size:clamp(1.5rem,7vw,2.2rem); line-height:1; position:relative; }
+.wheel .wedge .w-n  { font-weight:700; font-size:clamp(.9rem,3.6vw,1.0625rem); position:relative; line-height:1.35; }
+.wheel .wedge .w-d  { font-size:clamp(.8rem,3vw,.9375rem); color:var(--ink-faint); font-weight:700; position:relative; line-height:1.45; }
+/* الأرباعُ الأربعةُ تُقصَّ بحدودٍ رفيعةٍ من المحور */
+.wheel .wedge:nth-child(1) { border-inline-start:1px solid var(--line); border-bottom:1px solid var(--line); }
+.wheel .wedge:nth-child(2) { border-bottom:1px solid var(--line); }
+.wheel .wedge:nth-child(3) { border-inline-start:1px solid var(--line); }
+/* المحورُ: قرصٌ صغيرٌ في القلب */
+.wheel-hub {
+  position:absolute; inset:50% auto auto 50%; transform:translate(50%,-50%);
+  width:22%; height:22%; border-radius:50%; background:var(--vellum-card);
+  border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+  font-size:clamp(1rem,4.5vw,1.5rem); pointer-events:none; box-shadow:var(--shadow-soft); z-index:2;
+}
+/* عجلةٌ بربعَين (حسابُ طالب): نصفانِ لا أرباع */
+.wheel.half { grid-template-columns:1fr 1fr; grid-template-rows:1fr; }
+.wheel.half .wedge:nth-child(1) { border-inline-start:1px solid var(--line); border-bottom:0; }
+.wheel.half .wedge:nth-child(2) { border-bottom:0; }
+
+/* ---- شبكةُ الاختيار (المراحلُ والصفوفُ والفصول) ---- */
+.mp-grid { display:grid; gap:.7rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); }
+.mp-grid.tight { grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); }
+.mp-pick {
+  appearance:none; cursor:pointer; font-family:inherit; text-align:center;
+  background:var(--vellum-card); border:1px solid var(--line); border-radius:1rem;
+  padding:1.05rem .8rem; color:var(--ink); box-shadow:var(--shadow-soft);
+  transition:transform .16s, border-color .16s, box-shadow .16s;
+  display:flex; flex-direction:column; align-items:center; gap:.3rem;
+}
+.mp-pick:hover { border-color:var(--pa,var(--royal)); box-shadow:var(--shadow-soft); }
+.mp-pick:focus-visible { outline:3px solid var(--pa,var(--royal)); outline-offset:2px; }
+.mp-pick.on { border-color:var(--pa,var(--royal)); border-width:2.5px; }
+.mp-pick .p-ic { font-size:1.7rem; line-height:1; }
+.mp-pick .p-n { font-weight:700; font-size:var(--fs-ui); line-height:1.4; }
+.mp-pick .p-d { font-size:var(--fs-caption); color:var(--ink-faint); font-weight:500; line-height:1.5; }
+.mp-pick[aria-disabled="true"] { opacity:.5; cursor:not-allowed; }
+.mp-pick[aria-disabled="true"]:hover { transform:none; box-shadow:var(--shadow-soft); border-color:var(--line); }
+
+.mp-sec { margin:1.6rem 0 .55rem; font-weight:700; font-size:var(--fs-small); color:var(--c-ink-2,var(--ink-soft)); }
+.mp-go { display:flex; justify-content:center; margin-top:1.8rem; }
+
+/* ============================================================
+   اللوحُ الكبير — الأزرارُ مصنَّفةً بزمنِ استعمالها
+   ============================================================ */
+.bd-marhala {
+  display:flex; align-items:baseline; gap:.5rem; margin:1.9rem 0 .7rem;
+  padding-bottom:.4rem; border-bottom:1px solid var(--line);
+}
+.bd-marhala:first-of-type { margin-top:.9rem; }
+.bd-n {
+  flex:0 0 auto; width:1.55rem; height:1.55rem; border-radius:50%;
+  background:var(--gold); color:#fff; font-weight:700; font-size:var(--fs-caption);
+  display:flex; align-items:center; justify-content:center; align-self:center;
+}
+.bd-mn { font-weight:700; font-size:var(--fs-h3,1.0625rem); color:var(--ink); }
+.bd-mh { font-size:var(--fs-caption,.8125rem); font-weight:500; color:var(--ink-faint); }
+
+/* ============================================================
+   🧱 **شبكةُ الأبوابِ بلا يتيم** (نظامُ الصاد ٢٠٢٦-٠٩-١٦)
+   ============================================================
+   كانت `auto-fit` تصفّ أربعةً في سطرٍ فيبقى في الثاني بابان وفراغٌ
+   يسارَهما. فالأعمدةُ **ثلاثةٌ ثابتةٌ** على الحاسوب (ستّةُ أبوابٍ سطران
+   تامّان، وثلاثةُ الطالبِ سطرٌ)، و**اثنان على الهاتف** — فيُرى أربعةُ
+   أبوابٍ في الشاشةِ الأولى لا بابان. والبابُ الوحيدُ في صنفِه يملأ السطر. */
+.bd-grid { display:grid; gap:.75rem; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.bd-grid > .bd-btn:only-child { grid-column:1 / -1; }
+/* 🧱 **والبابُ الأخيرُ لا يبقى يتيمًا** (أمرُ المالك ٢٠٢٦-٠٩-١٦ — البند ٩: «البطاقةُ
+   الأخيرةُ تملأ الصفَّ كاملًا عند فرديّةِ العدد»): ثلاثةُ أعمدةٍ على الحاسوب —
+   فالأخيرُ إن بقيَ وحدَه ملأَ سطرَه، وإن بقيَ اثنانِ اقتسماه. وعمودانِ على الهاتف. */
+.bd-grid > .bd-btn:last-child:nth-child(3n+1) { grid-column:1 / -1; }
+@media (max-width:40rem) {
+  .bd-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+  .bd-grid > .bd-btn:last-child:nth-child(3n+1) { grid-column:auto; }
+  .bd-grid > .bd-btn:last-child:nth-child(odd) { grid-column:1 / -1; }
+}
+.bd-btn {
+  appearance:none; cursor:pointer; font-family:inherit; text-align:center; text-decoration:none;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem;
+  min-height:6.5rem; padding:1rem .75rem; border:1px solid var(--line); border-radius:var(--r-md,12px);
+  background:var(--vellum-card); color:var(--ink); box-shadow:var(--e-1,none); position:relative;
+  /* 🗂️ **بطاقةُ فهرس** (مكتبةُ القنديل): سطرٌ أحمرُ رفيعٌ في رأسِها كبطاقاتِ المكتبات */
+  border-top:3px solid var(--c-rubric,var(--line));
+  transition:border-color var(--t-fast,.12s), box-shadow var(--t-fast,.12s), transform 80ms;
+}
+@media (hover:hover) { .bd-btn:hover { border-color:var(--c-border-strong,var(--line)); box-shadow:var(--e-1,var(--shadow-soft)); } }
+.bd-btn:active { transform:scale(.98); }
+.bd-btn:focus-visible { outline:3px solid var(--c-brand,var(--royal)); outline-offset:2px; }
+.bd-ic { font-size:1.75rem; line-height:1; }
+.bd-t { font-weight:700; font-size:var(--fs-ui,.9375rem); line-height:1.4; }
+/* ثقبُ بطاقةِ الفهرس — زينةٌ لا تُلمَس */
+.bd-btn::after { content:''; position:absolute; top:.45rem; left:50%; width:.45rem; height:.45rem; margin-left:-.225rem;
+  border-radius:50%; background:var(--c-bg,var(--vellum)); box-shadow:inset 0 0 0 1px var(--c-border,var(--line)); pointer-events:none; }
+.bd-d { font-size:var(--fs-caption,.8125rem); color:var(--ink-faint); font-weight:500; line-height:1.55; }
+@media (prefers-reduced-motion: reduce) { .bd-btn:active { transform:none; } }
+/* موضعُ الزرِّ من خطّةِ التوزيع الرسميّة — دليلُ الترتيبِ لا زينة */
+.bd-h {
+  font-size:var(--fs-caption,.8125rem); font-weight:500; color:var(--c-ink-2,var(--gold-deep));
+  background:var(--c-surface-2,var(--gold-tint)); padding:.1rem .55rem; border-radius:999px;
+  white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+/* 📱 وفي عمودَي الهاتفِ يلتفُّ داخلَ بابِه ولا يخرج من حافّتِه */
+@media (max-width:40rem) { .bd-h { white-space:normal; text-align:center; line-height:1.5; border-radius:var(--r-sm,8px); } }
+
+/* ============================================================
+   🗓️ بطاقةُ «درسُ هذا الأسبوع» — اللوحُ مفكّرةٌ لا قائمة
+   ============================================================ */
+.wk-card{
+  background:var(--vellum-card); border:1px solid var(--line); border-radius:var(--r-md,12px);
+  box-shadow:none; padding:1rem 1.1rem; margin:.2rem 0 1.5rem;
+}
+.wk-head{display:flex; align-items:baseline; gap:.6rem; flex-wrap:wrap; margin-bottom:.5rem}
+.wk-t{font-weight:700; font-size:var(--fs-ui); color:var(--ink)}
+.wk-d{font-size:var(--fs-caption); font-weight:500; color:var(--gold-deep)}
+.wk-note{font-size:var(--fs-caption); font-weight:500; color:var(--ink-faint); margin-bottom:.5rem}
+.wk-rows{display:flex; flex-direction:column; gap:.35rem}
+.wk-row{
+  display:flex; align-items:center; gap:.55rem; flex-wrap:wrap;
+  padding:.5rem .1rem; border-top:1px solid var(--line-soft,var(--line));
+}
+.wk-row:first-child{border-top:0}
+.wk-m{
+  font-size:var(--fs-caption); font-weight:700; color:var(--royal);
+  background:var(--royal-tint); padding:.12rem .5rem; border-radius:999px; white-space:nowrap;
+}
+.wk-n{flex:1; min-width:8rem; font-weight:700; font-size:var(--fs-ui); line-height:1.5}
+.wk-h{font-size:var(--fs-caption); font-weight:500; color:var(--ink-faint); white-space:nowrap}
+.wk-go{display:flex; gap:.35rem; flex-wrap:wrap}
+
+/* ============================================================
+   🗓️ وبطاقتا اللوحِ مطويّتان (أمرُ المالك ٢٠٢٦-٠٩-١٣)
+   ============================================================
+   «أوّلًا: حصصُ اليوم (مطويّة) · ثانيًا: الأسبوعُ الحاليّ (مطويّة)»
+   — فرأسُها `summary` يُضغَط، والمثلّثُ يمينَه، وما تحتَه لا يُرسَم
+   حتى يُفتَح. */
+details.wk-card > summary.wk-head{
+  cursor:pointer; list-style:none; margin-bottom:0;
+  user-select:none; -webkit-user-select:none;
+}
+details.wk-card > summary.wk-head::-webkit-details-marker{display:none}
+details.wk-card > summary.wk-head::after{
+  content:''; width:1rem; height:1rem; flex:none; margin-inline-start:auto; opacity:1; background:var(--c-ink-3,var(--ink-faint));
+  -webkit-mask:var(--chev) center/contain no-repeat; mask:var(--chev) center/contain no-repeat;
+  align-self:center; transition:transform var(--t-base) var(--ease-out);
+}
+details.wk-card[open] > summary.wk-head{margin-bottom:.5rem}
+details.wk-card[open] > summary.wk-head::after{transform:rotate(180deg)}
+details.wk-card > summary.wk-head:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:.5rem}

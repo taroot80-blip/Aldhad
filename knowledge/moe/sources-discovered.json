@@ -1,0 +1,655 @@
+{
+  "generated": "2026-09-04T19:51:35.332Z",
+  "registry": "/home/user/Frsan/tools/moe/profiles/sources.json",
+  "reached": 6,
+  "seeds": [
+    {
+      "id": "elibrary-home",
+      "url": "https://elibrary.moe.edu.kw/",
+      "kind": "home",
+      "origin": "أمرُ المالك ٢٠٢٦-٠٩",
+      "status": 200,
+      "finalUrl": "https://elibrary.moe.edu.kw/",
+      "title": "المكتبة الالكترونية - &#x627;&#x644;&#x631;&#x626;&#x64A;&#x633;&#x64A;&#x629;",
+      "contentType": "text/html",
+      "official": true,
+      "years": [],
+      "files": [],
+      "facets": {},
+      "forms": [
+        {
+          "action": "",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "phone",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "email"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            }
+          ],
+          "hasViewState": false
+        }
+      ],
+      "hosts": [
+        "elibrary.moe.edu.kw",
+        "x.com",
+        "www.instagram.com",
+        "www.facebook.com",
+        "www.youtube.com",
+        "www.moe.edu.kw",
+        "gdel.abegs.org"
+      ],
+      "jsCandidates": [],
+      "endpoints": [],
+      "error": "",
+      "blockedByRobots": false,
+      "at": "2026-09-04T19:50:09.969Z"
+    },
+    {
+      "id": "national-standards",
+      "url": "https://elibrary.moe.edu.kw/NationalStandards",
+      "kind": "curriculum",
+      "origin": "اقتراحُ ChatGPT (وسيطٌ خارجيّ) — لم يُفحَصْ بعد",
+      "status": 200,
+      "finalUrl": "https://elibrary.moe.edu.kw/NationalStandards",
+      "title": "المكتبة الالكترونية - &#x645;&#x635;&#x641;&#x648;&#x641;&#x627;&#x62A; &#x627;&#x644;&#x645;&#x62F;&#x649; &#x648;&#x627;&#x644;&#x62A;&#x62A;&#x627;&#x628;&#x639;",
+      "contentType": "text/html",
+      "official": true,
+      "years": [],
+      "files": [],
+      "facets": {},
+      "forms": [
+        {
+          "action": "",
+          "method": "GET",
+          "inputs": [],
+          "hasViewState": false
+        }
+      ],
+      "hosts": [
+        "elibrary.moe.edu.kw",
+        "x.com",
+        "www.instagram.com",
+        "www.facebook.com",
+        "www.youtube.com",
+        "www.moe.edu.kw"
+      ],
+      "jsCandidates": [],
+      "endpoints": [],
+      "error": "",
+      "blockedByRobots": false,
+      "at": "2026-09-04T19:50:23.386Z"
+    },
+    {
+      "id": "students-library",
+      "url": "https://elibrary.moe.edu.kw/StudentsLibrary",
+      "kind": "books",
+      "origin": "اقتراحُ ChatGPT — لم يُفحَصْ بعد",
+      "status": 200,
+      "finalUrl": "https://elibrary.moe.edu.kw/StudentsLibrary",
+      "title": "المكتبة الالكترونية - &#x645;&#x643;&#x62A;&#x628;&#x629; &#x627;&#x644;&#x637;&#x627;&#x644;&#x628;",
+      "contentType": "text/html",
+      "official": true,
+      "years": [],
+      "files": [],
+      "facets": {},
+      "forms": [
+        {
+          "action": "",
+          "method": "GET",
+          "inputs": [],
+          "hasViewState": false
+        }
+      ],
+      "hosts": [
+        "elibrary.moe.edu.kw",
+        "x.com",
+        "www.instagram.com",
+        "www.facebook.com",
+        "www.youtube.com",
+        "www.moe.edu.kw"
+      ],
+      "jsCandidates": [
+        "/api/LibraryLookups/EducationTypes",
+        "/api/LibraryLookups/EducationStages/",
+        "/api/LibraryLookups/EducationGrades/",
+        "/api/LibraryLookups/EducationSubjects/",
+        "/api/librarysearch",
+        "/assets/img/book-page-flip.gif",
+        "/api/File/preview/book/",
+        "/assets/img/download.png",
+        "/api/File/download/examfile/"
+      ],
+      "endpoints": [
+        {
+          "url": "https://elibrary.moe.edu.kw/api/LibraryLookups/EducationTypes",
+          "status": 200,
+          "type": "application/json",
+          "shape": "object{data}",
+          "arrayPath": "data",
+          "itemKeys": [
+            "value",
+            "text"
+          ]
+        },
+        {
+          "url": "https://elibrary.moe.edu.kw/api/LibraryLookups/EducationStages/",
+          "status": 404,
+          "type": "",
+          "shape": null,
+          "arrayPath": "",
+          "itemKeys": null
+        },
+        {
+          "url": "https://elibrary.moe.edu.kw/api/LibraryLookups/EducationGrades/",
+          "status": 404,
+          "type": "",
+          "shape": null,
+          "arrayPath": "",
+          "itemKeys": null
+        },
+        {
+          "url": "https://elibrary.moe.edu.kw/api/LibraryLookups/EducationSubjects/",
+          "status": 404,
+          "type": "",
+          "shape": null,
+          "arrayPath": "",
+          "itemKeys": null
+        },
+        {
+          "url": "https://elibrary.moe.edu.kw/api/librarysearch",
+          "status": 405,
+          "type": "",
+          "shape": null,
+          "arrayPath": "",
+          "itemKeys": null
+        },
+        {
+          "url": "https://elibrary.moe.edu.kw/assets/img/book-page-flip.gif",
+          "status": 200,
+          "type": "image/gif",
+          "shape": null,
+          "arrayPath": "",
+          "itemKeys": null
+        },
+        {
+          "url": "https://elibrary.moe.edu.kw/api/File/preview/book/",
+          "status": 404,
+          "type": "",
+          "shape": null,
+          "arrayPath": "",
+          "itemKeys": null
+        },
+        {
+          "url": "https://elibrary.moe.edu.kw/assets/img/download.png",
+          "status": 200,
+          "type": "image/png",
+          "shape": null,
+          "arrayPath": "",
+          "itemKeys": null
+        },
+        {
+          "url": "https://elibrary.moe.edu.kw/api/File/download/examfile/",
+          "status": 404,
+          "type": "",
+          "shape": null,
+          "arrayPath": "",
+          "itemKeys": null
+        }
+      ],
+      "error": "",
+      "blockedByRobots": false,
+      "at": "2026-09-04T19:50:36.399Z"
+    },
+    {
+      "id": "teachers-library",
+      "url": "https://elibrary.moe.edu.kw/TeachersLibrary",
+      "kind": "books",
+      "origin": "اقتراحُ ChatGPT — لم يُفحَصْ بعد",
+      "status": 200,
+      "finalUrl": "https://elibrary.moe.edu.kw/TeachersLibrary",
+      "title": "المكتبة الالكترونية - &#x645;&#x643;&#x62A;&#x628;&#x629; &#x627;&#x644;&#x645;&#x639;&#x644;&#x645;",
+      "contentType": "text/html",
+      "official": true,
+      "years": [],
+      "files": [],
+      "facets": {},
+      "forms": [
+        {
+          "action": "",
+          "method": "GET",
+          "inputs": [],
+          "hasViewState": false
+        }
+      ],
+      "hosts": [
+        "elibrary.moe.edu.kw",
+        "x.com",
+        "www.instagram.com",
+        "www.facebook.com",
+        "www.youtube.com",
+        "www.moe.edu.kw"
+      ],
+      "jsCandidates": [
+        "/api/LibraryLookups/EducationTypes",
+        "/api/LibraryLookups/EducationStages/",
+        "/api/LibraryLookups/EducationGrades/",
+        "/api/LibraryLookups/EducationSubjects/",
+        "/api/librarysearch",
+        "/api/File/preview/book/",
+        "/assets/img/download.png"
+      ],
+      "endpoints": [
+        {
+          "url": "https://elibrary.moe.edu.kw/api/LibraryLookups/EducationTypes",
+          "status": 200,
+          "type": "application/json",
+          "shape": "object{data}",
+          "arrayPath": "data",
+          "itemKeys": [
+            "value",
+            "text"
+          ]
+        },
+        {
+          "url": "https://elibrary.moe.edu.kw/api/LibraryLookups/EducationStages/",
+          "status": 404,
+          "type": "",
+          "shape": null,
+          "arrayPath": "",
+          "itemKeys": null
+        },
+        {
+          "url": "https://elibrary.moe.edu.kw/api/LibraryLookups/EducationGrades/",
+          "status": 404,
+          "type": "",
+          "shape": null,
+          "arrayPath": "",
+          "itemKeys": null
+        },
+        {
+          "url": "https://elibrary.moe.edu.kw/api/LibraryLookups/EducationSubjects/",
+          "status": 404,
+          "type": "",
+          "shape": null,
+          "arrayPath": "",
+          "itemKeys": null
+        },
+        {
+          "url": "https://elibrary.moe.edu.kw/api/librarysearch",
+          "status": 405,
+          "type": "",
+          "shape": null,
+          "arrayPath": "",
+          "itemKeys": null
+        },
+        {
+          "url": "https://elibrary.moe.edu.kw/api/File/preview/book/",
+          "status": 404,
+          "type": "",
+          "shape": null,
+          "arrayPath": "",
+          "itemKeys": null
+        },
+        {
+          "url": "https://elibrary.moe.edu.kw/assets/img/download.png",
+          "status": 200,
+          "type": "image/png",
+          "shape": null,
+          "arrayPath": "",
+          "itemKeys": null
+        }
+      ],
+      "error": "",
+      "blockedByRobots": false,
+      "at": "2026-09-04T19:50:58.412Z"
+    },
+    {
+      "id": "moe-home",
+      "url": "https://www.moe.edu.kw/",
+      "kind": "portal",
+      "origin": "أمرُ المالك",
+      "status": 200,
+      "finalUrl": "https://www.moe.edu.kw/",
+      "title": "وزارة التربية - &#x627;&#x644;&#x631;&#x626;&#x64A;&#x633;&#x64A;&#x629;",
+      "contentType": "text/html",
+      "official": true,
+      "years": [
+        "2026-2027"
+      ],
+      "files": [],
+      "facets": {},
+      "forms": [
+        {
+          "action": "/pages/SearchSitedb",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "__RequestVerificationToken",
+              "type": "hidden"
+            },
+            {
+              "name": "msg",
+              "type": "text"
+            }
+          ],
+          "hasViewState": false
+        }
+      ],
+      "hosts": [
+        "www.moe.edu.kw",
+        "elibrary.moe.edu.kw",
+        "eservices.moe.edu.kw",
+        "stdservice.moe.edu.kw",
+        "mapatlas.moe.edu.kw",
+        "helpdeskapp.moe.edu.kw",
+        "erp.moe.edu.kw",
+        "arbreq.moe.edu.kw",
+        "omsforms.moe.edu.kw",
+        "www.facebook.com",
+        "www.instagram.com",
+        "www.youtube.com",
+        "teams.microsoft.com",
+        "outlook.office.com",
+        "aasu.edu.kw",
+        "nbaq.edu.kw",
+        "www.mohe.edu.kw",
+        "meta.e.gov.kw",
+        "kuweb.ku.edu.kw",
+        "www.paaet.edu.kw",
+        "maps.app.goo.gl",
+        "play.google.com",
+        "apps.apple.com",
+        "appgallery.huawei.com"
+      ],
+      "jsCandidates": [],
+      "endpoints": [],
+      "error": "",
+      "blockedByRobots": false,
+      "at": "2026-09-04T19:51:18.501Z"
+    },
+    {
+      "id": "hasob",
+      "url": "https://hasob.moe.edu.kw/",
+      "kind": "files",
+      "origin": "اقتراحُ ChatGPT — نطاقٌ فرعيٌّ ذُكر أنّ فيه ملفَّ كتبٍ مباشرة",
+      "status": 200,
+      "finalUrl": "https://hasob.moe.edu.kw/",
+      "title": "التوجيه الفني العام للحاسوب",
+      "contentType": "text/html",
+      "official": true,
+      "years": [],
+      "files": [],
+      "facets": {},
+      "forms": [
+        {
+          "action": "./",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "__VIEWSTATE",
+              "type": "hidden"
+            },
+            {
+              "name": "__VIEWSTATEGENERATOR",
+              "type": "hidden"
+            }
+          ],
+          "hasViewState": true
+        }
+      ],
+      "hosts": [
+        "hasob.moe.edu.kw",
+        "www.youtube.com",
+        "youtube.com"
+      ],
+      "jsCandidates": [],
+      "endpoints": [],
+      "error": "",
+      "blockedByRobots": false,
+      "at": "2026-09-04T19:51:26.919Z"
+    }
+  ],
+  "hosts": [
+    {
+      "host": "elibrary.moe.edu.kw",
+      "official": true,
+      "seenOn": [
+        "elibrary-home",
+        "national-standards",
+        "students-library",
+        "teachers-library",
+        "moe-home"
+      ]
+    },
+    {
+      "host": "x.com",
+      "official": false,
+      "seenOn": [
+        "elibrary-home",
+        "national-standards",
+        "students-library",
+        "teachers-library"
+      ]
+    },
+    {
+      "host": "www.instagram.com",
+      "official": false,
+      "seenOn": [
+        "elibrary-home",
+        "national-standards",
+        "students-library",
+        "teachers-library",
+        "moe-home"
+      ]
+    },
+    {
+      "host": "www.facebook.com",
+      "official": false,
+      "seenOn": [
+        "elibrary-home",
+        "national-standards",
+        "students-library",
+        "teachers-library",
+        "moe-home"
+      ]
+    },
+    {
+      "host": "www.youtube.com",
+      "official": false,
+      "seenOn": [
+        "elibrary-home",
+        "national-standards",
+        "students-library",
+        "teachers-library",
+        "moe-home",
+        "hasob"
+      ]
+    },
+    {
+      "host": "www.moe.edu.kw",
+      "official": true,
+      "seenOn": [
+        "elibrary-home",
+        "national-standards",
+        "students-library",
+        "teachers-library",
+        "moe-home"
+      ]
+    },
+    {
+      "host": "gdel.abegs.org",
+      "official": false,
+      "seenOn": [
+        "elibrary-home"
+      ]
+    },
+    {
+      "host": "eservices.moe.edu.kw",
+      "official": true,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "stdservice.moe.edu.kw",
+      "official": true,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "mapatlas.moe.edu.kw",
+      "official": true,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "helpdeskapp.moe.edu.kw",
+      "official": true,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "erp.moe.edu.kw",
+      "official": true,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "arbreq.moe.edu.kw",
+      "official": true,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "omsforms.moe.edu.kw",
+      "official": true,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "teams.microsoft.com",
+      "official": false,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "outlook.office.com",
+      "official": false,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "aasu.edu.kw",
+      "official": false,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "nbaq.edu.kw",
+      "official": false,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "www.mohe.edu.kw",
+      "official": false,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "meta.e.gov.kw",
+      "official": false,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "kuweb.ku.edu.kw",
+      "official": false,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "www.paaet.edu.kw",
+      "official": false,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "maps.app.goo.gl",
+      "official": false,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "play.google.com",
+      "official": false,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "apps.apple.com",
+      "official": false,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "appgallery.huawei.com",
+      "official": false,
+      "seenOn": [
+        "moe-home"
+      ]
+    },
+    {
+      "host": "hasob.moe.edu.kw",
+      "official": true,
+      "seenOn": [
+        "hasob"
+      ]
+    },
+    {
+      "host": "youtube.com",
+      "official": false,
+      "seenOn": [
+        "hasob"
+      ]
+    }
+  ],
+  "files": {
+    "curriculum": [],
+    "books": [],
+    "decisions": [],
+    "other": []
+  },
+  "years": [
+    "2026-2027"
+  ]
+}

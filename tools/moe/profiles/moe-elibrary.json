@@ -1,0 +1,233 @@
+{
+  "id": "moe-elibrary",
+  "base": "https://elibrary.moe.edu.kw/",
+  "verified": true,
+  "discoveredAt": "2026-09-04",
+  "note": "طبقةُ الوصول مفحوصةٌ حيًّا (٢٠٢٦-٠٩-٠٤): قُرئ `/app/app_studentslibrary.js?ver=4` و`app_teacherslibrary.js?ver=5` وصفحةُ `NationalStandards`، وجُرِّب كلُّ عنوانٍ فيها فردَّ ٢٠٠ بلا مصادقةٍ ولا رمزِ CSRF ولا ملفّاتِ تعريف. والأدلّةُ في `evidence` تحت كلِّ باب.",
+  "access": [
+    {
+      "kind": "json",
+      "name": "librarysearch",
+      "method": "POST",
+      "url": "{base}api/librarysearch",
+      "requires": [
+        "gradeId",
+        "subjectId"
+      ],
+      "resultPath": "books",
+      "note": "⚠️ `MoeYear: 2023` ليس عامًا دراسيًّا بل وسمٌ إداريٌّ جامدٌ مكتوبٌ ثابتًا في جافاسكربت الصفحة؛ وكلُّ قيمةٍ سواه تردُّ صفرَ كتب — فيُرسَل كما هو، والعامُ يُستنبَط من `createdDate`. و`BooksFor`: ١ مكتبةُ الطالب، ٢ مكتبةُ المعلّم.",
+      "body": {
+        "BooksFor": "{booksFor}",
+        "MoeYear": 2023,
+        "EducationTypeID": "{typeId}",
+        "EducationStageID": "{stageId}",
+        "EducationGradeID": "{gradeId}",
+        "EducationSubjectID": "{subjectId}",
+        "Term": "{semester}"
+      },
+      "fields": {
+        "id": "bookFileID",
+        "title": "fileDescription",
+        "uploadedAt": "createdDate",
+        "semester": "term"
+      },
+      "derive": {
+        "download_url": "{base}api/File/preview/book/{id}",
+        "source_url": "{base}StudentsLibrary"
+      },
+      "evidence": [
+        {
+          "probe": "POST {grade:28, subject:61, term:1, BooksFor:1}",
+          "status": 200,
+          "sample": "bookFileID=3578 · «قواعد النحو والصرف» · createdDate=2026-08-31 · 53 م.ب · Range مدعوم (206)"
+        }
+      ]
+    },
+    {
+      "kind": "json",
+      "name": "librarysearch-exams",
+      "method": "POST",
+      "url": "{base}api/librarysearch",
+      "requires": [
+        "gradeId",
+        "subjectId"
+      ],
+      "resultPath": "examFiles",
+      "note": "الاستجابةُ نفسُها تحمل `books` و`examFiles` و`videos`؛ وهذه تلتقط ملفّاتِ المراجعة وأوراقِ العمل. و`examFileType`: ١ مراجعات، ٢ أوراقُ عمل. وهي أوفرُ من الكتب بكثير (٢٢٢ ملفًّا للغة العربيّة الثانويّة وحدَها، ٢٠٢٣–٢٠٢٦).",
+      "body": {
+        "BooksFor": "{booksFor}",
+        "MoeYear": 2023,
+        "EducationTypeID": "{typeId}",
+        "EducationStageID": "{stageId}",
+        "EducationGradeID": "{gradeId}",
+        "EducationSubjectID": "{subjectId}",
+        "Term": "{semester}"
+      },
+      "fields": {
+        "id": "educationExamFileID",
+        "title": "fileDescription",
+        "uploadedAt": "createdDate",
+        "semester": "term"
+      },
+      "derive": {
+        "download_url": "{base}api/File/download/examfile/{id}",
+        "source_url": "{base}StudentsLibrary"
+      },
+      "evidence": [
+        {
+          "probe": "POST {grade:28, subject:61, term:1} — قراءةُ examFiles",
+          "status": 200,
+          "sample": "١٤ ملفًّا · منها «المفعول فيه (الظرف)» id=362 · createdDate=2023-12-11"
+        }
+      ]
+    },
+    {
+      "kind": "json",
+      "name": "librarysearch-videos",
+      "method": "POST",
+      "url": "{base}api/librarysearch",
+      "requires": [
+        "gradeId",
+        "subjectId"
+      ],
+      "resultPath": "videos",
+      "note": "المرئيّاتُ في الاستجابة نفسِها. وروابطُها خارجيّةٌ (يوتيوب) لا تُنزَّل.",
+      "body": {
+        "BooksFor": "{booksFor}",
+        "MoeYear": 2023,
+        "EducationTypeID": "{typeId}",
+        "EducationStageID": "{stageId}",
+        "EducationGradeID": "{gradeId}",
+        "EducationSubjectID": "{subjectId}",
+        "Term": "{semester}"
+      },
+      "fields": {
+        "id": "educationVideoID",
+        "title": "videoDescription",
+        "uploadedAt": "createdDate",
+        "semester": "term"
+      },
+      "derive": {
+        "source_url": "{base}StudentsLibrary"
+      }
+    }
+  ],
+  "lookups": {
+    "note": "شجرةُ التصنيف: أربعُ واجهاتٍ متعاقبةٌ كلٌّ منها تعتمد على ما قبلَها، ثمّ الفصلُ (Term) قيمةٌ ثابتةٌ في النموذج لا واجهةَ لها. استُخرجت العناوينُ من `/app/app_studentslibrary.js?ver=4` (خمسُ كتلِ $.ajax) وجُرِّبت واحدةً واحدةً بـGET بلا مصادقةٍ فردَّت ٢٠٠.",
+    "verifiedAt": "2026-09-04",
+    "levels": [
+      {
+        "key": "educationType",
+        "label": "نوعُ التعليم",
+        "url": "{base}api/LibraryLookups/EducationTypes",
+        "path": "data"
+      },
+      {
+        "key": "stage",
+        "label": "المرحلة",
+        "url": "{base}api/LibraryLookups/EducationStages/{educationType}",
+        "path": "data"
+      },
+      {
+        "key": "grade",
+        "label": "الصفّ",
+        "url": "{base}api/LibraryLookups/EducationGrades/{stage}",
+        "path": "data"
+      },
+      {
+        "key": "subject",
+        "label": "المادّة",
+        "url": "{base}api/LibraryLookups/EducationSubjects/{grade}",
+        "path": "data"
+      }
+    ],
+    "item": {
+      "value": "value",
+      "text": "text"
+    },
+    "evidence": [
+      {
+        "url": "/api/LibraryLookups/EducationTypes",
+        "status": 200,
+        "sample": "التعليم العام=8 · التعليم الديني=9 · التربية الخاصة=10 · التعليم الخاص=14"
+      },
+      {
+        "url": "/api/LibraryLookups/EducationStages/8",
+        "status": 200,
+        "sample": "رياض الأطفال=26 · الإبتدائية=24 · المتوسط=15 · الثانوية=17"
+      },
+      {
+        "url": "/api/LibraryLookups/EducationGrades/17",
+        "status": 200,
+        "sample": "العاشر=27 · الحادي عشر=28 · الثاني عشر=29 · اختياري حر=64"
+      },
+      {
+        "url": "/api/LibraryLookups/EducationSubjects/28",
+        "status": 200,
+        "sample": "١٩ مادّة — قواعد النحو والصرف=61 · فنون البلاغة=62 · اللغة العربية=60"
+      }
+    ]
+  },
+  "year": {
+    "note": "⚠️ لا يُرشَّح بالعام على حقل `MoeYear`: قيمتُه مكتوبةٌ ثابتةً في جافاسكربت الصفحة (2023) لا يغيّرها المستخدم، وكلُّ قيمةٍ سواها تردُّ صفرًا من الكتب، ولا واجهةَ لتعداد الأعوام (`/api/LibraryLookups/MoeYears` ← ٤٠٤). فالعامُ يُستنبَط من تاريخ الرفع `createdDate` — انظر `academicYearOfDate` في `lib/model.js`.",
+    "verifiedAt": "2026-09-04",
+    "field": "createdDate",
+    "strategy": "uploadedAt",
+    "evidence": [
+      {
+        "probe": "MoeYear=2023",
+        "books": 1,
+        "sampleCreatedDate": "2026-08-31T08:27:14"
+      },
+      {
+        "probe": "MoeYear=2024",
+        "books": 0
+      },
+      {
+        "probe": "MoeYear=2025",
+        "books": 0
+      },
+      {
+        "probe": "MoeYear=2026",
+        "books": 0
+      },
+      {
+        "probe": "MoeYear=2027",
+        "books": 0
+      }
+    ]
+  },
+  "standards": {
+    "note": "وثائقُ المعايير الوطنيّة (مصفوفاتُ المدى والتتابع). واجهتُها لم يرَها الجلبُ الساكنُ لأنّ الصفحةَ تبنيها بجافاسكربت — فسُجّل في التقرير «لم يُعثَرْ على ملفِّ توصيف» وهو موجود.",
+    "verifiedAt": "2026-09-04",
+    "list": {
+      "url": "{base}api/NationalStandards",
+      "path": ""
+    },
+    "stages": {
+      "url": "{base}api/LibraryLookups/StageLookup",
+      "path": ""
+    },
+    "fields": {
+      "id": "id",
+      "title": "description",
+      "stage": "educationStage"
+    },
+    "derive": {
+      "download_url": "{base}api/File/download/nationalstandard/{id}",
+      "source_url": "{base}NationalStandards"
+    },
+    "evidence": [
+      {
+        "url": "/api/NationalStandards",
+        "status": 200,
+        "sample": "٣٠ وثيقةً — ابتدائي ١١ · متوسط ١٣ · ثانوي ٥ · روضة ١؛ ولا وثيقةَ للغة العربيّة في الثانوي"
+      },
+      {
+        "url": "/api/LibraryLookups/StageLookup",
+        "status": 200,
+        "sample": "رياض الأطفال=0 · الابتدائية=1 · المتوسطة=2 · الثانوية=3"
+      }
+    ]
+  }
+}

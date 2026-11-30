@@ -1,0 +1,574 @@
+/* 👁 **مقاسُ النصِّ رموزٌ لا أرقام** (أمرُ المالك ٢٠٢٦-٠٩-١٦ «الخطُّ صغير»):
+   كانت الأرضيّةُ ٠٫٧٨rem ≈ ١٢٫٥px حرفيًّا في ثمانيةَ عشرَ موضعًا — وMarkazi
+   أصغرُ عينًا من Tajawal فبدا الإرشادُ (`faint`) هباءً على الهاتف. فصار كلُّ
+   مقاسِ نصٍّ من سلّمِ `alsad-theme.css` (`--fs-caption` ← `--fs-h1`)، وجذرُ
+   الصفحةِ ١٨px. ⛔ فلا `rem` حرفيًّا دون ٠٫٩ في هذا الملفّ، يحرسه عدٌّ.
+   ⚖️ **والشرائحُ بمعزلٍ**: مقاساتُها `vh` فتكبر مع الشاشةِ وذاك الصواب. */
+/* ============================================================
+   أنماطُ أدوات المعلم — المنصّة المدرسيّة
+   ============================================================
+   كانت في رأس mu3allim.html، وخرجت إلى ملفٍّ لمّا دُمج ركنُ المعلم في
+   قلعة المدرسة (قرارُ المالك ٢٠٢٦-٠٩-٠٥) — فتُحمَّل حيث تُركَّب الأدوات
+   (alsad/assets/mu3allim.js). الطابعُ هادئٌ: المعلّمُ يعدّ ورقةً لا
+   يخوض مبارزة. وكلُّ لونٍ من توكينز theme.css (والجلدُ يبدّلها).
+
+   ⚠️ و`.paper` يبقى أبيضَ بحبرٍ أسود: معاينةُ ورقةٍ تُطبَع على ورق،
+   لا سطحًا من سطوح الواجهة.
+   ============================================================ */
+.tools { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.7rem; margin-bottom:.8rem; }
+.tool { display:flex; flex-direction:column; align-items:center; gap:.2rem; padding:.9rem .7rem; cursor:pointer; font-family:inherit;
+  border:1px solid var(--line); background:var(--vellum-card); text-align:center; position:relative; }
+.tool.on { border-color:var(--k-madrasa); background:var(--vellum-deep); box-shadow:var(--shadow-lift); }
+.tool-ic { font-size:1.9rem; line-height:1; }
+.tool-n { font-weight:700; font-size:var(--fs-ui); color:var(--ink); }
+.tool-d { font-size:var(--fs-caption); color:var(--ink-faint); line-height:1.6; }
+.tool-step { position:absolute; top:.35rem; inset-inline-start:.5rem; font-size:var(--fs-caption); font-weight:700; color:var(--gold-deep); }
+
+/* 📅 أسابيعُ الدفتر ودروسُها — كلُّ أسبوعٍ سطرٌ يفتح صفحتَه (لا يُطوى
+   في جوف قائمةٍ — أمرُ المالك ٢٠٢٦-٠٩-١٦: «لا تزدحم أيُّ صفحة») */
+.wk-row { display:flex; width:100%; box-sizing:border-box; font-family:inherit; cursor:pointer; text-align:start;
+  border:1px solid var(--line); border-radius:var(--radius-card); background:var(--vellum-card);
+  margin-bottom:.6rem; padding:.7rem .9rem; flex-wrap:wrap; gap:.5rem; align-items:center; }
+.wk-row:hover { border-color:var(--c-border-strong); box-shadow:var(--e-1); }
+.wk-row.holiday { background:repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(0,0,0,.03) 8px, rgba(0,0,0,.03) 16px); }
+/* ‹ سهمُ «افتحْ صفحتَه» — سهمُ الطيِّ نفسُه مُدارًا إلى اتّجاهِ التقدّم (اليسار) — نظامُ الصاد */
+.wk-row::after { content:''; width:1rem; height:1rem; flex:none; margin-inline-start:auto; background:var(--c-ink-3);
+  -webkit-mask:var(--chev) center/contain no-repeat; mask:var(--chev) center/contain no-repeat; transform:rotate(90deg); }
+.wk-t { font-weight:700; font-size:var(--fs-ui); }
+.wk-d, .wk-h, .wk-s, .wk-p { font-size:var(--fs-caption); font-weight:500; color:var(--ink-faint); }
+.wk-s { color:var(--gold-deep); }
+.wk-body { padding:0 .9rem .8rem; }
+/* 🃏 زرٌّ يفتح أداةً أو بطاقةً كصفحةٍ (`toolLinkHtml`/`fold-open`) */
+.frsan-card.fold-open { display:block; width:100%; box-sizing:border-box; text-align:start; font-family:inherit;
+  cursor:pointer; padding:.7rem .9rem; margin-bottom:.6rem; }
+.frsan-card.fold-open .card-t { margin-bottom:0; }
+/* 🏖️ أيّامُ الأسبوعِ أزرارًا — يُعطَّل يومٌ أو يومان أو كلُّها (٢٠٢٦-٠٩-١٢) */
+.wk-days { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin:.3rem 0 .45rem; }
+.wk-days > .faint { font-size:var(--fs-caption); font-weight:500; margin-inline-end:.15rem; }
+.wk-days .frsan-btn { padding-inline:.55rem; }
+.wk-days .frsan-btn .faint { font-weight:700; opacity:.75; }
+/* 👥 شريطُ الشُّعَب: أين وصلت كلُّ واحدةٍ (٢٠٢٦-٠٩-١٢) */
+.cls-strip { display:grid; gap:.5rem; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); margin:.5rem 0 .7rem; }
+.cls-card { display:flex; flex-direction:column; gap:.18rem; text-align:start; padding:.6rem .7rem;
+            border:1px solid var(--line); cursor:pointer; font:inherit; color:inherit; }
+.cls-card.on { border-color:var(--gold); box-shadow:0 0 0 3px var(--c-brand-line); }
+.cls-n { font-weight:700; font-size:var(--fs-ui); }
+.cls-p { font-weight:500; font-size:var(--fs-caption); color:var(--gold-deep); }
+.cls-l, .cls-x { font-size:var(--fs-caption); font-weight:700; color:var(--ink-soft); }
+/* 📄 الدرسُ سطرٌ يفتح صفحتَه (`renderPrepOne`) — لا `<details>` يُبعثِر
+   الصفحةَ بمحرِّرِه وأداتِه (أمرُ المالك ٢٠٢٦-٠٩-١٦) */
+.lsn-row-wrap { margin:.4rem 0; }
+.lsn-row { display:block; width:100%; box-sizing:border-box; font-family:inherit; text-align:start; cursor:pointer;
+  border:1px solid var(--line); border-radius:.6rem; background:var(--vellum); padding:.5rem .7rem; }
+.lsn-row:hover { border-color:var(--gold); background:var(--vellum-card); }
+.lsn-n { font-weight:700; font-size:var(--fs-small); }
+.lsn-row-wrap > *:not(.lsn-row) { padding-inline:.7rem; }
+/* ➕ قائمةُ إدراجِ الحقل — من الخطّة والدليل */
+.pe-pick { display:block; width:100%; box-sizing:border-box; font-family:inherit; font-weight:500; font-size:var(--fs-caption);
+  padding:.35rem .5rem; margin:.15rem 0 .3rem; border:1px dashed var(--c-brand); border-radius:.5rem;
+  background:var(--gold-tint); color:var(--ink); }
+
+/* 📓 أقسامُ دفتر التحضير — شريطٌ داخلَ الدفتر لا أزرارٌ في اللوح */
+.ptabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); gap:.5rem; margin:.6rem 0 1rem; }
+.ptab { display:flex; flex-direction:column; align-items:center; gap:.15rem; padding:.6rem .5rem; cursor:pointer;
+  font-family:inherit; border:1px solid var(--line); border-radius:var(--radius-card); background:var(--vellum-card); text-align:center; }
+.ptab.on { border-color:var(--k-madrasa); background:var(--vellum-deep); box-shadow:var(--shadow-lift); }
+.ptab-ic { font-size:1.35rem; line-height:1; }
+.ptab-n { font-weight:700; font-size:var(--fs-small); color:var(--ink); }
+.ptab-d { font-size:var(--fs-caption); color:var(--ink-faint); font-weight:500; line-height:1.5; }
+
+#panel h2, .panel h2 { font-weight:700; font-size:var(--fs-h2); margin:.4rem 0 .3rem; }
+#panel h3, .panel h3 { font-weight:700; font-size:var(--fs-h3); margin:.9rem 0 .3rem; color:var(--royal); }
+.lead { color:var(--ink-soft); font-size:var(--fs-ui); line-height:1.9; margin:0 0 .9rem; }
+.pick { display:flex; flex-wrap:wrap; gap:.6rem .9rem; align-items:center; margin-bottom:.6rem; }
+.pick label { font-weight:500; font-size:var(--fs-small); display:flex; align-items:center; gap:.4rem; }
+.pick select, .pick input { font-family:inherit; font-weight:500; font-size:var(--fs-ui); min-height:40px; padding:.35rem .6rem; border:1px solid var(--c-border-strong); border-radius:var(--r-sm); background:var(--c-surface); color:var(--ink); max-width:16rem; }
+.card { background:var(--vellum-card); border:1px solid var(--line); border-radius:var(--radius-card); padding:.9rem 1rem; margin-bottom:.9rem; }
+.card-t { font-weight:700; margin-bottom:.5rem; }
+.faint { color:var(--ink-faint); font-size:var(--fs-caption); font-weight:500; }
+.note { border-right:4px solid var(--gold); background:var(--gold-tint); padding:.5rem .7rem; border-radius:.5rem; font-size:var(--fs-caption); line-height:1.8; margin:.4rem 0 .7rem; }
+.row { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; margin-top:.7rem; }
+/* ✓ صفُّ أزرارِ التنفيذ: زرٌّ لكلِّ شعبة (أمرُ المالك ٢٠٢٦-٠٩-١٣) —
+   يلتفُّ في الجوّال، وفجوتُه أضيقُ لأنّها أزرارٌ متشابهةٌ لا متنافرة. */
+.taught-row { gap:.35rem; margin:.25rem 0 .35rem; }
+.taught-row .frsan-btn { white-space:nowrap; }
+.lessons { padding-right:1.3rem; margin:.3rem 0; }
+.lessons li { display:flex; justify-content:space-between; gap:.6rem; align-items:center; padding:.35rem 0; border-top:1px solid var(--line-soft,var(--line)); font-size:var(--fs-ui); font-weight:500; }
+.lessons li:first-child { border-top:none; }
+.paper { background:#fff; color:#111; border:1px solid var(--line); border-radius:.6rem; padding:1rem 1.2rem; overflow-x:auto; font-family:var(--f-quran); font-size:var(--fs-body); line-height:1.9; }
+/* ✒️ **ومعاينةُ الورقةِ بـAmiri المحلّيّ** (نظامُ الصاد ٢٠٢٦-٠٩-١٦): كانت بخطَّي
+   ويندوز وحدَه فتظهر بـArial على آيباد وأندرويد وكروم بوك. ⚖️ **والملفُّ المنزَّلُ
+   لوورد يبقى بخطَّيه** (`PAPER_CSS`) — فوورد يقرأ خطوطَ الجهازِ لا خطوطَ المنصّة. */
+.paper .hdr { width:100%; border-collapse:collapse; margin-bottom:.8rem; font-size:var(--fs-caption); }
+.paper .hdr td { border:1px solid #444; padding:.35rem .5rem; vertical-align:top; width:33%; }
+.paper .hdr td.mid { text-align:center; font-size:var(--fs-ui); }
+.paper .prep { width:100%; border-collapse:collapse; }
+.paper .prep td, .paper .prep th { border:1px solid #444; padding:.35rem .5rem; vertical-align:top; font-size:var(--fs-small); }
+.paper .prep th { background:#eee; width:26%; text-align:right; }
+.paper .sign { margin-top:1rem; font-size:var(--fs-small); }
+/* 📖 دفتري المنجز — ورقٌ أبيضُ على طاولةٍ رماديّة، كعارضِ وورد وأدوبي (٢٠٢٦-٠٩-٢٦) */
+.paper .doc-view { background:#e7e4dc; margin:-1rem -1.2rem; padding:1.2rem .6rem; }
+.paper .dv-page { background:#fff; max-width:21cm; margin:0 auto 1.4rem; padding:1.4cm 1.2cm; box-shadow:0 .4rem 1.4rem rgba(0,0,0,.2); border-radius:.15rem; }
+.paper .dv-no { text-align:center; font-size:.8em; color:#777; margin-top:.8rem; }
+@media (max-width:640px) { .paper .dv-page { padding:1rem .8rem; } }
+.paper .q { margin:0 0 .5rem; } .paper .opts { list-style:none; margin:.1rem 1.2rem 0 0; padding:0; }
+.paper .ans { border-bottom:1px dotted #777; height:1.5em; margin:.2rem 1rem 0 0; }
+.paper .key { border-collapse:collapse; font-size:var(--fs-small); } .paper .key td { border:1px solid #444; padding:.2rem .5rem; }
+.paper .pb { border-top:2px dashed #bbb; margin-top:1rem; padding-top:.6rem; }
+.paper .meta { color:#555; font-size:var(--fs-small); } .paper .line { border-bottom:1px dotted #777; display:inline-block; min-width:8em; }
+/* 📋 نماذجُ المعلّم: جدولُ شبكةٍ، وعنوانٌ وسطيّ، وصفُّ تواقيع، وغلاف */
+.paper .fm { width:100%; border-collapse:collapse; margin:.4rem 0 .8rem; }
+.paper .fm th, .paper .fm td { border:1px solid #444; padding:.3rem .4rem; text-align:center; vertical-align:middle; font-size:var(--fs-small); }
+.paper .fm th { background:#eee; }
+.paper .fm td.l { text-align:right; }
+.paper .fm-title { text-align:center; font-weight:700; font-size:1.15em; margin:.6rem 0; }
+.paper .fm-sig { width:100%; border-collapse:collapse; margin-top:1.4rem; }
+.paper .fm-sig td { text-align:center; vertical-align:top; padding:.3rem; }
+.paper .fm-dots { border-bottom:1px dotted #777; height:1.7em; }
+.paper .fm-cover { text-align:center; padding:2.4rem 0; line-height:2.4; }
+.paper .fm-cover .big { font-size:1.9em; font-weight:700; margin:1.4rem 0; }
+.paper .fm-cover .who { font-size:1.3em; font-weight:700; }
+/* 📜 **ودرسُ حلِّ الكتابِ ورقةٌ لا إطارٌ على الخشب** (شكوى المالك ٢٠٢٦-٠٩-١٧:
+   «عايِنْ خلفيّةَ حلِّ الكتاب»): كانت الطيّةُ حدًّا شفّافًا، فأسئلةُ الكتابِ
+   وحلولُها تنسكب على الرفوفِ — واحدٌ وخمسون متنًا بلا ورقة. فصارت ورقةَ بردي. */
+.lesson { background:var(--vellum-card); border:1px solid var(--line); border-radius:.6rem; padding:.4rem .7rem; margin-bottom:.4rem; }
+.lesson summary { cursor:pointer; font-weight:700; }
+.ex { border-top:1px dashed var(--line); padding:.4rem 0; font-size:var(--fs-ui); }
+/* 📜 ورقةُ الأسبوعِ في سجلِّ الإنجاز: رأسٌ وسطورٌ في صفحةٍ واحدة (٢٠٢٦-٠٩-١٧).
+   وأوّلُ سطرٍ لا خطَّ فوقَه لأنّ عنوانَ الورقةِ يفصله، وآخرُه بلا حشوٍ زائد. */
+/* 📗 وتمارينُ الكتابِ خارجَ الطيّةِ (حلولُ الدرسِ المقروءةُ من صفحتِه)
+   ورقةٌ واحدةٌ كذلك — فالمتنُ لا يستقرُّ على خشب. */
+.sol-sheet{background:var(--vellum-card); border:1px solid var(--line);
+  border-radius:var(--radius-card); padding:.7rem .9rem; margin-bottom:.9rem}
+.sol-sheet .lesson{background:transparent}
+.pl-week .ex:first-of-type{border-top:0}
+.pl-week .ex:last-child{padding-bottom:0}
+.ex-extra{border-top:1px dotted var(--line);opacity:.85}
+/* ☁️ سطرُ المزامنةِ خبرٌ يُقرَأ لا زخرفة — فله ورقتُه الصغيرةُ متى نطق،
+   ويختفي بلا أثرٍ متى سكت (شكوى «متنٌ على الخلفيّةِ مباشرة» ٢٠٢٦-٠٩-١٧). */
+/* 🏷️ `chip`: شارةٌ صغيرةٌ على ورقةٍ — خبرٌ يُقرَأ خارجَ الصناديق.
+   وتختفي بلا أثرٍ متى خلَت، فلا تترك ورقةً فارغةً على الرفّ. */
+.chip:empty{display:none}
+.chip{display:inline-block; background:var(--vellum-card);
+  border:1px solid var(--line); border-radius:.5rem; padding:.15rem .5rem}
+.ex-a { color:var(--ok); font-weight:500; margin-top:.15rem; }
+/* 👁🙈 أجوبةُ الكتابِ مخفيّةٌ حتى يُضغَط الزرُّ الواحد (البند ١٩) */
+.sol-hide .ex-a { display:none; }
+.pg-link { color:var(--gold-deep); font-weight:500; text-decoration:none; white-space:nowrap; }
+.pg-link:hover, .pg-link:focus-visible { text-decoration:underline; }
+
+/* 🎯 نواتجُ التعلّم: بندٌ يُؤشَّر — والنصُّ طويلٌ فيلتفّ تحت المربَّع */
+.nw-item { display:flex; gap:.5rem; align-items:flex-start; padding:.3rem .1rem;
+  border-top:1px solid var(--line-soft,var(--line)); font-size:var(--fs-ui); line-height:1.8; cursor:pointer; }
+.nw-item input { margin-top:.45rem; flex:0 0 auto; }
+
+/* نواتجُ الدرس داخل محرِّر التحضير — قائمةٌ مطويّةٌ لا تبعثر الحقول */
+.nw-pick { border:1px solid var(--line); border-radius:.6rem; background:var(--vellum-card); margin:.3rem 0 .6rem; padding:.1rem .7rem; }
+.nw-pick summary { cursor:pointer; font-weight:700; font-size:var(--fs-small); padding:.5rem 0; }
+.nw-pick[open] summary { border-bottom:1px dashed var(--line); }
+
+/* محرّرُ التحضير (المرحلة ٣): خانةٌ لكلّ حقلٍ من نموذج الدليل، وشارةُ الحالة */
+.prep-edit .pe-field { display:block; margin:.5rem 0; font-size:var(--fs-small); }
+.prep-edit .pe-field b { display:block; margin-bottom:.2rem; }
+.prep-edit textarea { width:100%; box-sizing:border-box; font-family:inherit; font-size:var(--fs-ui); line-height:1.8; padding:.45rem .6rem; border:1px solid var(--line); border-radius:.6rem; background:var(--vellum-card); color:var(--ink); resize:vertical; }
+.badge { display:inline-block; font-size:var(--fs-caption); font-weight:700; padding:.05rem .45rem; border-radius:.5rem; background:var(--gold-tint); color:var(--ink); margin-inline-start:.3rem; }
+.badge.ok { background:var(--c-success-soft); }
+
+/* حالاتُ الإتقان (المرحلة ٨) — لونٌ ومعنًى، والعددُ بجانبها دائمًا */
+.badge.ok   { background:var(--c-success-soft); }
+.badge.warn { background:var(--c-warning-soft); }
+.badge.bad  { background:var(--c-danger-soft); }
+
+/* أبياتُ الحفظ في بطاقة النصّ — شطران متقابلان، والترقيمُ من العدّاد */
+.hifz-abyat { margin:.5rem 0 0; padding:0 1.1rem 0 0; list-style:none; counter-reset:bayt; }
+.hifz-abyat li {
+  counter-increment:bayt; display:grid; grid-template-columns:1fr 1fr; gap:.4rem 1rem;
+  padding:.28rem 0; border-bottom:1px dashed var(--c-border); position:relative;
+}
+.hifz-abyat li::before {
+  content:counter(bayt); position:absolute; right:-1.1rem; top:.3rem;
+  font-size:var(--fs-caption); color:var(--ink-faint); font-weight:500;
+}
+.hifz-abyat li span { text-align:center; }
+@media (max-width:520px) { .hifz-abyat li { grid-template-columns:1fr; gap:.1rem; } }
+
+/* ============================================================
+   📷 كشفُ الطلّابِ من صورة (v635)
+   ============================================================ */
+/* ➕📊 **رمزٌ في زاويةِ الرأسِ اليسرى** (أمرُ المالك ٢٠٢٦-٠٩-١٦): في سطرِ
+   العنوانِ نفسِه، مدفوعٌ إلى نهايةِ السطر — وهي اليسرى في الاتّجاهِ العربيّ. */
+.card-t .sum-corner, summary.card-t .sum-corner{float:left; float:inline-end; margin-inline-start:.5rem; margin-top:-.15rem}
+/* 📱 **ولا يخرج الزرُّ عن بطاقتِه** (نظامُ الصاد ٢٠٢٦-٠٩-١٦): على الهاتفِ كان
+   العنوانُ يلتفُّ فيسقط الزرُّ الطافي تحتَه خارجَ الحافّة — فالعنوانُ يحتويه،
+   و`float:left` يسبق `inline-end` لتلفازٍ لا يعرفها (وهي اليسارُ في العربيّة). */
+div.card-t::after{content:''; display:block; clear:both}
+/* 🗂️ سطرُ الفصلِ: اسمُه زرٌّ ورمزانِ إلى جنبِه */
+.cl-line{align-items:center; margin:.25rem 0}
+.kx-card{margin-top:.7rem}
+.kx-body{display:grid; gap:.8rem; grid-template-columns:minmax(0,1fr); margin:.5rem 0}
+@media (min-width:46rem){ .kx-body{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)} }
+.kx-img{
+  border:1px solid var(--line); border-radius:.6rem; overflow:auto;
+  max-height:24rem; background:var(--vellum-deep);
+}
+.kx-img img{display:block; width:100%; height:auto}
+.kx-list{display:flex; flex-direction:column; gap:.3rem; max-height:24rem; overflow-y:auto; padding-inline-end:.2rem}
+.kx-row{display:flex; align-items:center; gap:.4rem}
+.kx-n{
+  flex:0 0 1.6rem; text-align:center; font-weight:700; font-size:var(--fs-caption);
+  color:var(--ink-faint); font-variant-numeric:tabular-nums;
+}
+.kx-in{
+  flex:1; min-width:0; font-family:inherit; font-weight:700; font-size:var(--fs-small);
+  padding:.35rem .55rem; border:1px solid var(--line); border-radius:.45rem;
+  background:var(--vellum-card); color:var(--ink);
+}
+.kx-in:focus{outline:2px solid var(--gold); outline-offset:1px}
+
+/* 📬 ملاحظةٌ للمدير — ذيلُ كلِّ أداة (أمرُ المالك ٢٠٢٦-٠٩-١٠).
+   مطويّةٌ في أصلها فلا تزاحم الأداة، وتُفتَح بضغطة. */
+.note-card { margin-top: 1rem; }
+.note-sum { cursor: pointer; font-weight:700; font-size: var(--fs-ui); color: var(--ink); list-style: none; }
+.note-sum::-webkit-details-marker { display: none; }
+/* ⌄ وسهمُه السهمُ الواحدُ من الجِلد (`alsad-theme.css`) — لا ▸ ولا ▾ */
+.note-body { margin-top: .6rem; }
+.note-body textarea {
+  width: 100%; box-sizing: border-box; font-family: inherit; font-size: var(--fs-ui); line-height: 1.8;
+  padding: .45rem .6rem; border:1px solid var(--line); border-radius: .6rem;
+  background: var(--vellum-card); color: var(--ink); resize: vertical; margin-bottom: .5rem;
+}
+.note-body textarea:focus { outline: none; border-color: var(--gold); }
+/* المعالَجةُ تبقى ظاهرةً وتخفت — سِجلٌّ لا حذف */
+.ex.note-done { opacity: .55; }
+
+/* 📊 أعمدةُ الإحصاء — نسبةٌ إلى الأكثرِ لا إلى المجموع، فيبين الفارق */
+.stat-row { display: flex; align-items: center; gap: .5rem; margin: .25rem 0; font-size: var(--fs-caption); }
+.stat-lbl { flex: 0 0 9rem; font-weight:500; color: var(--ink-soft); }
+.stat-bar { flex: 1; min-width: 0; height: .55rem; background: var(--vellum-deep); border-radius: 999px; overflow: hidden; }
+.stat-bar i { display: block; height: 100%; background: var(--gold); }
+.stat-n { flex: 0 0 2.5rem; text-align: left; font-weight:700; color: var(--gold-deep); }
+@media (max-width: 480px) { .stat-lbl { flex-basis: 6rem; } }
+
+/* شرحُ الآليّةِ للمالكِ وحدَه (أمرُ المالك ٢٠٢٦-٠٩-١٠): يُميَّز بحرفٍ
+   أدقَّ وحدٍّ خفيفٍ — فيعرف المالكُ أنّ هذا لا يراه معلّموه. */
+.o-note { border-inline-start: 3px solid var(--gold); padding-inline-start: .5rem; opacity: .9; }
+.o-note::before { content: '👤 '; }
+
+/* ✓ دُرِّس · 🏖️ عطلة · ⤴ المرحَّلُ مطويّ · 🗓️ جدولُ الحصص (٢٠٢٦-٠٩-١٢) */
+.badge.done { background:var(--c-success-soft); color:var(--c-success); }
+.tt { overflow-x:auto; }
+.tt table { border-collapse:collapse; font-size:var(--fs-caption); min-width:100%; }
+.tt th, .tt td { border:1px solid var(--line); padding:.2rem .3rem; text-align:center; white-space:nowrap; }
+.tt th { font-weight:500; color:var(--ink-faint); }
+.tt select { max-width:7.5rem; font-size:var(--fs-caption); padding:.15rem .3rem; }
+
+/* 🔎 بحثُ النواتج · 🧾 حقولُ الترويسة المطويّة · المزيدُ من وسوم الحصّة (٢٠٢٦-٠٩-١٢) */
+.nw-q { width:100%; margin:.3rem 0 .4rem; padding:.35rem .5rem; font:inherit; font-size:var(--fs-caption);
+  border:1px solid var(--line); border-radius:.5rem; background:var(--vellum); color:inherit; }
+details.pe-fold { border:1px dashed var(--line); border-radius:.6rem; margin:.5rem 0; padding:0 .5rem .3rem; }
+details.pe-fold > summary { cursor:pointer; padding:.45rem .2rem; font-weight:700; font-size:var(--fs-caption); color:var(--ink-faint); list-style:none; }
+details.pe-fold > summary::-webkit-details-marker { display:none; }
+details.hs-more { display:inline-block; margin-inline-start:.3rem; }
+details.hs-more > summary { cursor:pointer; font-size:var(--fs-caption); font-weight:700; color:var(--ink-faint); list-style:none; }
+details.hs-more > summary::-webkit-details-marker { display:none; }
+
+/* ══════════════════════════════════════════════════════════════
+   🪞 ورقةُ مذكّرةِ القسم في محرِّر التحضير (٢٠٢٦-٠٩-١٣)
+   ══════════════════════════════════════════════════════════════
+   شكا المالك: «دفترُ التحضيرِ … غيرُ مرآةٍ للمذكّرة». فصارت صفحتُها
+   تُعرَض بأقسامها بترتيبها — نصٌّ متلوٌّ ثمّ أسئلتُه — لا خبرًا عنها.
+   وكلُّ قسمٍ يحمل وسمَ نوعِه، فيُقرأ بالنظرِ لا بالتخمين. */
+.nb-page { display:flex; flex-direction:column; gap:.35rem; margin:.4rem 0;
+  padding:.6rem .7rem; border:1px solid var(--line); border-radius:.7rem;
+  background:var(--c-surface-2); max-height:26rem; overflow:auto; }
+.nb-b { position:relative; padding:.4rem .6rem .4rem 0; line-height:1.9; font-size:var(--fs-ui);
+  border-inline-start:3px solid transparent; }
+.nb-k { display:inline-block; font-size:var(--fs-caption); font-weight:700; opacity:.75;
+  margin-inline-end:.45rem; white-space:nowrap; }
+.nb-q  { border-inline-start-color:var(--gold); background:var(--c-surface-2); border-radius:.4rem; }
+.nb-text { border-inline-start-color:var(--c-brand); font-weight:700; }
+.nb-aim  { border-inline-start-color:var(--c-success); }
+.nb-sect { border-inline-start-color:var(--ink-faint); font-weight:700; }
+.nb-note { border-inline-start-color:var(--c-warning); }
+.nb-table ul { margin:.2rem 0 0; padding-inline-start:1.1rem; }
+.nb-table li { line-height:1.8; }
+
+/* ══════════════════════════════════════════════════════════════
+   ✍️ جدولُ تصحيحِ أسئلةِ الحصّة (٢٠٢٦-٠٩-١٣)
+   ══════════════════════════════════════════════════════════════
+   أمرُ المالك: «مع خاصّيّةِ التعديلِ إذا وجدَ المعلّمُ خطأ». فالسؤالُ
+   وجوابُه في سطرٍ واحد، ونصُّه المتلوُّ فوقهما.
+
+   ✍️ **والنصُّ المتلوُّ صار حقلًا يُحرَّر** (أمرُ المالك ٢٠٢٦-٠٩-١٥:
+   «انظرْ سؤال ٣ لماذا لا يمكنه تحريرُه؟!»): كان `div` خبرًا لا يُمَسّ،
+   فسؤالٌ جاء أكثرُ نصِّه في تمهيدِه بقيَ على خطئه لا حيلةَ فيه.
+   ⛔ **فلا يبقى في صفِّ السؤالِ شيءٌ لا يُحرَّر** — التمهيدُ والسؤالُ
+   والجوابُ ثلاثةُ حقول. */
+.hx-list { display:flex; flex-direction:column; gap:.5rem; }
+.hx-row { display:flex; gap:.5rem; align-items:flex-start;
+  padding:.5rem .6rem; border:1px solid var(--line); border-radius:.6rem; }
+.hx-n { font-weight:700; min-width:1.6rem; text-align:center; opacity:.7; padding-top:.35rem; }
+.hx-f { flex:1; display:flex; flex-direction:column; gap:.3rem; }
+.hx-f textarea { width:100%; }
+.hx-lead { font-size:var(--fs-caption); line-height:1.8; padding:.25rem .4rem;
+  border-inline-start:3px solid var(--c-brand); background:var(--c-surface-2); border-radius:.35rem; }
+textarea.hx-lead { width:100%; border:1px solid var(--line); border-inline-start-width:3px;
+  border-inline-start-color:var(--c-brand); font-family:inherit; resize:vertical; }
+textarea.hx-lead:placeholder-shown { opacity:.65; }
+/* 🔀 أصلُ مذكّرةِ هذا الدرسِ وحدَه — في رأسِ المحرِّر، في التحضيرِ والعرضِ معًا */
+.hx-or { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem;
+  margin:.1rem 0 .6rem; font-size:var(--fs-small); font-weight:700; }
+.hx-or select { max-width:100%; }
+
+/* ============================================================
+   🗂️ البطاقةُ مطويّةٌ تُفتَح بالحاجة (أمرُ المالك ٢٠٢٦-٠٩-١٣)
+   ============================================================
+   «كلُّ المحتوى يكون بنمطٍ مطويٍّ وأنا أفتح الذي أحتاج، حتى نتخلّص من
+   الازدحامِ البصريّ» — فعنوانُ البطاقةِ `summary` يُضغَط، والمثلّثُ
+   يمينَه، وما تحتَه لا يُرسَم حتى يُفتَح. */
+details.card.fold > summary.card-t{
+  cursor:pointer; list-style:none; display:flex; align-items:center; gap:.4rem;
+  margin-bottom:0; user-select:none; -webkit-user-select:none;
+}
+details.card.fold > summary.card-t::-webkit-details-marker{display:none}
+details.card.fold > summary.card-t::after{
+  content:''; width:1rem; height:1rem; flex:none; margin-inline-start:auto; opacity:1; background:var(--c-ink-3);
+  -webkit-mask:var(--chev) center/contain no-repeat; mask:var(--chev) center/contain no-repeat;
+  font-size:var(--fs-ui); font-weight:700; transition:transform var(--t-base) var(--ease-out);
+}
+details.card.fold[open] > summary.card-t{margin-bottom:.5rem}
+details.card.fold[open] > summary.card-t::after{transform:rotate(180deg)}
+details.card.fold > summary.card-t:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:.4rem}
+
+/* ⏪⏩ سطرُ موعدِ الحصّةِ وأزرارُ تقديمِها وترحيلِها (أمرُ المالك ٢٠٢٦-٠٩-١٣:
+   «بأزرارٍ صغيرةٍ مختصرة») — فالزرُّ رمزٌ واحدٌ بعرضٍ ثابت. */
+.day-row{gap:.3rem; margin-top:.25rem}
+.day-btn{min-width:2rem; padding-inline:.45rem; font-size:var(--fs-ui); line-height:1.1}
+/* ✅ لوحةُ الشُّعَبِ في «المنهج والتحضير» (أمرُ المالك ٢٠٢٦-٠٩-١٥):
+   الأحمرُ لم تُدرَّسْ له، والأخضرُ تمَّ — ولكلِّ شعبةٍ سطرُها بموعدِها. */
+.tw-wrap{display:inline-flex}
+.tw-panel{margin:.35rem 0 0; border-inline-start:3px solid var(--line); padding-inline-start:.6rem}
+.tw-panel[hidden]{display:none}
+.tw-line{margin:.25rem 0 0; align-items:center}
+.tw-cls{min-width:6rem; font-weight:700; border:2px solid var(--c-danger); background:var(--c-danger-soft); color:var(--c-danger)}
+.tw-cls.on{border-color:var(--c-success); background:var(--c-success-soft); color:var(--c-success)}
+/* 📝 **وسطرُ الشعبةِ يُعلِنُ ما دُرِّسَ، والجدولُ خلفَ نقرةٍ على اسمِها**
+   (أمرُ المالك ٢٠٢٦-٠٩-١٩) — والأيقونةُ 📝 تفتحُ رزنامةَ التقييد. */
+.tw-head{gap:.35rem; margin-top:0}
+.tw-on{font-size:var(--fs-small); font-weight:700; color:var(--c-success)}
+.tw-on.faint{font-weight:500; color:var(--ink-faint); font-size:var(--fs-caption)}
+.tw-cal{min-width:2.2rem; padding-inline:.4rem}
+.tw-slot{display:block; margin:.25rem 0 .1rem}
+.tw-slot[hidden]{display:none}
+/* 🗂️ ترتيبُ الشرائح — بنودُ الصفحةِ وأسئلتُها وجداولُها في قائمةٍ واحدة
+   (أمرُ المالك ٢٠٢٦-٠٩-١٥: «امزجْ أسئلةَ الحصّةِ ضمنَ ترتيبِ الشرائح») */
+.pl-list{display:flex; flex-direction:column}
+.pl-row{display:flex; align-items:flex-start; padding:.4rem .3rem; border-bottom:1px dashed var(--line)}
+.pl-row:last-child{border-bottom:0}
+.pl-row.off{opacity:.45}
+.pl-row.off .pl-t{text-decoration:line-through}
+.pl-n{min-width:1.6rem; font-weight:700; color:var(--ink-faint); font-size:var(--fs-small); padding-top:.2rem}
+.pl-k{min-width:1.4rem; font-size:var(--fs-ui); padding-top:.1rem}
+.pl-f{flex:1; min-width:0; display:flex; flex-direction:column}
+.pl-t{font-size:var(--fs-ui); line-height:1.8; font-weight:700; padding:.15rem 0}
+.pl-tw{max-width:100%; overflow-x:auto; margin:.2rem 0}
+.pl-tbl{border-collapse:collapse; width:100%}
+.pl-tbl th,.pl-tbl td{border:1px solid var(--line); padding:.1rem}
+.pl-tbl input{width:100%; min-width:3.2rem; font-family:inherit; font-size:var(--fs-small); font-weight:700;
+  border:0; background:transparent; padding:.25rem}
+.pl-tbl th input{font-weight:700; color:var(--gold-ink, var(--ink))}
+.pl-tbl .pl-tx{border:0; width:1.8rem}
+/* 🎯 تقييمُ الطلبة (أمرُ المالك ٢٠٢٦-٠٩-١٥): نقرةٌ 🟢 ونقرتان 🔴 وثلاثٌ حياد */
+.as-cls{gap:.35rem; flex-wrap:wrap}
+.as-date input{max-width:9.5rem}
+.as-row{padding:.45rem .55rem}
+.as-row .row{gap:.3rem; flex-wrap:wrap; margin-top:.25rem}
+.as-b{font-family:inherit; font-size:var(--fs-small); font-weight:500; cursor:pointer;
+  border:1px solid var(--line); background:var(--vellum-card); color:var(--ink-soft);
+  border-radius:.5rem; padding:.28rem .6rem; line-height:1.5; transition:background .12s, border-color .12s}
+.as-b:hover{border-color:var(--gold)}
+.as-b.pos{border-color:var(--c-success); background:var(--c-success-soft); color:var(--c-success)}
+.as-b.neg{border-color:var(--c-danger); background:var(--c-danger-soft); color:var(--c-danger)}
+.as-note.has{border-color:var(--gold); background:var(--gold-tint)}
+.as-nb{margin-top:.35rem}
+.as-nb[hidden]{display:none}
+.as-nb textarea{width:100%; font-family:inherit; font-size:var(--fs-ui)}
+/* ============================================================
+   🗓️ رزنامةُ الشعبةِ — ولا تُحجَب على الهاتف (شكوى المالك ٢٠٢٦-٠٩-١٦)
+   ============================================================
+   كانت لوحةً **طافيةً** (`position:absolute`) بمحاذاةِ حافّةِ الصفّ
+   اليمنى وبـ`white-space:nowrap` — فعلى الهاتفِ خرجت عن الشاشةِ
+   فقُصَّ نصفُها («انظرْ كيف محجوب»، ومعها صورةُ شاشة).
+   ✅ **فصارت تجري في الصفِّ لا فوقَه**: بلوكٌ تحت الزرِّ بعرضِه، تدفع
+   ما بعدَها ولا تُحجَب — فلا حافّةَ تقصُّها ولا `z-index` يخفيها.
+   ⛔ **ولا `nowrap`**: التاريخُ وزرُّه ينزلان سطرًا إن ضاقَ العرض. */
+.again-wrap{display:block}
+.again-pick{display:flex; flex-direction:column; gap:.3rem; margin:.3rem 0 .1rem;
+  background:var(--vellum-card); border:1.5px solid var(--gold); border-radius:.6rem;
+  padding:.45rem; box-shadow:var(--shadow-soft); max-width:22rem}
+.again-pick[hidden]{display:none}
+.again-row{display:flex; align-items:center; gap:.3rem; font-size:var(--fs-small); font-weight:700; flex-wrap:wrap}
+.again-row input[type=date]{font-family:inherit; font-size:var(--fs-small); max-width:9rem}
+/* 🤖 وسمُ الجوابِ المولَّدِ بالذكاء الاصطناعيّ — في محرِّرِ التحضيرِ وحدَه
+   (أمرُ المالك ٢٠٢٦-٠٩-١٥)، ولا يخرج إلى الطالبِ ولا إلى العرض. */
+.ai-tag{font-size:var(--fs-caption); font-weight:500; line-height:1.7; color:var(--ink-soft);
+  background:var(--gold-tint); border-inline-start:3px solid var(--gold);
+  border-radius:.4rem; padding:.2rem .45rem; margin:.15rem 0}
+/* ☪️ وسمُ النصِّ القرآنيِّ حتى يُقابَل بالمصحف */
+/* ▦ جدولُ المذكّرةِ في ورقةِ التحضير */
+.nb-grid{width:100%; border-collapse:collapse; margin:.3rem 0; font-size:var(--fs-small)}
+.nb-grid th,.nb-grid td{border:1px solid var(--line); padding:.28rem .45rem; text-align:right; vertical-align:top}
+.nb-grid th{background:var(--gold-tint); font-weight:700}
+.q-ok{display:inline-block; margin-inline-start:.3rem; font-size:var(--fs-caption); font-weight:500;
+  color:var(--ok); background:var(--c-success-soft); border:1px solid var(--ok); border-radius:.5rem; padding:.05rem .35rem; white-space:nowrap}
+.q-check{display:inline-block; margin-inline-start:.3rem; font-size:var(--fs-caption); font-weight:500;
+  color:var(--gold-deep); background:var(--gold-tint); border:1px dashed var(--gold);
+  border-radius:.5rem; padding:.05rem .35rem; white-space:nowrap}
+/* 👁 معاينةُ المذكّرةِ بكشفِ الجواب (أمرُ المالك ٢٠٢٦-٠٩-١٥):
+   السؤالُ بلونٍ والجوابُ بلونٍ مختلفٍ — الأزرقُ للسؤالِ والأخضرُ للجواب. */
+.nv-txt{font-weight:700; color:var(--k-madrasa); margin:.8rem 0 .3rem; font-size:var(--fs-ui)}
+.nv-h.now{border-color:var(--gold); box-shadow:var(--shadow-soft)}
+.nv-q{border-top:1px solid var(--line-soft); padding:.4rem 0}
+.nv-q:first-of-type{border-top:0}
+.nv-line{display:flex; align-items:flex-start; gap:.4rem}
+.nv-n{flex:0 0 auto; min-width:1.5rem; font-weight:700; color:var(--gold-deep)}
+.nv-s{flex:1 1 auto; font-weight:500; color:var(--ink); line-height:1.7}
+.nv-b{flex:0 0 auto; display:flex; gap:.2rem}
+.nv-i{background:none; border:1px solid var(--line); border-radius:.45rem;
+  cursor:pointer; font-size:var(--fs-ui); line-height:1; padding:.2rem .35rem}
+.nv-i:hover{background:var(--gold-tint); border-color:var(--gold)}
+.nv-lead{color:var(--ink-soft); font-size:var(--fs-small); margin-top:.15rem; margin-inline-start:1.9rem; white-space:pre-wrap}
+.nv-a{margin-top:.3rem; margin-inline-start:1.9rem; padding:.35rem .55rem; border-radius:.5rem;
+  background:var(--c-success-soft); border-inline-start:3px solid var(--ok);
+  color:var(--ok); font-weight:700; line-height:1.8; white-space:pre-wrap}
+.nv-a[hidden]{display:none}
+.nv-ai{display:block; font-size:var(--fs-caption); font-weight:500; color:var(--gold-deep)}
+/* 📝 نوتةُ المعلّم — ورقةٌ جانبيّةٌ تحتَ الجواب، يستذكرُ بها شرحَه (٢٠٢٦-٠٩-١٧).
+   ⛔ ولا تُعرَض في العرضِ: شاشةُ العرضِ للطلبة. */
+.nv-note{margin-top:.4rem; padding:.3rem .5rem; border-radius:.4rem;
+  background:var(--paper-2, #00000008); border-inline-start:2px dashed var(--gold);
+  color:var(--ink-soft); font-weight:400; font-size:var(--fs-small); white-space:pre-wrap}
+.nv-note b{color:var(--gold-deep); font-weight:700}
+/* ✏️ وخاناتُ التحريرِ الأربعُ مسمّاةٌ — فلا يخلط التمهيدَ بالسؤال (٢٠٢٦-٠٩-١٩) */
+.nv-el{display:block; margin:.35rem 0; font-size:var(--fs-small); font-weight:700; color:var(--ink-soft)}
+.nv-el textarea{margin-top:.15rem; font-weight:400; color:var(--ink)}
+.nv-e{margin-top:.3rem; margin-inline-start:1.9rem}
+.nv-e[hidden]{display:none}
+.nv-e textarea{width:100%; box-sizing:border-box; font-family:inherit; font-size:var(--fs-ui); line-height:1.7;
+  border:1.5px solid var(--gold); border-radius:.5rem; padding:.35rem}
+@media (max-width:560px){
+  .nv-lead,.nv-a,.nv-e{margin-inline-start:0}
+}
+/* ============================================================
+   📄 **المذكّرةُ المصوّرةُ نصفَ الشاشة** (أمرُ المالك ٢٠٢٦-٠٩-١٩)
+   ============================================================
+   «أحتاج زرًّا يقسم الشاشةَ وفي النصفِ الآخرِ يفتحُ لي المذكّرةَ المصوّرةَ
+   **كما هي عند الطالب** حتّى أتأكّدَ من صحّةِ كلِّ شيء… وعلى ذلك تقسيمُ
+   الشاشةِ لفتحِ الدفترِ المصوَّرِ يصبح داخلَ قسمِ الكتابِ والدفتر».
+
+   ⚖️ **ونصفٌ ثابتٌ لا طبقةٌ فوقَ الصفحة**: الصورةُ إلى جنبِ ما يُحرِّره
+   لا فوقَه — فيقابل سطرَه بسطرِ الورقةِ ويُصلِح. والمتنُ يُزاح بـ`padding`
+   على `<body>` فلا يُقَصُّ ولا يختفي تحتَها.
+   📱 **وفي الهاتفِ تصير نصفًا سفليًّا** — فالعرضُ لا يتّسع لعمودَين. */
+.nb-sp{position:fixed; inset-block:0; inset-inline-start:0; width:50vw; z-index:60;
+  display:flex; flex-direction:column; background:var(--paper); border-inline-end:2px solid var(--gold);
+  box-shadow:var(--shadow-soft)}
+.nb-sp[hidden]{display:none}
+.nb-sp-h{display:flex; align-items:center; gap:.4rem; padding:.35rem .5rem;
+  border-bottom:1px solid var(--line); background:var(--gold-tint); color:var(--ink)}
+.nb-sp-t{flex:1 1 auto; font-weight:700; font-size:var(--fs-small)}
+.nb-sp-b{flex:1 1 auto; overflow:auto; padding:.4rem; text-align:center}
+.nb-sp-b img{max-width:100%; height:auto; border:1px solid var(--line); border-radius:.3rem; background:#fff}
+body.nb-split{padding-inline-start:50vw}
+@media (max-width:760px){
+  .nb-sp{inset-block-start:auto; inset-inline:0; width:auto; height:52vh;
+    border-inline-end:0; border-top:2px solid var(--gold)}
+  body.nb-split{padding-inline-start:0; padding-bottom:52vh}
+}
+/* ↕️ خانةُ الكتابةِ تتّسع بنفسِها — والمقبضُ باقٍ لمن أرادَ تصغيرَها */
+textarea.grow{resize:vertical; overflow-y:hidden; min-height:2.4rem}
+/* ▦ ووعاءُ الجدولِ يوسِّطه في اللوحِ كما في العرض */
+.nb-gw{display:flex; justify-content:center; width:100%; overflow-x:auto}
+/* 🗂️ أقسامُ جوفِ الدرسِ الثلاثةُ — على نيّةِ العمل (أمرُ المالك ٢٠٢٦-٠٩-١٥:
+   «وجدَه مبعثرًا»): ما أكتبه · ما يظهر للطالب · ما أطبعه. */
+.pe-sec{margin:.5rem 0; border:1px solid var(--line); border-radius:.7rem;
+  background:var(--vellum-card); overflow:hidden}
+.pe-sec > summary{cursor:pointer; list-style:none; padding:.5rem .7rem; font-weight:700;
+  color:var(--ink); background:var(--vellum-deep); border-inline-start:4px solid var(--royal)}
+.pe-sec > summary::-webkit-details-marker{display:none}
+.pe-sec > summary{display:flex; align-items:center}
+.pe-sec > summary::after{margin-inline-start:auto}
+.pe-sec > summary:hover{background:var(--c-surface-2)}
+.pe-sec.pe-deck > summary{border-inline-start-color:var(--k-madrasa)}
+.pe-sec > *:not(summary){margin-inline:.7rem}
+.pe-sec > *:last-child{margin-bottom:.6rem}
+
+/* 📓 دفتري — زرّا الحصّةِ وصندوقُ المتأخّر (٢٠٢٦-٠٩-٢٧) */
+.df-btns { display:inline-flex; margin-inline-start:.25rem; }
+h2 .sum-corner { float:left; float:inline-end; margin-inline-start:.5rem; display:inline-flex; gap:.25rem; }
+.df-btns .frsan-btn + .frsan-btn { margin-inline-start:.25rem; }
+.df-late-box { border:1px dashed var(--line); border-radius:.6rem; padding:.5rem .7rem; margin:.4rem 0 .8rem; background:rgba(180,120,40,.06); }
+.df-late > .faint { display:block; font-size:.8em; margin-top:.3rem; }
+/* 📄 **ورقةُ التحضيرِ ودفترُ الطالبِ جنبًا لجنب** (أمرُ المالك ٢٠٢٦-٠٩-٢٧):
+   يمينًا التحضيرُ للتعديل، يسارًا صورةُ صفحةِ الحصّةِ من دفترِ الطالب — للمطابقة.
+   وعلى الشاشةِ الضيّقةِ يعودان صفًّا واحدًا (التحضيرُ أوّلًا). */
+.df-split { display:flex; gap:1rem; align-items:flex-start; }
+.df-half { flex:1 1 0; min-width:0; }
+.df-prep { min-width:0; }
+.df-nb { position:sticky; top:.5rem; max-height:calc(100vh - 6rem); overflow:auto; }
+.df-nb-h { font-size:var(--fs-caption); margin-bottom:.35rem; }
+.df-nb-img { display:block; width:100%; height:auto; margin-bottom:.5rem; border:1px solid var(--line); border-radius:.4rem; background:#fff; }
+@media (max-width:900px) {
+  .df-split { flex-direction:column; }
+  .df-nb { position:static; max-height:none; overflow:visible; }
+}
+
+/* ✍️ **توقيعُ رئيسِ القسمِ والموجّهِ — على الشاشةِ الحيّة** (أمرُ المالك ٢٠٢٦-٠٩-٢٩:
+   «رئيسُ القسمِ لم يستطعْ التوقيعَ لأنّ الشاشةَ تتحرّكُ أثناءَ التوقيعِ فينقطعُ الخطّ»)
+   ============================================================
+   ⛔ **الغلطةُ الأصليّةُ**: هذه القواعدُ كُتِبت أوّلَ مرّةٍ في `PAPER_CSS` وحدَه —
+   ورقةُ الطباعةِ/التنزيلِ — فلم تصل الشاشةَ الحيّةَ إطلاقًا؛ فبطاقةُ التوقيعِ
+   في «دفتري المنجز» كانت تُعرَض بلا `touch-action:none`، فلمسةُ القلمِ أو
+   الإصبعِ تُحرِّك الصفحةَ (سلوكُ التمرير الافتراضيّ) بدل أن ترسم — والخطُّ ينقطع
+   عند أوّل تمرير. ✅ **فصارت القواعدُ ههنا أيضًا** — ولوحُ الرسمِ أكبرُ ممّا
+   في الورقة (١٦٠px لا ٧٨pt) لأنّ التوقيعَ بالإصبعِ يحتاج مساحةً أوسعَ من القلم. */
+/* 🖋️ **التوقيعُ فوق صفحةِ الحصّةِ نفسِها** (أمرُ المالك ٢٠٢٦-٠٩-٢٩: «هذا توقيعٌ على
+   بياض، أريد أن أوقّعَ على نفسِ الصفحةِ… وأختارُ المكان»): طبقةُ حبرٍ تعلو محتوى
+   الصفحةِ، وطبقةُ التقاطٍ شفّافةٌ عند التوقيع. */
+.dv-body { position:relative; }
+.sig-ink { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3; overflow:visible; }
+.sig-cap { position:absolute; inset:0; width:100%; height:100%; z-index:5; cursor:crosshair;
+  touch-action:none; -webkit-user-select:none; user-select:none; background:rgba(184,134,43,.04); }
+.sig-live-hint { position:absolute; top:.5rem; left:50%; transform:translateX(-50%); z-index:6;
+  background:var(--gold-deep,#B8862B); color:#fff; padding:.3rem .8rem; border-radius:var(--r-sm); font-size:var(--fs-caption); white-space:nowrap; box-shadow:0 1px 6px rgba(0,0,0,.25); }
+.sig-live-btns { position:absolute; bottom:.6rem; left:50%; transform:translateX(-50%); z-index:6;
+  display:flex; gap:.4rem; align-items:center; flex-wrap:wrap; justify-content:center;
+  background:var(--c-surface,#fff); padding:.4rem .5rem; border-radius:var(--r-sm); box-shadow:0 1px 8px rgba(0,0,0,.25); }
+.sig-live-name { min-width:7em; padding:.3rem .5rem; border:1px solid var(--line); border-radius:var(--r-sm); font:inherit; }
+.sig-bar { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; margin-top:.6rem; padding-top:.5rem; border-top:1px dashed var(--line); }
+.sig-bar .sig-tag { font-size:var(--fs-caption); color:var(--ink-soft); }
+.sig-btn { padding:.3rem .7rem; border:1px solid var(--line); background:var(--c-surface-2,#f4f4f4); border-radius:var(--r-sm); cursor:pointer; font:inherit; font-size:var(--fs-caption); }
+.sig-btn.sig-go { background:var(--gold-deep,#B8862B); color:#fff; border-color:var(--gold-deep,#B8862B); }
+
+/* 🗂️ مهامُّ المعلّم — أزرارٌ واضحةٌ لكلِّ مهمّة (أمرُ المالك ٢٠٢٦-١٠-٠٣) */
+.mm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .55rem; }
+.mm-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem;
+  min-height: 5.2rem; padding: .7rem .5rem; text-align: center; line-height: 1.4; white-space: normal; }
+.mm-btn .mm-i { font-size: 1.6rem; line-height: 1; }
+#fm-out .paper[contenteditable="true"]:focus { outline: 2px dashed var(--gold, #c9a227); outline-offset: 4px; }
+
+/* ✏️ تعديلُ صفحةِ دفترِ التحضيرِ النموذجيّ في مكانِها (أمرُ المالك ٢٠٢٦-١٠-٠٤) */
+.mpe-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .2rem 0 .4rem; }
+.mp-edit.mp-on { outline: 2px dashed var(--gold, #c9a227); outline-offset: 6px; background: rgba(201, 162, 39, .06); }
+/* 🖼️ «ملخّصات شاملة» صورًا تُكبَّر وتُنزَّل (أمرُ المالك ٢٠٢٦-١٠-٠٤) */
+.mlk-gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .9rem; margin-bottom: 1rem; align-items: start; }
+.mlk-fig { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-md, .8rem);
+  overflow: hidden; background: var(--c-surface, #fff); box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
+.mlk-zoom { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; max-height: 24rem; overflow: hidden; }
+.mlk-zoom img { display: block; width: 100%; height: auto; }
+.mlk-fig figcaption { display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .5rem .7rem; font-weight: 700; line-height: 1.5; border-top: 1px solid var(--line); color: var(--ink, inherit); }
+.mlk-lb { position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, .85); overflow: auto; padding: 1rem;
+  display: flex; justify-content: center; align-items: flex-start; cursor: zoom-out; }
+.mlk-lb img { max-width: min(100%, 60rem); height: auto; border-radius: .5rem; }
+.mlk-txt > summary { cursor: pointer; }

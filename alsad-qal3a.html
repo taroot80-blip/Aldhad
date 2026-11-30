@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-skin="madrasa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>دارُ الصاد</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2210%22 fill=%22%23F1E6CF%22/><rect x=%226%22 y=%226%22 width=%2288%22 height=%2288%22 rx=%226%22 fill=%22none%22 stroke=%22%234A2F1D%22 stroke-width=%224%22/><text x=%2250%22 y=%2276%22 font-size=%2266%22 font-family=%22serif%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%238C2F1E%22>%D8%B5</text></svg>">
+<link rel="manifest" href="manifest-alsad.json">
+<link rel="apple-touch-icon" href="assets/icons/alsad-apple-touch.png">
+<meta name="theme-color" content="#F1E6CF">
+<link href="assets/cairo.css" rel="stylesheet">
+<!-- ✒️ Tajawal خطُّ الواجهةِ وAmiri للقرآنِ والشعر (نظامُ الصاد ٢٠٢٦-٠٩-١٦) — وCairo احتياطٌ للحرفِ اللاتينيّ -->
+<link href="assets/deck-fonts.css" rel="stylesheet">
+<link href="assets/theme.css" rel="stylesheet">
+<link href="alsad/assets/alsad-theme.css" rel="stylesheet">
+<link href="alsad/assets/alsad-wheel.css" rel="stylesheet">
+<link href="alsad/assets/mu3allim.css" rel="stylesheet">
+<style>
+  /* ============================================================
+     قلعةُ المدرسة — بابُ الطالب والمعلّم معًا (قرارُ المالك ٢٠٢٦-٠٩-٠٥)
+     ============================================================
+     كانت القلعةُ للطالب وحدَه (كتبٌ وملخّصاتٌ وذخيرة) وللمعلّم ركنٌ
+     مستقلّ؛ **فدُمجا** بسويتشَين — قال المالك: «بعضُ الأمور تخدم
+     الطالبَ فقط وبعضُها المعلّمَ فقط وبعضُها كليهما، فالأفضلُ دمجُ ركن
+     المعلم في القلعة ثمّ سويتش فردي/جماعي يكون معلم/متعلم»:
+
+       🎒 متعلّم × 🛡️ فردي   → مبارزةٌ فرديّة · نتائجي · الإعادة · الكتب
+       🎒 متعلّم × 👥 جماعي  → فريقٌ مع الزملاء · صفّي (انضمام) · الكتب
+       👨‍🏫 معلّم × 🛡️ فردي   → الإعدادُ قبل الحصّة: تحضيرٌ ← عرضٌ ← الكتاب
+                                 ← اختبارٌ ← ورقةُ عمل (alsad/assets/mu3allim.js)
+       👨‍🏫 معلّم × 👥 جماعي  → في الفصل: لعبةُ الفصل ← عرضُ الدرس ← صفّي
+
+     والسويتشُ الأوّلُ لا يظهر لطالبٍ داخلٍ بحسابه (دورُه طالب)، ويظهر
+     للمعلّم ولمن دخل بلا حسابٍ (الوركرُ غيرُ منشور). والثاني هو سويتشُ
+     وضع اللعب نفسُه (FrsanPrefs) الذي في المدخل.
+
+     والدورُ الثلاث (المراحل) تُبنى من السجلّات — ميادينُ الصفوف
+     (data/school-topics.js) والمنهجُ (alsad/data/school-curriculum.js)
+     والكتبُ (alsad/data/school-books.js) والعدّاداتُ (data/counts.js) —
+     فلا صفَّ مكتوبًا بيدٍ في هذه الصفحة. والكتبُ تُفتَح من نسخة مكتبة
+     الطالب الرسميّة على صفحة الدرس (FrsanMu3allim.bookUrl).
+     ============================================================ */
+  html, body { margin:0; }
+  /* 🎨 نظامُ الصاد (٢٠٢٦-٠٩-١٦): الأرضُ مسطّحةٌ والخطُّ Tajawal من
+     `alsad-theme.css` — ولا تدرّجَ خلفيّةٍ ههنا بعد اليوم. */
+  body { font-family:var(--f-ui); color:var(--c-ink); min-height:100vh; box-sizing:border-box; background:var(--c-bg);
+    padding:calc(1.5rem + env(safe-area-inset-top)) calc(1rem + env(safe-area-inset-right))
+            calc(3rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left)); }
+  .page { max-width:920px; margin:0 auto; }
+  /* 🪔 **رأسُ اللوحِ على حافّةِ رفّ** (مكتبةُ القنديل ٢٠٢٦-٠٩-١٦): خطُّ جوزٍ غليظٌ
+     تحته مِسطرةٌ رفيعة — والاسمُ بالكوفيّ، والصادُ حرفٌ أوّلُ بحُمرةِ المخطوطات. */
+  .q-head { text-align:center; margin-bottom:1.25rem; padding-bottom:.9rem;
+    border-bottom:5px solid var(--walnut-700,#4A2F1D); box-shadow:0 6px 0 -4px var(--c-border); }
+  .q-eyebrow { color:var(--c-ink-3); font-weight:500; font-size:var(--fs-caption); }
+  .q-h1 { font-family:var(--f-display); font-size:clamp(1.75rem,6vw,2.4rem); font-weight:700; margin:.35rem 0 0; line-height:1.3; }
+
+  /* ============================================================
+     🧭 رأسُ الأداةِ مدمَج (نظامُ الصاد ٢٠٢٦-٠٩-١٦)
+     ============================================================
+     كان الرأسُ الكبيرُ (العينُ والشعارُ وخيطُ الذهب) يتكرّر في كلِّ أداةٍ
+     فيأكل ٣٨٪ من شاشةِ الهاتفِ قبل أوّلِ بطاقة. فيبقى كبيرًا في **اللوحِ
+     وحدَه**، ويصير في الأداةِ سطرًا واحدًا — و`render` يكتب `data-view`
+     على الجسم. */
+  body[data-view="tool"] .q-head {
+    display:flex; align-items:center; gap:.5rem; text-align:start;
+    margin:0 0 .75rem; padding-bottom:.6rem; border-bottom:3px solid var(--walnut-700,#4A2F1D); box-shadow:none;
+  }
+  body[data-view="tool"] .q-eyebrow { display:none; }
+  body[data-view="tool"] .q-h1 { font-size:1.25rem; font-weight:500; margin:0; }
+
+  /* السويتشان — أنماطُهما في alsad/assets/alsad-theme.css كي
+     تشترك فيها القلعةُ ومدخلُ المنصّة (٢٠٢٦-٠٩-٠٥) */
+  .view-t { text-align:center; color:var(--c-ink-2); font-weight:500; font-size:var(--fs-small); margin:-.4rem 0 1rem; }
+
+  /* بطاقاتُ الأبواب */
+  .doors { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:.75rem; margin-bottom:1rem; }
+  .door { display:block; text-decoration:none; color:var(--c-ink); padding:1.1rem 1rem; text-align:center; border:1px solid var(--c-border);
+    background:var(--c-surface); cursor:pointer; font-family:inherit; position:relative; width:100%; box-sizing:border-box; }
+  .door.big { grid-column:1 / -1; padding:1.8rem 1.2rem; border:1px solid var(--c-brand); }
+  .door.on { border-color:var(--c-brand); background:var(--c-brand-soft); }
+  .door-ic { font-size:2rem; line-height:1; margin-bottom:.35rem; } .door.big .door-ic { font-size:3rem; }
+  .door-t { font-weight:700; font-size:var(--fs-ui); } .door.big .door-t { font-size:1.375rem; }
+  .door-d { color:var(--c-ink-3); font-size:var(--fs-caption); line-height:1.7; margin-top:.25rem; }
+  .path { text-align:center; color:var(--c-ink-2); font-weight:500; font-size:var(--fs-small); margin:0 0 .8rem; }
+
+  /* الدارُ مطويّةٌ حتّى تُضغَط: عنوانُها وكتابُها على الغلاف، وخزائنُها في الداخل. */
+  details.dar { position:relative; overflow:hidden; margin-bottom:.9rem;
+    background:var(--c-surface); border:1px solid var(--c-border); border-radius:var(--r-md); }
+  details.dar::before { content:''; position:absolute; inset-inline:0; top:0; height:3px; background:var(--acc,var(--c-brand)); }
+  details.dar[open] { border-color:var(--c-border-strong); }
+  details.dar > summary { list-style:none; cursor:pointer; padding:1rem 1.1rem .9rem; position:relative; }
+  details.dar > summary::-webkit-details-marker { display:none; }
+  details.dar > summary:focus-visible { outline:3px solid var(--acc,var(--c-brand)); outline-offset:-3px; }
+  details.dar > summary::after { content:''; position:absolute; inset-inline-end:1.1rem; top:1.15rem; width:1.1rem; height:1.1rem;
+    margin:0; opacity:1; background:var(--c-ink-3); -webkit-mask:var(--chev) center/contain no-repeat; mask:var(--chev) center/contain no-repeat;
+    transition:transform var(--t-base) var(--ease-out); }
+  details.dar[open] > summary::after { transform:rotate(180deg); }
+  .dar-top { display:flex; align-items:center; gap:.7rem; padding-inline-end:1.6rem; }
+  .dar-ic { font-size:1.75rem; line-height:1; }
+  .dar-title { font-weight:700; font-size:var(--fs-h2); }
+  .dar-book { color:var(--c-ink-2); font-size:var(--fs-caption); font-weight:500; margin-top:.15rem; }
+  details.dar > .khz-grid { padding:0 1.1rem 1rem; }
+
+  .khz-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:.7rem; align-items:start; }
+  details.khz { border:1px solid var(--c-border); border-radius:var(--r-sm); background:var(--c-surface); padding:0; overflow:hidden; }
+  details.khz[open] { border-color:var(--c-border-strong); }
+  details.khz > summary { list-style:none; cursor:pointer; padding:.75rem .85rem; }
+  details.khz > summary::-webkit-details-marker { display:none; }
+  details.khz > summary::after { display:none; }
+  details.khz[open] > summary { background:var(--c-surface-2); }
+  details.khz > summary:focus-visible { outline:3px solid var(--c-brand); outline-offset:-3px; }
+  .khz-name { font-weight:700; font-size:var(--fs-ui); display:flex; align-items:center; gap:.4rem; }
+  .khz-name::after { content:''; margin-inline-start:auto; width:1rem; height:1rem; flex:none; background:var(--c-ink-3);
+    -webkit-mask:var(--chev) center/contain no-repeat; mask:var(--chev) center/contain no-repeat; transition:transform var(--t-base) var(--ease-out); }
+  details.khz[open] .khz-name::after { transform:rotate(180deg); }
+  .khz-desc { color:var(--c-ink-3); font-size:var(--fs-caption); font-weight:500; margin-top:.2rem; }
+  .khz-body { border-top:1px solid var(--c-border); padding:.6rem .85rem .75rem; }
+  .khz-item { display:block; text-decoration:none; color:var(--c-ink); padding:.45rem 0; }
+  .khz-item + .khz-item { border-top:1px solid var(--c-border-soft); }
+  button.khz-item:hover .khz-item-t, button.khz-item:focus-visible .khz-item-t { color:var(--c-brand-strong); text-decoration:underline; }
+  .khz-item-t { font-weight:700; font-size:var(--fs-small); display:block; }
+  a.khz-item:hover .khz-item-t, a.khz-item:focus-visible .khz-item-t { color:var(--c-brand-strong); text-decoration:underline; }
+  .khz-item-d { color:var(--c-ink-2); font-size:var(--fs-caption); line-height:1.75; margin-top:.15rem; display:block; }
+  .khz-row { display:flex; justify-content:space-between; gap:.7rem; padding:.3rem 0; font-size:var(--fs-caption); border-top:1px solid var(--c-border-soft); }
+  .khz-row:first-child { border-top:none; }
+  .khz-row b { font-weight:500; }
+  .khz-row .n { color:var(--c-ink-3); font-weight:500; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .khz-sub { color:var(--acc,var(--c-brand-strong)); font-weight:700; font-size:var(--fs-caption); margin:.5rem 0 .1rem; }
+  .khz-cta { display:inline-flex; margin-top:.6rem; text-decoration:none; }
+  .soon { color:var(--c-ink-3); font-size:var(--fs-caption); font-weight:500; }
+  /* الكتابُ ودروسُه — كلُّ درسٍ على صفحته */
+  details.bk { margin:.3rem 0; } details.bk > summary { cursor:pointer; font-weight:700; font-size:var(--fs-caption); color:var(--c-brand-strong); list-style:none; }
+  details.bk > summary::-webkit-details-marker { display:none; }
+  .bk-u { font-weight:700; font-size:var(--fs-caption); margin:.4rem 0 .1rem; color:var(--c-ink-2); }
+  .bk-l { display:flex; justify-content:space-between; gap:.5rem; font-size:var(--fs-caption); padding:.15rem 0; border-top:1px solid var(--c-border-soft); }
+  .bk-l a { color:var(--c-brand-strong); font-weight:500; text-decoration:none; white-space:nowrap; }
+  .bk-l a:hover { text-decoration:underline; }
+  /* 📦 التذييلُ سطرٌ هادئٌ بلا خلفيّة (نظامُ الصاد ٢٠٢٦-٠٩-١٦): كان صنفُه
+     `.note` فورثَ شريطَ الملاحظةِ من `mu3allim.css`. */
+  .q-foot { text-align:center; margin-top:2.5rem; }
+  .q-foot a { text-decoration:none; }
+  .q-foot .q-ver { color:var(--c-ink-3); font-size:var(--fs-caption); font-weight:500; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="q-head">
+    <div class="q-eyebrow" id="year-line">✦ المنصّةُ المدرسيّة ✦</div>
+    <h1 class="q-h1"><bdi class="dad-mark">ص</bdi> دارُ الصاد</h1>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="q-foot">
+    <div class="q-ver" id="content-version-line"></div>
+  </footer>
+</div>
+
+<script defer src="alsad/assets/icons.js"></script>
+<script defer src="alsad/assets/pages.js"></script>
+<!-- ⛶💾 زرّانِ عائمانِ: ملءُ الشاشةِ وحفظُ العملِ الآن (أمرُ المالك ٢٠٢٦-٠٩-٢٠) -->
+<script defer src="alsad/assets/float-tools.js"></script>
+<script defer src="assets/arabic-num.js"></script>
+<script defer src="assets/prefs.js"></script>
+<script defer src="data/topics.js"></script>
+<script defer src="data/school-topics.js"></script>
+<script defer src="data/counts.js"></script>
+<script defer src="data/content-version.js"></script>
+<script defer src="data/bank-manifest.js"></script>
+<script defer src="alsad/data/school-registry.js"></script>
+<script defer src="alsad/data/school-board.js"></script>
+<script defer src="alsad/data/school-curriculum.js"></script>
+<script defer src="alsad/data/school-teacher.js"></script>
+<script defer src="alsad/data/school-books.js"></script>
+<script defer src="alsad/data/school-plan.js"></script>
+<script defer src="alsad/data/school-diagnostic.js"></script>
+<script defer src="alsad/data/school-ta3beer.js"></script>
+<script defer src="alsad/data/school-outcomes.js"></script>
+<script defer src="alsad/data/school-guidance.js"></script>
+<script defer src="alsad/data/school-lesson-models.js"></script>
+<script defer src="alsad/data/school-exams.js"></script>
+<script defer src="alsad/data/school-taqyeem.js"></script>
+<script defer src="alsad/data/school-book-pages.js"></script>
+<!-- 📄 صفحاتُ مذكّرةِ التوجيهِ صورًا — تُفتَح نصفَ الشاشةِ في «الكتاب والدفتر» -->
+<script defer src="alsad/data/school-nb-pages.js"></script>
+<!-- 📖 شرحُ الكتابِ المقرَّرِ لدروسِ التذوّقِ الفنّيِّ والسلامةِ اللغويّة
+     (٢٠٢٦-٠٩-١٧) — ٨ ك.ب فلا تُؤجَّل، ومتنُها مقروءٌ من صورِ الصفحات. -->
+<script defer src="alsad/data/school-book-sharh.js"></script>
+<!-- 🖼️ سجلُّ صورِ الملخّصاتِ لـ«📑 ملخّصات شاملة» (٢٠٢٦-١٠-٠٤) — مولَّدٌ من tools/summary-shots.js -->
+<script defer src="alsad/data/school-summary-shots.js"></script>
+<!-- 🎞️ عروضٌ جاهزةٌ تحلّ محلَّ عرضِ حصّةٍ بعينِها (٢٠٢٦-٠٩-٢٣) -->
+<script defer src="alsad/data/school-decks.js"></script>
+  <script defer src="alsad/data/school-watch.js"></script>
+  <script defer src="alsad/data/school-nusus.js"></script>
+<!-- 🐢 وثلاثةُ أثقالٍ نُزِعت من ههنا (٢٠٢٦-٠٩-١٥): حلولُ التدريباتِ
+     ومذكّرةُ المطوّرِ ومذكّرتا التوجيه — ٢٫٨ م.ب لا يقرؤها إلّا ركنُ
+     المعلّم، فصارت تُجلَب في `mount` عند فتحِ أوّلِ أداة (`ensureHeavy`).
+     ⛔ وهي باقيةٌ في `PRECACHE` فالعملُ بلا شبكةٍ لم يتبدّل. -->
+<script defer src="assets/lazy-load.js"></script>
+<script defer src="assets/board-engine.js"></script>
+<script defer src="alsad/assets/school-mode.js"></script>
+<script defer src="alsad/data/alsad-endpoint.js"></script>
+<script defer src="alsad/assets/account.js"></script>
+<script defer src="alsad/assets/classroom.js"></script>
+<script defer src="alsad/assets/alsad-path.js"></script>
+<script defer src="alsad/assets/store.js"></script>
+<script defer src="alsad/assets/sync.js"></script>
+  <script defer src="alsad/assets/tashkhis.js"></script>
+  <script defer src="alsad/assets/kashf.js"></script>
+  <script defer src="alsad/assets/docx-out.js"></script>
+  <script defer src="alsad/assets/pdf-out.js"></script>
+  <script defer src="alsad/assets/deck-seq.js"></script>
+  <script defer src="alsad/assets/mu3allim.js"></script>
+<script defer src="alsad/assets/sw-update.js"></script>
+<script>
+/* ⏱️ **وهذه تعمل بعد المؤجَّلةِ كلِّها**: `defer` يؤخّر الأربعين إلى ما
+   بعد تحليلِ الصفحة، والمضمَّنةُ تعمل ساعةَ تُقرأ — فلولا الانتظارُ
+   لقرأت `window.FrsanMu3allim` قبل أن يُكتَب. و`DOMContentLoaded` يقع
+   **بعد** المؤجَّلةِ كلِّها بنصِّ المواصفة، فالترتيبُ مضمون. */
+document.addEventListener('DOMContentLoaded', function () {
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  var AR = function (v) { return window.FrsanNum.ar(v); };
+  function qTamyiz(n) { return window.FrsanNum.tamyiz(n, 'سؤال', 'أسئلة', 'سؤالًا', 'سؤالٍ'); }
+
+  var F = window.FRSAN || {};
+  var C = window.FRSAN_CURRICULUM || { SEMESTERS: [], categoriesFor: function () { return []; } };
+  var BOOKS = window.FRSAN_SCHOOL_BOOKS || {};
+  var counts = window.FRSAN_COUNTS || {};
+  var A = window.FrsanAccount;
+  var MU = window.FrsanMu3allim;
+  var Y = window.FRSAN_SCHOOL && window.FRSAN_SCHOOL.YEAR;
+  if (Y) document.getElementById('year-line').textContent = '✦ منهجُ العام الدراسيّ ' + Y.label + ' — دولة الكويت ✦';
+  var app = document.getElementById('app');
+
+  var grades = (F.topics || []).filter(function (t) { return t.land === 'madrasa' && t.gradeMatch; })
+    .sort(function (a, b) { return a.gradeMatch - b.gradeMatch; });
+  var subjTopics = (F.topics || []).filter(function (t) { return t.land === 'madrasa' && !t.gradeMatch && t.subject; });
+  var SUBJ = { nahw: 'النحو', sarf: 'الصرف', balagha: 'البلاغة' };
+
+  /* المراحلُ من سجلّ الهويّات (alsad/data/school-registry.js) — كانت
+     منسوخةً ههنا وفي school-mode.js (المرحلة ٩) */
+  var MARAHIL = ((window.FRSAN_SCHOOL_REGISTRY || {}).STAGES || []).map(function (st) {
+    return { id: st.id, icon: st.icon, name: st.dar, from: st.from, to: st.to, acc: st.accent, book: st.book };
+  });
+
+  /* ⛔ سويتشا الدورِ ووضعِ اللعب **حُذفا**: صارا ربعًا في عجلةِ المدخل،
+     ويُقرآن من `FrsanPath` (٢٠٢٦-٠٩-٠٦). ومن دخل اللوحَ بلا اختيارٍ
+     رُدَّ إلى المدخلِ ليختار. */
+  var teacherTool = '';   /* أداةٌ مطلوبةٌ بوصلةٍ عميقةٍ قديمة */
+  /* 🔊 صوتُ اللوح — الطبقةُ واحدةٌ في assets/academy/audio-manager.js */
+  function SND(n) { try { if (window.FrsanAudio) window.FrsanAudio.emit(n); } catch (e) {} }
+  function account() { return (A && A.user()) || null; }
+
+  /* ============================================================
+     الخزائنُ المشتركة — الكتبُ والمنهجُ والزادُ والذخيرة (من السجلّات)
+     ============================================================ */
+  function bookHtml(b) {
+    var bu = MU ? MU.bookUrl(b) : (b.file || '');
+    var units = (b.units || []).length;
+    var t = esc(b.title) + (b.edition ? ' — ' + esc(b.edition) : '') +
+      (units ? ' — ' + window.FrsanNum.tamyiz(units, 'وحدة', 'وحدات') : '');
+    if (!bu) return '<span>📖 ' + t + '</span>';
+    var lessons = (b.units || []).map(function (u) {
+      return '<div class="bk-u">' + esc(u.name) + '</div>' + (u.lessons || []).map(function (l) {
+        return '<div class="bk-l"><span>' + esc(l.name) + '</span>' +
+          (l.page ? '<a href="' + esc(MU.bookUrl(b, l.page)) + '" target="_blank" rel="noopener">ص ' + AR(l.page) + ' ↗</a>' : '') + '</div>';
+      }).join('');
+    }).join('');
+    return '<details class="bk"><summary>📖 ' + t + '</summary>' +
+      '<a class="frsan-btn frsan-btn-gold frsan-btn-sm" style="margin:.4rem 0;text-decoration:none" href="' + esc(bu) + '" target="_blank" rel="noopener">📖 افتحِ الكتابَ كاملًا</a>' +
+      lessons + '</details>';
+  }
+  function booksHtml(list) {
+    var out = '';
+    list.forEach(function (g) {
+      var sems = (C.SEMESTERS || []);
+      var rows = sems.map(function (s) {
+        var raw = BOOKS['g' + g.gradeMatch + '-' + s.id];
+        if (!raw) return '<span class="soon">' + esc(s.name) + ': بانتظار الكتاب</span>';
+        /* الفصلُ الواحدُ قد يكون له كتبٌ لا كتاب — والثانويّةُ كذلك:
+           لغةٌ عربيّةٌ وبلاغةٌ ونحوٌ وصرف. فيُقبَل الوجهان. */
+        var list2 = Array.isArray(raw) ? raw : [raw];
+        return '<span class="soon">' + esc(s.name) + '</span><br>' + list2.map(bookHtml).join('');
+      });
+      out += '<div class="khz-item"><span class="khz-item-t">' + esc(g.name) + '</span>' +
+        '<span class="khz-item-d">' + rows.join('<br>') + '</span></div>';
+    });
+    return out;
+  }
+
+  function manhajHtml(list) {
+    return list.map(function (g) {
+      var sems = (C.SEMESTERS || []).map(function (s) {
+        var cats = (C.categoriesFor(g.gradeMatch, s.id) || []).filter(function (c) { return !/^(kul|majal-kul)/.test(c.id) && !/^kul-/.test(c.id); });
+        var ready = cats.filter(function (c) { return !c.pending; }).length;
+        return esc(s.name) + ': ' + cats.map(function (c) { return (c.pending ? '🚧 ' : '✅ ') + esc(c.name); }).join(' · ') +
+          ' <span class="soon">(' + AR(ready) + ' من ' + AR(cats.length) + ' بمحتواه)</span>';
+      });
+      return '<div class="khz-item"><span class="khz-item-t">' + esc(g.name) + '</span>' +
+        '<span class="khz-item-d">' + sems.join('<br>') + '</span></div>';
+    }).join('');
+  }
+
+  /* 🧭 **زادُ الطالبِ مادّتُه وحدَها ويُفتَح في دارِه** (مراجعةُ اللعبةِ
+     ٢٠٢٦-٠٩-١٨): مراجعُ المعلّمِ (التوجيهُ · النواتجُ · نماذجُ الإعداد) لا
+     تُعرَض له (`{student:true}`)، والملخّصُ صفحةٌ داخلَ المنصّة
+     (`FrsanAcademy.openSchoolSummary`) لا لسانٌ جديد — وهو المسلكُ نفسُه في
+     التحدّي، فمصدرُهما واحد. */
+  function zadHtml(list, m) {
+    var seen = {}, out = '';
+    list.forEach(function (g) {
+      var sums = (window.FrsanAcademy && window.FrsanAcademy.schoolSummariesFor) ? window.FrsanAcademy.schoolSummariesFor(g.gradeMatch, { student: true }) : [];
+      sums.forEach(function (s) {
+        if (seen[s.file]) return;
+        seen[s.file] = true;
+        var label = m.id === 'thanawi' ? esc(g.name) + ' — ' + esc(s.name) : esc(s.name);
+        out += '<button type="button" class="khz-item khz-sum" data-sum-file="' + esc(s.file) + '" data-sum-name="' + esc(s.name) + '" ' +
+          'style="width:100%;text-align:start;background:none;border:0;cursor:pointer;font-family:inherit">' +
+          '<span class="khz-item-t">📖 ' + label + '</span></button>';
+      });
+    });
+    return out || '<span class="soon">🚧 ملخّصات هذه المرحلة قيد الإعداد.</span>';
+  }
+  function bindZad(el) {
+    el.querySelectorAll('.khz-sum').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var s = { file: b.getAttribute('data-sum-file'), name: b.getAttribute('data-sum-name') };
+        if (window.FrsanAcademy && window.FrsanAcademy.openSchoolSummary) window.FrsanAcademy.openSchoolSummary(el, s);
+        else window.open(s.file, '_blank', 'noopener');
+      });
+    });
+  }
+
+  function dhakhiraHtml(list, m) {
+    var total = 0, rows = '';
+    list.forEach(function (g) {
+      var n = typeof counts[g.id] === 'number' ? counts[g.id] : 0;
+      total += n;
+      rows += '<div class="khz-row"><b>' + esc(g.name) + '</b><span class="n">' + (n ? qTamyiz(n) : 'قيد الإعداد') + '</span></div>';
+    });
+    if (m.id === 'thanawi' && subjTopics.length) {
+      Object.keys(SUBJ).forEach(function (k) {
+        var ts = subjTopics.filter(function (t) { return t.subject === k; });
+        if (!ts.length) return;
+        rows += '<div class="khz-sub">' + esc(SUBJ[k]) + ' — ميادينُ المجال</div>';
+        ts.forEach(function (t) {
+          var n = typeof counts[t.id] === 'number' ? counts[t.id] : 0;
+          if (!n) return;
+          /* ميدانٌ في الكتاب ولم تُقرِّره خطّةُ هذا الفصل: يُعلَن ولا يُعَدّ
+             في المقرَّر (أمرُ المالك: المنهجُ فقط دون زيادةٍ ولا نقصان). */
+          if (t.offPlan) {
+            rows += '<div class="khz-row" style="opacity:.6"><b>' + esc(t.name) +
+              ' <span class="soon">⛔ خارج خطّة الفصل الأول</span></b><span class="n">' + qTamyiz(n) + '</span></div>';
+            return;
+          }
+          rows += '<div class="khz-row"><b>' + esc(t.name) + '</b><span class="n">' + qTamyiz(n) + '</span></div>';
+        });
+      });
+    }
+    return { total: total, rows: rows };
+  }
+
+  /* ⚖️ الدارُ تُقصَر على **الصفِّ المختار** (إعادةُ الترتيب ٢٠٢٦-٠٩-٠٦):
+     الصفُّ اختِير في المدخل، فلا يُعرَض على الطالبِ زادُ المراحلِ الثلاث.
+     ومن دخل بلا اختيارٍ (لا يقع اليوم) رأى مرحلتَه كلَّها كما كان. */
+  function darHtml(m, onlyGrade) {
+    var list = grades.filter(function (g) {
+      if (onlyGrade) return g.gradeMatch === onlyGrade;
+      return g.gradeMatch >= m.from && g.gradeMatch <= m.to;
+    });
+    if (!list.length) return '';
+    var dh = dhakhiraHtml(list, m);
+    var a = account();
+    /* صفُّ الطالب الداخلِ بحسابه تُفتَح دارُه ابتداءً — والمختارُ أولى */
+    var open = !!onlyGrade || (a && a.grade >= m.from && a.grade <= m.to);
+    return (
+      '<details class="dar" style="--acc:' + m.acc + '"' + (open ? ' open' : '') + '><summary>' +
+        '<div class="dar-top"><span class="dar-ic">' + m.icon + '</span><span class="dar-title">' + esc(m.name) + '</span></div>' +
+        '<div class="dar-book">' + esc(m.book) + '</div>' +
+        '</summary>' +
+        '<div class="khz-grid">' +
+          '<details class="khz"><summary><div class="khz-name">📚 الكتب المدرسية</div><div class="khz-desc">تُقرأ من المنصّة — كلُّ درسٍ على صفحته</div></summary>' +
+            '<div class="khz-body">' + booksHtml(list) + '</div></details>' +
+          '<details class="khz"><summary><div class="khz-name">🗺️ خريطة المنهج</div></summary>' +
+            '<div class="khz-body">' + manhajHtml(list) + '</div></details>' +
+          '<details class="khz"><summary><div class="khz-name">🧭 زاد الطالب</div><div class="khz-desc">ملخّصاتٌ للحفظ والفهم</div></summary>' +
+            '<div class="khz-body">' + zadHtml(list, m) + '</div></details>' +
+          '<details class="khz"><summary><div class="khz-name">🎯 ذخيرة الأسئلة</div>' +
+            '<div class="khz-desc">' + qTamyiz(dh.total) + '</div></summary>' +
+            '<div class="khz-body">' + dh.rows +
+              '<a class="khz-cta frsan-btn frsan-btn-gold frsan-btn-sm" href="#tool/duel">⚔️ إلى التحدّي</a>' +
+            '</div></details>' +
+        '</div>' +
+      '</details>'
+    );
+  }
+  function durHtml() {
+    var pp = P.path(), st = P.stage();
+    if (pp.grade && st) {
+      var m = MARAHIL.filter(function (x) { return x.id === st.id; })[0];
+      if (m) return darHtml(m, pp.grade);
+    }
+    return MARAHIL.map(function (m) { return darHtml(m); }).join('');
+  }
+
+  /* ============================================================
+     الصورُ الأربع
+     ============================================================ */
+  /* ⛔ `door` والصورُ الأربعُ (`studentSolo` · `studentGroup` ·
+     `teacherPrep` · `teacherClass`) **حُذفت**: صارت لوحًا واحدًا مصنَّفًا
+     بالزمن يقرأ أزرارَه من `alsad/data/school-board.js`. */
+
+  /* ============================================================
+     نتائجي — من الحساب إن كان، وإلّا من الجهاز
+     ============================================================ */
+  function localGames() { try { return JSON.parse(localStorage.getItem('frsan-games') || '[]') || []; } catch (e) { return []; } }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    try { var d = new Date(iso); return AR(d.getDate()) + '/' + AR(d.getMonth() + 1); } catch (e) { return ''; }
+  }
+  function resultsTable(rows) {
+    /* ⚔️ **ولا طريقَ مسدود** (أمرُ المالك ٢٠٢٦-٠٩-١٦ — البند ١٠): من لم يخض جولةً وجدَ بابَها ههنا */
+    if (!rows.length) return '<div class="note">لم تخض جولةً بعد — التحدّي بانتظارك.</div>' +
+      '<div class="row" style="margin-top:.6rem"><a class="frsan-btn frsan-btn-gold" href="#tool/duel">ابدأِ التحدّي</a></div>';
+    var byField = {};
+    rows.forEach(function (r) { (r.missed || []).forEach(function (m) { var f = m.field || m.col || ''; if (f) byField[f] = (byField[f] || 0) + 1; }); });
+    var fields = Object.keys(byField).sort(function (a, b) { return byField[b] - byField[a]; }).slice(0, 8);
+    return '<ol class="lessons">' + rows.slice(0, 20).map(function (r) {
+        var ans = r.answered || 0, cor = typeof r.correct === 'number' ? r.correct : Math.max(0, ans - ((r.missed || []).length));
+        return '<li><span>' + esc(r.title || 'جولة') + '</span><span class="faint">' + AR(cor) + '/' + AR(ans) + (r.at || r.date ? ' · ' + fmtDate(r.at || r.date) : '') + '</span></li>';
+      }).join('') + '</ol>' +
+      (fields.length ? '<h3>ما يحتاج مراجعتَك</h3>' + fields.map(function (f) { return '<div class="ex"><div class="ex-q">' + esc(f) + ' <span class="faint">— ' + window.FrsanNum.tamyiz(byField[f], 'مرّة', 'مرّات', 'مرّةً', 'مرّةٍ') + '</span></div></div>'; }).join('') : '');
+  }
+  function mountResults(el) {
+    el.innerHTML = '<div class="card"><div class="card-t">📈 نتائجي</div><div class="faint">…</div></div>';
+    var box = el.querySelector('.card');
+    var a = account();
+    if (A && A.enabled() && a) {
+      A.api('/me/rounds').then(function (d) {
+        box.innerHTML = '<div class="card-t">📈 نتائجي <span class="faint">— على حسابك</span></div>' + resultsTable(d.rounds || []);
+      }).catch(function () {
+        box.innerHTML = '<div class="card-t">📈 نتائجي <span class="faint">— في هذا الجهاز</span></div>' + resultsTable(localGames());
+      });
+    } else {
+      box.innerHTML = '<div class="card-t">📈 نتائجي <span class="faint">— في هذا الجهاز</span></div>' + resultsTable(localGames());
+    }
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function mountClassJoin(el) {
+    var cls = window.FrsanClassroom.joined();
+    if (cls) {
+      if (window.confirm('تخرج من صفّ «' + (cls.label || cls.code) + '» فلا تصل جولاتُك معلّمَك. أتمضي؟')) {
+        window.FrsanClassroom.leave().then(render, render);
+      }
+      return;
+    }
+    el.innerHTML = '<div class="card"><div class="card-t">👥 انضمَّ إلى صفّك</div><div class="pick">' +
+      '<label>رمزُ الصفّ <input id="jc" type="text" maxlength="8" style="text-transform:uppercase;letter-spacing:.08em" dir="ltr"></label>' +
+      '<button type="button" id="jc-go" class="frsan-btn frsan-btn-gold frsan-btn-sm">ادخلْ</button>' +
+      '<span id="jc-msg" class="faint" aria-live="polite"></span></div></div>';
+    var inp = el.querySelector('#jc'), msg = el.querySelector('#jc-msg');
+    var go = function () {
+      msg.textContent = '…';
+      window.FrsanClassroom.join(inp.value).then(render).catch(function (er) { msg.textContent = (er && er.msg) || 'تعذّر'; });
+    };
+    el.querySelector('#jc-go').addEventListener('click', go);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    inp.focus();
+  }
+
+  /* ============================================================
+     الرسم: **لوحٌ واحدٌ ثمّ صفحةُ الأداة** (إعادةُ الترتيب ٢٠٢٦-٠٩-٠٦)
+     ============================================================
+     أمرُ المالك: «لا أريد حشوًا في الصفحة؛ إذا ضغطتُ زرًّا ينتقل لصفحةٍ
+     جديدة، لا أن يظهر المحتوى بالأسفل».
+
+     فشاشتان لا غير:
+       ▸ **اللوح** (بلا علامة): أزرارُ الربعِ المختارِ مصنَّفةً بالزمن —
+         من `alsad/data/school-board.js`، **والتحدّي فيه** لا في
+         بابٍ مستقلّ.
+       ▸ **صفحةُ الأداة** (`#tool/<id>`): سهمُ رجوعٍ ثمّ الأداةُ وحدَها
+         تملأ الشاشة. وزرُّ رجوعِ المتصفّح يعمل كما يتوقّعه الداخل.
+
+     والدورُ ووضعُ اللعب من `FrsanPath` — لا سويتشَ ههنا بعد اليوم. */
+  var BOARD = window.FRSAN_SCHOOL_BOARD;
+  var P = window.FrsanPath;
+
+  /* ============================================================
+     🗓️ درسُ هذا الأسبوع — اللوحُ مفكّرةٌ لا قائمة (v635)
+     ============================================================
+     خطّةُ التوزيعِ الرسميّةُ فيها **تاريخُ كلِّ أسبوع** (`from`/`to`)،
+     فيعرف اللوحُ اليومَ ويعرض دروسَ أسبوعِه، ويفتحُ التحضيرَ والعرضَ
+     عليها رأسًا. ⛔ **ولا يُخترَع أسبوعٌ**: إن كان اليومُ خارجَ الفصلِ
+     الدراسيِّ قيل ذلك ولم يُدَّعَ درسٌ. */
+  var PLAN = window.FRSAN_SCHOOL_PLAN;
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  /* أسبوعُ اليوم — أو أقربُ أسبوعٍ قادمٍ إن كنّا في عطلةٍ بين أسبوعين */
+  function weekNow(grade) {
+    if (!PLAN || !PLAN.weeksFor) return null;
+    var ws = PLAN.weeksFor(grade) || [];
+    if (!ws.length) return null;
+    var t = todayISO();
+    for (var i = 0; i < ws.length; i++) if (t >= ws[i].from && t <= ws[i].to) return { w: ws[i], state: 'now' };
+    if (t < ws[0].from) return { w: ws[0], state: 'before' };
+    for (var j = 0; j < ws.length; j++) if (t < ws[j].from) return { w: ws[j], state: 'next' };
+    return { w: ws[ws.length - 1], state: 'after' };
+  }
+  /* ============================================================
+     ⛔ **وبطاقتا «حصصُ اليوم» و«درسُ هذا الأسبوع» حُذِفتا حذفًا** (أمرُ
+     المالك ٢٠٢٦-٠٩-١٦، ونُفِّذَ الحذفُ ٢٠٢٦-٠٩-٢٠)
+     ============================================================
+     «في الصفحةِ الرئيسيّةِ حتّى نقلّلَ الضوضاء: احذفْ (حصصَ اليوم)،
+     احذفْ (درسَ هذا الأسبوع)» — فسقطَ نداؤهما من `renderBoard` يومَها،
+     **وبقيت دوالُّهما مكتوبةً لا تُنادى**: `weekCardHtml` و`todayCardHtml`
+     و`wkTail` و`AR_D` — ومعها تعليقاتٌ تصف بطاقةً لا وجودَ لها، فكان
+     قارئُ الملفِّ يظنُّها قائمةً، **وحارسُ الواجهاتِ يطلبها فيحمرُّ**.
+     📌 **وما عُطِّلَ ولم يُحذَفْ يكذب على قارئِه** (`memory/README.md`).
+     ⚖️ **ولا يضيع بهما عمل**: الأسابيعُ وحصصُها في «✅ سجلِّ الإنجاز»
+     بمواعيدِها، ودفترُ التحضيرِ يفتح على درسِ الأسبوعِ نفسِه، و«📍 حصّةُ
+     اليوم» محسوبةٌ في `FrsanMu3allim.hissaNow` يستعملها ركنُ المعلّم. */
+  /* ⛔ **وبطاقةُ «ما يجب تحضيرُه الليلة» سقطت من اللوح** (أمرُ المالك
+     ٢٠٢٦-٠٩-١٣): نصَّ على ترتيبِ اللوحِ كاملًا — حصصُ اليومِ ثمّ الأسبوعُ
+     ثمّ الأزرار — ولم يُذكَرْ فيه. ⚖️ **ولا يضيع بها عمل**: بطاقةُ
+     الأسبوعِ تحمل دروسَه بزرِّ «📓 حضِّرْه» لكلٍّ، وهو ما كانت تفعله. */
+
+  function bindTodayCard() {
+    panel_all('[data-wk-start]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        try {
+          sessionStorage.setItem('frsan-open-lesson', b.getAttribute('data-wk-start'));
+          sessionStorage.setItem('frsan-open-class', b.getAttribute('data-cls'));
+        } catch (e) {}
+        SND('journeySelected');
+        /* ⏱️ وملاحظاتُ الحصّةِ صارت في آخرِ العرض (أمرُ المالك ٢٠٢٦-٠٩-١٣) */
+        location.hash = 'tool/slides';
+      });
+    });
+  }
+
+  /* ⛔ **وزرُّ التبديلِ سقط من اللوح** (أمرُ المالك ٢٠٢٦-٠٩-١٣: «في لوحِ دارِ
+     الصادِ أجد زرَّ (بدّل) لا أحتاجه — يكفي وجودُه داخلَ إعداداتِ
+     حسابي»). فبقيَ السطرُ خبرًا عن مسارِك لا بابًا لتبديله، والتبديلُ
+     في «⚙️ إعداداتُ حسابي» وحدَه — وهو في رأسِ اللوحِ نفسِه. */
+  function pathLine() {
+    return '<div class="mp-bar" style="justify-content:center">' +
+      '<span class="mp-crumb">' + esc(P.line()) + '</span></div>';
+  }
+  function bindPathEdit() {
+    ['#pick-go'].forEach(function (sel) {
+      var pe = app.querySelector(sel);
+      if (pe) pe.addEventListener('click', function () {
+        var b = app.querySelector('#acc-pass-btn');
+        if (b) { b.click(); b.scrollIntoView({ block: 'center' }); }
+      });
+    });
+  }
+
+  /* 🎓 لم يختَرْ صفَّه وفصلَه بعد: بطاقةٌ تدلُّه على إعداداتِ حسابه —
+     **موضعُ الاختيارِ الوحيد** (فما يُختار في أداةٍ لا يتبعه إلى جهازٍ
+     آخر). وتختفي متى تمَّ الاختيار. */
+  /* ⛔ **وسقطت البطاقةُ من اللوح** (أمرُ المالك ٢٠٢٦-١٠-٠٣: «عند فتحِ المنصّةِ تظهر لي رسالةُ
+     (اخترْ صفَّك وفصلَك…) وأنا لا أريدها»): كانت تُبنى كلّما لم يَجِدِ اللوحُ الصفَّ في الحسابِ
+     ساعةَ الرسم — فتومضُ قبل جلبِ الحسابِ لمن اختاره. والتنبيهُ باقٍ في الأداةِ نفسِها
+     (`pickerHtml`) لمن لم يختَرْ فعلًا. */
+  function pickCardHtml() { return ''; }
+
+  /* 🛠️ **إعداداتُ المطوّر** (أمرُ المالك ٢٠٢٦-٠٩-١٣): «بزرٍّ جنبَ زرِّ
+     إعداداتِ حسابي» — ولا يُعرَض إلّا لمالكِ المنصّة، وما تحته إدارةُ
+     منصّةٍ خرجت من «👥 صفّي». */
+  function devLineHtml() {
+    if (!MU || !MU.isOwner || !MU.isOwner()) return '';
+    return '<div class="mp-bar" style="justify-content:center">' +
+      /* ⚙️🖥️ **إيموجي دالٌّ يكفي** (أمرُ المالك ٢٠٢٦-٠٩-١٥) — والاسمُ في
+         `title` و`aria-label`. */
+      '<button type="button" id="dev-btn" class="frsan-btn frsan-btn-ghost frsan-btn-sm" title="إعداداتُ المطوّر" aria-label="إعدادات المطور">⚙️🖥️</button>' +
+      '</div>';
+  }
+  function bindDevLine() {
+    var b = app.querySelector('#dev-btn');
+    if (!b) return;
+    /* 🧭 **صفحةٌ مستقلّةٌ لا صندوقٌ يُكشَف تحتَ الزرّ** (القاعدةُ الأولى ٢٠٢٦-٠٩-١٦) */
+    b.addEventListener('click', function () { location.hash = 'page/dev'; });
+  }
+
+  /* ---------- الشاشةُ الأولى: اللوح ---------- */
+  function boardHtml() {
+    var m = P.mode();
+    var groups = BOARD.groupsFor(m.id);
+    if (!groups.length) return '<div class="note">لا أزرارَ لهذا الوجه.</div>';
+    return groups.map(function (g) {
+      /* ⛔ **ورأسُ «عملِ المعلّمِ اليوميّ» سقط، واللعبُ بلا رقم** (أمرُ
+         المالك ٢٠٢٦-٠٩-١٦: «أمّا قسمُ اللعبِ فيبقى لكن بدون رقم») —
+         فما اسمُه صريحٌ لا يحتاج رقمًا يسبقه. */
+      return (g.marhala.name
+          ? '<div class="bd-marhala"><span class="bd-mn">' + esc(g.marhala.name) + '</span>' +
+            (g.marhala.hint ? '<span class="bd-mh">' + esc(g.marhala.hint) + '</span>' : '') + '</div>'
+          : '') +
+        '<div class="bd-grid">' + g.buttons.map(function (b) {
+          var tag = b.href ? 'a' : 'button';
+          return '<' + tag + (b.href ? ' href="' + esc(b.href) + '"' : ' type="button" data-go="' + esc(b.id) + '"') +
+            ' class="bd-btn frsan-card"' + (b.desc ? ' title="' + esc(b.desc) + '"' : '') +
+            (b.accent ? ' style="--ba:' + esc(b.accent) + '"' : '') + '>' +
+            '<span class="bd-ic" aria-hidden="true">' + b.icon + '</span>' +
+            /* ⛔ **ولا وصفَ تحتَ الاسم** (أمرُ المالك ٢٠٢٦-٠٩-١٦: «يكفي
+               إيموجي مع اسمِها دون الجملِ التي تحتها») — والوصفُ يبقى في
+               `title` لمن وقفَ عليه. */
+            '<span class="bd-t">' + esc(b.name) + '</span>' +
+            /* ⛔ **ولا «من الأسبوع ١ · كلُّ حصصِ الخطّة» تحتَ دفترِ التحضير** (أمرُ المالك
+               ٢٠٢٦-٠٩-١٦ — البند ١٨). البيانُ باقٍ في `school-board.js` (`hisas`) ولا يُرسَم. */
+          '</' + tag + '>';
+        }).join('') + '</div>';
+    }).join('');
+  }
+
+  function renderBoard() {
+    var m = P.mode();
+    /* 🧭 الرأسُ الكبيرُ للّوحِ وحدَه (نظامُ الصاد ٢٠٢٦-٠٩-١٦) */
+    document.body.setAttribute('data-view', 'board');
+    app.innerHTML = '<div class="frsan-fade-in mp-screen">' + (A ? A.barHtml() : '') +
+      pathLine() +
+      /* ⛔ **وعنوانُ الوجهِ وسطرُه سقطا** (أمرُ المالك ٢٠٢٦-٠٩-١٣:
+         «هاتان العبارتان في لوحِ الصادِ احذفْهما») — اسمُ الوجهِ وسطرُ
+         الوصفِ تحتَه. ⚖️ ولا يضيع بهما خبر:
+         سطرُ المسارِ فوقهما يقول دورَك وصفَّك وفصلَك، ورأسُ كلِّ صنفٍ
+         يقول ما فيه. */
+      devLineHtml() +
+      pickCardHtml() +
+      /* ============================================================
+         ⛔ **وبطاقتا «حصصُ اليوم» و«درسُ هذا الأسبوع» سقطتا** (أمرُ
+         المالك ٢٠٢٦-٠٩-١٦)
+         ============================================================
+         «في الصفحةِ الرئيسيّةِ حتّى نقلّلَ الضوضاء: احذفْ (حصصَ اليوم)،
+         احذفْ (درسَ هذا الأسبوع)، احذفْ عبارةَ (عملِ المعلّمِ اليوميّ) —
+         فيكفي وجودُ الأزرارِ مباشرة».
+         ⚖️ **ولا يضيع بهما عمل**: الأسابيعُ وحصصُها في «✅ سجلِّ الإنجاز»
+         بمواعيدِها، ودفترُ التحضيرِ يفتح على درسِ الأسبوعِ نفسِه. */
+      boardHtml() + '</div>';
+    /* 🔀 **وتبديلُ النمطِ يُعيد رسمَ اللوحِ لا تحميلَ الصفحة** (أمرُ
+       المالك ٢٠٢٦-٠٩-١٥): السويتشُ يُنادي بـ`'mode'`، وسائرُ ما في
+       سطرِ الحسابِ (خروجٌ · تبديلُ حساب) يُعيد التحميلَ كما كان. */
+    if (A) A.bindBar(app, function (what) {
+      if (what === 'mode') { renderBoard(); return; }
+      /* ⚙️ الإعداداتُ صفحتُها (`#page/settings`) — لا صندوقٌ في اللوح */
+      if (what === 'settings') { location.hash = 'page/settings'; return true; }
+      location.reload();
+    });
+    bindDevLine();
+    bindPathEdit();
+    app.querySelectorAll('[data-go]').forEach(function (b) {
+      b.addEventListener('click', function () { goTool(b.getAttribute('data-go')); });
+    });
+  }
+
+  /* ---------- الشاشةُ الثانية: صفحةُ الأداة ---------- */
+  function goTool(id) { SND('journeySelected'); location.hash = 'tool/' + id; }
+  function renderTool(id) {
+    var m = P.mode(), b = BOARD.byId(id);
+    if (!b || b.modes.indexOf(m.id) < 0) { location.hash = ''; return; }
+    /* 🏫 **ولا يُبلَغ بابٌ بالعنوانِ في وضعِ الحصّة**: من كتب
+       `#tool/class` بيدِه رُدَّ إلى اللوح — واللوحُ لا يعرض إلّا
+       الأربعةَ المأذونة (`BOARD.forMode`). */
+    if (BOARD.inClass && BOARD.inClass() && BOARD.CLASS_ONLY.indexOf(b.id) < 0) { location.hash = ''; return; }
+    /* 🧭 **ورأسُ الأداةِ سطرٌ مدمَج، والعنوانُ مرّةً واحدة** (نظامُ الصاد
+       ٢٠٢٦-٠٩-١٦): كان اسمُ الأداةِ يُكتَب في السطرِ ثمّ في عنوانِها ثمّ في
+       رأسِ بطاقتِها. فأداةُ المعلّمِ (`b.tool`) لها عنوانُها — فالسطرُ
+       يحمل المسارَ وحدَه؛ وما لا عنوانَ له يبقى اسمُه في السطر. */
+    document.body.setAttribute('data-view', 'tool');
+    app.innerHTML = pageShellHtml('tool-mount');
+    wirePage(b.name, 'tool-mount');
+    var mount = app.querySelector('#tool-mount');
+
+    if (b.view === 'duel')    { mountDuel(mount); return; }
+    if (b.view === 'zad')     { mount.innerHTML = durHtml(); bindZad(mount); return; }
+    if (b.view === 'nata2ij') { mountResults(mount); return; }
+    if (b.view === 'join')    { mountClassJoin(mount); return; }
+    if (b.tool && MU) {
+      var pp0 = P.path();
+      /* 🔗 **والأداةُ تنقل إلى أداة**: زرّا «التحضير» و«العرض» في خطّةِ
+         المنهجِ ينقلان إلى صفحتِهما — والصفحةُ ههنا هاشٌ لا تبويب
+         (أمرُ المالك ٢٠٢٦-٠٩-١٣). */
+      MU.mount(mount, { single: true, tools: BOARD.toolsFor(m.id), tool: b.tool, noHash: true, noYear: true, noSteps: true,
+                        grade: pp0.grade, sem: pp0.sem,
+                        goTool: function (t) { location.hash = 'tool/' + t; } });
+      return;
+    }
+    mount.innerHTML = '<div class="note">🚧 هذا البابُ لم يُفتَحْ بعد.</div>';
+  }
+
+  /* التحدّي **داخلَ اللوح**: الصفُّ والفصلُ مختارانِ سلفًا، فلا يبقى
+     إلّا المجال — وهو ما يعرضه محرّكُ الميدان (`school-mode.js`). */
+  function mountDuel(el) {
+    if (!window.FrsanAcademy || !window.FrsanAcademy.mountSchoolMode) {
+      el.innerHTML = '<div class="note">محرّكُ الميدانِ غيرُ محمَّل.</div>'; return;
+    }
+    var pp = P.path();
+    window.FrsanAcademy.mountSchoolMode(el, { source: 'madrasa', grade: pp.grade, sem: pp.sem });
+  }
+
+  /* ============================================================
+     🧭 **صفحةٌ واحدةُ الرجوع** (القاعدتان العامّتان ٢٠٢٦-٠٩-١٦)
+     ============================================================
+     كلُّ صفحةٍ غيرِ اللوح: **زرُّ رجوعٍ واحدٌ** في رأسِها و**مسارٌ** بجنبِه
+     (`دفتر التحضير › سورة الروم › القراءة`) ثمّ الصفُّ والفصلُ باهتَين.
+     والزرُّ لا يعرف أين هو: `FrsanNav.back` تطوي آخرَ صفحةٍ فُتِحت، وإلّا
+     صعدت صفحةً داخليّةً في الأداة، وإلّا عادت إلى اللوح. */
+  function pageShellHtml(mountId) {
+    return '<div class="frsan-fade-in mp-screen" id="pg-screen">' +
+      '<div class="mp-bar mp-nav">' +
+        '<button type="button" id="bd-back" class="frsan-btn frsan-btn-ghost frsan-btn-sm" title="رجوع" aria-label="رجوع">⬅</button>' +
+        '<span class="mp-crumb" aria-live="polite"></span>' +
+        '<span class="mp-ctx">' + esc(P.line()) + '</span>' +
+      /* ⛔ ولا زرَّ «بدِّلِ الصفَّ» ههنا (أمرُ المالك ٢٠٢٦-٠٩-١٢):
+         «لا أحتاج زرَّ بدّلِ الصفِّ أصلًا». والتبديلُ في اللوحِ وحدَه. */
+      '</div><div id="' + mountId + '"></div></div>';
+  }
+  function wirePage(label, mountId) {
+    var scr = app.querySelector('#pg-screen');
+    if (window.FrsanNav) {
+      window.FrsanNav.attach({ host: scr, crumb: scr.querySelector('.mp-crumb'), label: label,
+        onRoot: function () { SND('mentorAppears'); location.hash = ''; } });
+    } else scr.querySelector('.mp-crumb').textContent = label;
+    app.querySelector('#bd-back').addEventListener('click', function () {
+      if (window.FrsanNav) window.FrsanNav.back(); else location.hash = '';
+    });
+  }
+  /* ⚙️ صفحاتُ اللوحِ نفسِه: الإعداداتُ وإعداداتُ المطوّر */
+  function renderPage(id) {
+    document.body.setAttribute('data-view', 'tool');
+    if (id === 'settings' && A && A.user() && A.mountSettings) {
+      app.innerHTML = pageShellHtml('pg-mount');
+      wirePage('إعداداتُ حسابي', 'pg-mount');
+      A.mountSettings(app.querySelector('#pg-mount'), function () { location.hash = ''; });
+      return;
+    }
+    if (id === 'dev' && MU && MU.isOwner && MU.isOwner()) {
+      app.innerHTML = pageShellHtml('pg-mount');
+      wirePage('إعداداتُ المطوّر', 'pg-mount');
+      MU.mountOwner(app.querySelector('#pg-mount'));
+      return;
+    }
+    location.hash = '';
+  }
+
+  function render() {
+    /* 🪔 القنديلُ يشتعل مع كلِّ صفحة: تبديلُ `data-lamp` يبدّل اسمَ الحركةِ فتُعاد
+       (`alsad-theme.css`) — وأوّلُ فتحٍ يشتعل بلا سمةٍ أصلًا. */
+    if (document.body.hasAttribute('data-lamp')) document.body.setAttribute('data-lamp', document.body.getAttribute('data-lamp') === '1' ? '0' : '1');
+    else document.body.setAttribute('data-lamp', '0');
+    var h = (location.hash || '').replace('#', '');
+    var mt = /^tool\/([\w-]+)$/.exec(h), mp = /^page\/([\w-]+)$/.exec(h);
+    try { window.scrollTo(0, 0); } catch (e) {}
+    if (mt) renderTool(mt[1]); else if (mp) renderPage(mp[1]); else renderBoard();
+  }
+  window.addEventListener('hashchange', render);
+
+  function start() {
+    /* وصلةٌ عميقةٌ قديمة: `#mu3allim/<أداة>` → `#tool/<أداة>` */
+    var h = (location.hash || '').replace('#', '');
+    var mm = /^mu3allim(?:\/(\w+))?$/.exec(h);
+    if (mm) { location.replace(location.pathname + (mm[1] ? '#tool/' + mm[1] : '')); return; }
+    render();
+    /* ⛔ **ولا يُفتَح صندوقُ الإعداداتِ من نفسِه** (أمرُ المالك ٢٠٢٦-٠٩-١٢،
+       الثانية): «لماذا إعداداتُ حسابي تكون مفتوحةً عند دخولِ اللوح؟ يجب
+       أن تكون مطويّة». وكان يُفتَح متى لم يُختَرْ صفٌّ وفصلٌ — فصار
+       مكانَه **بطاقةٌ في أعلى اللوح** تدلُّ عليه بزرٍّ، فيفتحه بيده. */
+    try { if (window.FrsanClassroom && window.FrsanClassroom.enabled()) window.FrsanClassroom.flush(); } catch (e) {}
+    /* السجلُّ على الحساب (٢٠٢٦-٠٩-١٠): يُعرَض المحلّيُّ فورًا، ثمّ يُجلَب
+       من الحساب — فإن كان أحدثَ حلَّ محلَّه وأُعيد الرسم. */
+    try { if (window.FrsanSync && window.FrsanSync.enabled()) window.FrsanSync.pull().then(function (r) { if (r === 'server') render(); }); } catch (e) {}
+  }
+  if (A) A.gate(app, start); else start();
+
+  var el = document.getElementById('content-version-line');
+  /* عددُ الأسئلةِ نُحِّيَ من السطرِ ومكانَه العزوُ (أمرُ المالك ٢٠٢٦-٠٩-١٠):
+     العددُ رقمٌ داخليٌّ لا يعني المعلّمَ، والعزوُ يعنيه. والعددُ باقٍ في
+     `data/content-version.js` لمن أراده.
+     ⚖️ **ثمّ سقطَ رقمُ الإصدارِ وتاريخُه معه** (أمرُ المالك ٢٠٢٦-٠٩-١٧:
+     «كافٍ فقط كتابةُ (إعداد وتطوير: حيدر الهزيم)») — وهما من جنسِ العدد:
+     خبرٌ عن المستودَعِ لا عن الدرس. */
+  if (el) el.textContent = '(إعداد وتطوير: حيدر الهزيم)';
+});
+</script>
+<script defer src="data/feedback-endpoint.js"></script>
+<script defer src="assets/academy/feedback.js"></script>
+</body>
+</html>

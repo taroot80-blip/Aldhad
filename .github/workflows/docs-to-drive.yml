@@ -1,0 +1,81 @@
+# الوثائقُ العلمية → جدولُ «٥ — الخرائطُ والتقاريرُ العلمية» في درايف
+#
+# أمرُ المالك (٢٠٢٦-٠٩): «القيتهابُ للأكواد البرمجية فقط، والدرايفُ لكلِّ
+# الأمور العلمية». فوثيقةٌ علميةٌ تُكتَب في `docs/` تُحمَل إلى بيتها في
+# درايف، ثمّ تُحذَف من المستودَع وقد استقرّت.
+#
+# ═══════════════════════════════════════════════════════════════
+# ولمَ سيرٌ صغيرٌ على حدة، ولمَ لا جدولَ له؟ (ساعاتُ قيتهاب مالٌ — CLAUDE.md §٢)
+# ═══════════════════════════════════════════════════════════════
+# ضمُّه إلى «مزامنة قوقل شيت» يجرُّ معه تنزيلَ الجداول والحرّاسَ الخمسةَ
+# وتوليدَ البنوك — دقائقُ لأجل نسخِ نصٍّ لا يمسُّها. فأُفرِد ههنا في
+# دقيقةٍ أو دقيقتَين، **بلا `schedule`**: لا يعمل إلّا حين تتغيّر وثيقةٌ
+# فعلًا (أو بالزرّ). والخطوةُ نفسُها في «مزامنة قوقل شيت» تلتقط ما فات.
+#
+# ولا يكتب هذا السيرُ في المستودَع شيئًا — قراءةٌ منه وكتابةٌ في الجدول.
+name: وثائقُ العلم → درايف
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - 'docs/**'
+      - '!docs/moe/**'   # أصولُ وزارة التربية — تُحفَظ ولا تُرفَع إلى درايف
+      - '!docs/منصة-المدرسة-توصيف-شامل.md'   # توصيفٌ داخليٌّ لا وثيقةَ علم
+      - 'sheets_bank/وثائق.json'
+      - 'tools/docs-to-sheets.js'
+
+permissions:
+  contents: read
+  id-token: write   # رمزُ OIDC الذي يُبادَل عند قوقل — لا مفتاحَ يُخزَّن
+
+concurrency:
+  group: frsan-docs-drive
+  cancel-in-progress: true   # دفعتان متتابعتان لا تُشغِّلان تشغيلَين
+
+jobs:
+  push-docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8   # سقفٌ لازم: وظيفةٌ معلَّقةٌ بلا سقفٍ تلتهم ٣٦٠ دقيقة
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          sparse-checkout: |
+            docs
+            tools
+            sheets_bank
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: tools/package-lock.json
+
+      - name: تثبيت أدوات القراءة (tools/) فقط
+        run: npm ci --prefix tools
+
+      - name: الدخولُ إلى قوقل بهويّةِ المستودَع (بلا مفتاح)
+        id: gauth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: 'projects/601587752551/locations/global/workloadIdentityPools/frsan-github/providers/github'
+          service_account: 'frsan-sheets@project-31228325-3624-463c-af4.iam.gserviceaccount.com'
+          token_format: 'access_token'
+          # و`drive` لا `drive.readonly`: تُكتَب ملفّاتُ الـmd في مجلَّداتها.
+          # ولا يرى الحسابُ من درايف إلّا ما شورك معه: الجداولُ الخمسةُ
+          # والمجلَّداتُ الثلاثة، لا شيءَ سواها.
+          access_token_scopes: 'https://www.googleapis.com/auth/spreadsheets,https://www.googleapis.com/auth/drive'
+
+      - name: حملُ الوثائق الناقصةِ إلى بيتها في الجدول
+        run: node tools/docs-to-sheets.js --if-configured
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
+
+      # والجدولُ مصدرٌ، وملفُّ الـmd صورةٌ منه تُعاد كتابتُها إن تغيّر
+      - name: تبويباتُ الجدول → ملفّاتُ md في درايف
+        run: node tools/sheet-to-md.js --if-configured
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}

@@ -1,0 +1,277 @@
+/* ============================================================
+   أنماطُ اللوح — play.html (فُكَّت من الصفحة ٢٠٢٦-٠٩)
+   ============================================================
+   كانت ١٩٠ سطرًا داخل الصفحة نفسِها؛ فصارت ملفًّا يُخزَّن مرّةً ويُقرأ
+   من المخزون في كلِّ جولة، ويُراجَع ويُجلَّد على حدة. لا تغييرَ في
+   المضمون عند الفكّ — مواضعُ الألوان المثبَّتة في الصفحة تُوحَّد إلى
+   التوكينز في دفعةٍ لاحقة.
+   ============================================================ */
+        body { font-family: 'Cairo', sans-serif; background: linear-gradient(160deg, var(--vellum) 0%, var(--vellum-deep) 100%); color: var(--ink); overflow: hidden; margin: 0; height: 100dvh; width: 100vw; }
+        /* dvh لا vh (شريط المتصفّح المتحرّك على الهاتف يقتطع من 100vh)، وحشوٌ
+           آمن كي لا يقع شريطُ الأزرار تحت مؤشّر الصفحة الرئيسية في وضع PWA. */
+        #game-app { width: 100vw; height: 100dvh; display: flex; flex-direction: column; box-sizing: border-box; position: relative;
+            padding: calc(1vh + env(safe-area-inset-top)) calc(1vw + env(safe-area-inset-right)) calc(1vh + env(safe-area-inset-bottom)) calc(1vw + env(safe-area-inset-left));
+            background: radial-gradient(circle at center, rgba(251,246,233,.75) 0%, rgba(234,224,196,.55) 100%); }
+
+        .card-btn { transition: all .3s cubic-bezier(.175,.885,.32,1.275); box-shadow: inset 0 -.5vh 0 rgba(var(--shadow-rgb),.2), 0 .6vh 1.2vh rgba(var(--shadow-rgb),.25);
+            border-radius: 1.2vh; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+        .card-btn:hover:not(.disabled) { transform: translateY(-.5vh) scale(1.03); filter: brightness(1.08); z-index: 10; box-shadow: inset 0 -.5vh 0 rgba(var(--shadow-rgb),.2), 0 1.2vh 2vh rgba(var(--shadow-rgb),.32), 0 0 1.5vh currentColor; }
+        .card-btn:active:not(.disabled) { transform: translateY(.2vh); }
+        .card-btn.disabled { pointer-events: none; }
+        .card-btn.empty { opacity: .25; pointer-events: none; }
+
+        /* ============================================================
+           ميادين المعرفة (٧B) — كل خلية غرفة داخل تحدٍّ؛ مظلمة حتى تُضاء
+           بإجابة صحيحة (ذهبية)، أو يبقى الظل عليها بهدوء إن أُخطئت (لا عقاب).
+           أسماء الأصناف (fortress-*) بقيت كما هي عمدًا — معرّفات داخلية،
+           لا صلة لها بالنص الظاهر للاعب (راجع جدول درايف ٥ · «معايير · معجم الأكاديمية»).
+           ============================================================ */
+        .fortress-cell { background: linear-gradient(160deg, var(--vellum-deep), var(--vellum-card)); border: .35vh solid var(--k-hex); opacity: .85; }
+        .fortress-cell .fortress-points { color: var(--k-hex); text-shadow: none; }
+        .fortress-cell:hover:not(.disabled) { opacity: 1; box-shadow: inset 0 -.5vh 0 rgba(var(--shadow-rgb),.2), 0 1.2vh 2vh rgba(var(--shadow-rgb),.3), 0 0 2vh var(--k-hex); }
+        .fortress-cell.disabled:not(.cell-lit):not(.cell-shadowed) { opacity: .55; filter: brightness(.92); }
+        .fortress-cell.disabled.cell-lit { background: linear-gradient(160deg, var(--gold-bright), var(--gold)); border-color: var(--gold-deep); opacity: 1; box-shadow: 0 0 2.4vh rgba(184,134,11,.55), inset 0 -.5vh 0 rgba(138,101,18,.35); }
+        .fortress-cell.disabled.cell-lit .fortress-points { color: #2b1c02; }
+        .fortress-cell.disabled.cell-shadowed { background: var(--vellum-deep); border-color: var(--line); opacity: .5; }
+        .fortress-cell.disabled.cell-shadowed .fortress-points { color: var(--ink-faint); }
+        /* خانة خاطئة (طلب المالك): صندوق أحمر واضح عقابًا على الخطأ */
+        .fortress-cell.disabled.cell-wrong { background: linear-gradient(160deg, rgba(185,28,28,.24), rgba(185,28,28,.12)); border-color: var(--warn); opacity: 1; box-shadow: 0 0 2.2vh rgba(185,28,28,.45), inset 0 -.5vh 0 rgba(120,20,20,.35); }
+        .fortress-cell.disabled.cell-wrong .fortress-points { color: var(--warn); }
+        .fortress-cell.disabled.cell-wrong { animation: cellIgnite .5s ease-out; }
+
+        /* ============================================================
+           تغذية راجعة عاطفية (٧C) — الضوء يعود بإجابة صحيحة، الظلّ يبقى
+           بهدوء دون عقاب بإجابة خاطئة، والميدان يكتمل مرّة واحدة فقط.
+           ============================================================ */
+        @keyframes cellIgnite { 0%{ box-shadow:0 0 0 rgba(184,134,11,0); transform:scale(1);} 45%{ box-shadow:0 0 4.5vh rgba(232,185,74,.9); transform:scale(1.07);} 100%{ box-shadow:0 0 2.4vh rgba(184,134,11,.55); transform:scale(1);} }
+        .fortress-cell.disabled.cell-lit { animation: cellIgnite .7s ease-out; }
+        @keyframes cellFade { 0%{ opacity:.85; } 50%{ opacity:.3; } 100%{ opacity:.5; } }
+        .fortress-cell.disabled.cell-shadowed { animation: cellFade .6s ease-out; }
+        @keyframes readyPop { 0%{ transform:scale(.4); opacity:0; } 40%{ transform:scale(1.15); opacity:1; } 100%{ transform:scale(1); opacity:.92; } }
+
+        @keyframes fortressSweep { 0%{ filter:brightness(1); } 50%{ filter:brightness(1.35) saturate(1.2); } 100%{ filter:brightness(1); } }
+        .fortress-sweep { animation: fortressSweep 1.1s ease-in-out; }
+        .category-header.fortress-restored { animation: fortressSweep 1.1s ease-in-out; box-shadow: 0 0 2vh rgba(184,134,11,.6); }
+
+        @keyframes modalShadowPulse { 0%{ filter:brightness(1); } 50%{ filter:brightness(.93) saturate(.85); } 100%{ filter:brightness(1); } }
+        .modal-shadow-pulse { animation: modalShadowPulse .5s ease-out; }
+
+        .score-box { background: var(--vellum-card); backdrop-filter: blur(10px); border: .2vh solid var(--line); box-shadow: 0 .6vh 1.4vh rgba(var(--shadow-rgb),.12); border-radius: 1.5vh; position: relative; }
+        .modal-overlay { background: rgba(36,28,19,.62); backdrop-filter: blur(6px); padding: 1vh; }
+        .category-header { text-shadow: none; border-radius: 1.2vh 1.2vh 0 0; display: flex; align-items: center; justify-content: center; height: 100%; text-align: center; line-height: 1.2; padding: .4vh; }
+        @keyframes popIn { 0%{transform:scale(.8);opacity:0} 80%{transform:scale(1.02);opacity:1} 100%{transform:scale(1);opacity:1} }
+        .animate-pop { animation: popIn .4s cubic-bezier(.175,.885,.32,1.275) forwards; }
+
+        .tv-text-xs{font-size:clamp(9px,1.4vmin,13px)} .tv-text-sm{font-size:clamp(11px,1.9vmin,15px)} .tv-text-md{font-size:clamp(13px,2.4vmin,19px)}
+        .tv-text-lg{font-size:clamp(15px,2.9vmin,23px)} .tv-text-xl{font-size:clamp(17px,3.8vmin,29px)} .tv-text-2xl{font-size:clamp(19px,4.8vmin,38px)}
+        .tv-text-3xl{font-size:clamp(22px,6vmin,46px)} .tv-text-4xl{font-size:clamp(26px,7.5vmin,56px)}
+
+        .turn-active { box-shadow: 0 0 3vh rgba(184,134,11,.55) !important; transform: scale(1.05); border-color: var(--gold) !important; z-index: 20; }
+        .timer-warning { color: var(--warn); animation: pulse 1s infinite; text-shadow: 0 0 1.5vh rgba(185,28,28,.4); }
+        @keyframes pulse { 0%{transform:scale(1)} 50%{transform:scale(1.1)} 100%{transform:scale(1)} }
+        .watermark-glow { text-shadow: 0 0 .6vh rgba(184,134,11,.35); }
+        .util-btn { transition: all .3s; opacity:.9; background:var(--vellum-card) !important; border-color:var(--gold) !important; color:var(--ink) !important; box-shadow:0 2px 8px rgba(var(--shadow-rgb),.18) !important; }
+        .util-btn:hover { transform: scale(1.15) rotate(5deg); opacity: 1; }
+        /* نافذة السؤال تملأ الشاشة تقريبًا — تخفي الأزرار العائمة أثناء فتحها لئلا تتقاطع مع زر الإغلاق */
+        body.modal-open .util-btn { display: none; }
+
+        /* ============================================================
+           انتقال العالم (٨A) — نفس نمط index.html، مكرَّر هنا بلا اعتماد
+           مشترك (لا إطار عمل ولا تغيير معماري).
+           ============================================================ */
+        .world-transition { position:fixed; inset:0; z-index:99998; pointer-events:auto; opacity:1;
+            background:radial-gradient(circle at 50% 50%, var(--gold-bright) 0%, var(--gold-deep) 55%, var(--ink) 100%);
+            transition:opacity .38s ease; }
+        .world-transition.wt-hidden { opacity:0; pointer-events:none; }
+        /* **شريطُ الأدوات سطرٌ واحدٌ أسفل الشاشة** (مراجعة المالك
+           ٢٠٢٦-٠٩): فتحجز اللوحةُ ارتفاعَه أسفلَها لا عمودًا في جانبها،
+           فلا يُحجَب صفٌّ ولا ركن. */
+        @media (max-width: 640px), (max-height: 640px) {
+            #game-board { padding-bottom: 10vh !important; }
+            /* عناوين الميادين الطويلة (كـ"آل ابن الأثير: الغريب والأدب والتاريخ") قد
+               تلتف سطرين على شاشة ضيقة، فيتداخل السطر مع زر الملاحظات (يسار) أو
+               المؤقّت الدائري (يمين) المثبَّتين فوقه بموضع مطلق — حشوة أفقية تُبعد
+               النص عن كلا المنطقتين. */
+            #modal-category { padding: 0 9vh; }
+        }
+        .strike-through { text-decoration: line-through; color: var(--warn); opacity: .7; }
+        .hl-yellow { color: #b45309; font-weight: bold; } .hl-orange { color: #c2410c; font-weight: bold; } .hl-cyan { color: #0e7490; font-weight: bold; }
+        .pick-btn { transition: all .2s; background: transparent; color: var(--ink-soft); border: none; cursor: pointer; padding: .6vh 2.2vh; font-family: inherit; }
+        .pick-btn.on { background: var(--royal); color: #fff; box-shadow: 0 0 1.5vh rgba(54,46,140,.5); }
+        .golden-glow { box-shadow: 0 0 3vh rgba(184,134,11,.7) !important; border-color: var(--gold) !important; }
+        #team4-input:focus { border-color: var(--gold); }
+        .parse-box { background: var(--vellum-deep); border-right: 4px solid var(--royal); padding: 10px; margin-top: 10px; border-radius: 8px; font-size: .9em; line-height: 1.6; }
+
+        /* ============================================================
+           خيارات الاختيار من متعدد — أربعة خيارات (أ/ب/ج/د) قابلة للنقر.
+           تظهر فقط للأسئلة التي تحمل opts؛ الأسئلة القديمة (كشف إجابة فقط)
+           لا تتأثر إطلاقًا. اللون الذهبي للصحيح، والأحمر الهادئ للخطأ المختار.
+           ============================================================ */
+        .mc-btn { display:flex; align-items:center; gap:1.2vh; width:100%; text-align:right; cursor:pointer;
+            font-family:inherit; background:var(--vellum-card); border:.3vh solid var(--line); border-radius:1.4vh;
+            padding:1.1vh 1.6vh; transition:all .18s ease; box-shadow:0 .4vh 1vh rgba(var(--shadow-rgb),.12); }
+        .mc-btn:hover:not(.mc-locked) { border-color:var(--royal); transform:translateY(-.3vh); box-shadow:0 .8vh 1.6vh rgba(var(--shadow-rgb),.2); }
+        .mc-btn:active:not(.mc-locked) { transform:translateY(.1vh); }
+        .mc-letter { flex:none; width:4.2vh; height:4.2vh; display:flex; align-items:center; justify-content:center;
+            border-radius:50%; background:var(--royal); color:#fff; font-weight:900; font-size:clamp(14px,2.4vmin,20px); }
+        .mc-text { flex:1; color:var(--ink); font-weight:700; font-size:clamp(13px,2.2vmin,18px); line-height:1.4; }
+        .mc-btn.mc-locked { cursor:default; }
+        .mc-btn.mc-correct { background:linear-gradient(160deg,var(--gold-bright),var(--gold)); border-color:var(--gold-deep); }
+        .mc-btn.mc-correct .mc-letter { background:var(--gold-deep); }
+        .mc-btn.mc-correct .mc-text { color:#2b1c02; }
+        .mc-btn.mc-wrong { background:rgba(185,28,28,.12); border-color:var(--warn); }
+        .mc-btn.mc-wrong .mc-letter { background:var(--warn); }
+        .mc-btn.mc-dim { opacity:.5; }
+        /* بعد كشف الإجابة تُحذَف الخياراتُ التي لا فائدة منها (ملاحظةُ المالك
+           ٢٠٢٦-٠٩: كان تصغيرُها لا حذفُها، فبقي الشرحُ محجوبًا يحتاج تمريرًا) —
+           لا يبقى إلا الصحيح وحدَه (أصاب اللاعب)، أو الصحيح والخطأ المختار
+           (أخطأ)، فيتّسع المكانُ لشرح الجواب بلا تمرير. */
+        .mc-btn.mc-hide { display:none; }
+        #mc-options.mc-options-compact { gap:.6vh; }
+        #mc-options.mc-options-compact .mc-btn { padding:.5vh 1vh; }
+        #mc-options.mc-options-compact .mc-letter { width:2.8vh; height:2.8vh; font-size:clamp(11px,1.7vmin,15px); }
+        #mc-options.mc-options-compact .mc-text { font-size:clamp(11px,1.6vmin,14px); line-height:1.25; }
+        /* ============================================================
+           خياراتٌ لا يفرّقها إلا الشكل («يقرَأ/يقرأُ»، «شكرًا جزيلًا/شكرٌ جزيلًا»):
+           تُعرض بخطٍّ أكبر وسطرٍ أوسع تتنفّس فيه الحركات، وإلا صار الجواب حظًّا
+           لا علمًا. FrsanHarakat هو من يضع الصنف. ويَغلِب هذا التصغيرَ بعد
+           الكشف (mc-options-compact) قصدًا — فوقت المراجعة هو أحوج الأوقات
+           إلى رؤية الحركة التي عليها مدار السؤال.
+           ============================================================ */
+        #mc-options.harakat .mc-text,
+        #mc-options.harakat.mc-options-compact .mc-text {
+            font-size:clamp(19px,3vmin,26px); line-height:2; letter-spacing:.015em; font-weight:800; }
+        #mc-options.harakat.mc-options-compact .mc-btn { padding:.9vh 1.3vh; }
+        .harakat-note { font-size:clamp(11px,1.6vmin,13px); color:var(--ink-soft);
+            text-align:center; font-weight:700; margin-bottom:.4vh; }
+        .scrollable { overflow-y: auto; }
+        .scrollable::-webkit-scrollbar { width: .8vw; } .scrollable::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 1vh; }
+        .flash-overlay { position: fixed; inset: 0; z-index: 9998; pointer-events: none; opacity: 0; transition: opacity .5s ease-out; }
+
+        /* ============================================================
+           تحييد ألوان Tailwind الداكنة/النيونية المتفرقة — نفس منهج
+           teacher.html (المرحلة ٥A). ألوان الفرق الأربعة
+           (rose/cyan/emerald/amber) تبقى شعارات فرق كما هي، لا تُمَسّ.
+           ============================================================ */
+        .bg-white, .bg-slate-50, .bg-slate-800, .bg-slate-800\/80 { background-color: var(--vellum-card) !important; }
+        .bg-slate-600, .bg-slate-700 { background-color: var(--ink-soft) !important; }
+        .bg-slate-900\/80 { background-color: rgba(36,28,19,.72) !important; }
+        .border-slate-200, .border-slate-300 { border-color: var(--line) !important; }
+        .border-slate-400, .border-slate-400\/50, .border-slate-500, .border-slate-600 { border-color: var(--ink-faint) !important; }
+        .text-slate-200, .text-slate-300 { color: var(--vellum) !important; }
+        .text-slate-400, .text-slate-500 { color: var(--ink-faint) !important; }
+        .text-slate-600, .text-slate-700, .text-slate-800, .text-slate-900 { color: var(--ink) !important; }
+        .hover\:bg-slate-500:hover { background-color: var(--ink) !important; }
+        .hover\:text-slate-900:hover { color: var(--ink) !important; }
+
+        .bg-indigo-50 { background-color: var(--vellum-deep) !important; }
+        .bg-indigo-600, .from-indigo-600, .from-indigo-500 { background-color: var(--royal) !important; }
+        .hover\:bg-indigo-500:hover { background-color: var(--royal-bright) !important; }
+        .bg-indigo-900\/60, .bg-indigo-900\/80 { background-color: var(--royal) !important; }
+        .border-indigo-300, .border-indigo-400, .border-indigo-500 { border-color: var(--royal-bright) !important; }
+        .text-indigo-100, .text-indigo-200 { color: #fff !important; }
+        .text-indigo-600, .text-indigo-700 { color: var(--royal) !important; }
+
+        .bg-amber-50 { background-color: var(--vellum-deep) !important; }
+        .bg-amber-600, .bg-amber-600\/80, .bg-amber-600\/90 { background-color: var(--gold) !important; }
+        .hover\:bg-amber-500:hover { background-color: var(--gold-bright) !important; }
+        .bg-amber-900\/60, .bg-amber-900\/80 { background-color: var(--gold-deep) !important; }
+        .border-amber-200, .border-amber-400, .border-amber-500 { border-color: var(--gold) !important; }
+        .text-amber-200, .text-amber-300 { color: var(--vellum) !important; }
+        .text-amber-400 { color: var(--gold-bright) !important; }
+        .text-amber-600, .text-amber-700, .text-amber-800, .from-amber-500, .via-amber-600 { color: var(--gold-deep) !important; }
+        .text-yellow-400 { color: var(--gold-bright) !important; }
+
+        .border-fuchsia-300 { border-color: var(--line) !important; }
+        .from-fuchsia-500, .via-purple-500, .to-purple-500, .to-purple-600, .from-slate-800\/70 { color: var(--royal) !important; }
+
+        .bg-orange-600 { background-color: var(--gold-deep) !important; }
+        .hover\:bg-orange-500:hover { background-color: var(--gold) !important; }
+        .bg-orange-900\/80 { background-color: var(--gold-deep) !important; }
+        .border-orange-400, .border-orange-500 { border-color: var(--gold) !important; }
+        .text-orange-100 { color: var(--vellum) !important; }
+        .text-orange-700, .to-orange-600 { color: var(--gold-deep) !important; }
+
+        .bg-red-600 { background-color: var(--warn) !important; }
+        .hover\:bg-red-500:hover { background-color: #d33 !important; }
+        .hover\:bg-red-600:hover, .hover\:bg-red-900:hover { background-color: var(--warn) !important; }
+        .border-red-400, .border-red-400\/50, .hover\:border-red-500:hover { border-color: var(--warn) !important; }
+        .text-red-600 { color: var(--warn) !important; }
+
+/* 📜 خانةٌ من صياغةِ المنصّة (المدرسة): قلمٌ صغيرٌ في زاويتِها — ليس سؤالًا وزاريًّا بعينِه.
+   والوزاريُّ بلا وسمٍ، فهو الأصلُ المطلوب (أمرُ المالك ٢٠٢٦-٠٩-١٨). */
+.fortress-cell.cell-ours::after { content: '✎'; position: absolute; bottom: .4vh; left: .8vh; font-size: 1.6vh; line-height: 1;
+  color: var(--k-hex); opacity: .75; pointer-events: none; }
+#modal-source[data-src-kind="marja3"], #modal-source[data-src-kind="none"] { color: #8a5a1e; }
+
+/* ============================================================
+   📗🤖✏️ مصدرُ الجوابِ وتحريرُ المدير (٢٠٢٦-٠٩-١٨)
+   ============================================================
+   وسمٌ صريحٌ تحتَ الجواب: أمِنْ مفتاحِ الوزارةِ هو، أم من صياغتِنا،
+   أم حرَّرَه المعلّمُ بنفسِه فسقطَ الوسم. */
+.ans-origin { font-size: var(--fs-caption, .8125rem); font-weight: 800; line-height: 1.6;
+  padding: .35vh 1.2vh; border-radius: 999px; display: inline-block; margin: 0 auto 1vh; }
+.ans-origin[data-mark="moe"]    { color: #14532d; background: rgba(22,101,52,.10); }
+.ans-origin[data-mark="ai"]     { color: #7a4a06; background: rgba(180,120,20,.14); }
+.ans-origin[data-mark="edited"] { color: #1e3a8a; background: rgba(30,58,138,.10); }
+
+/* ✏️ صندوقُ التحرير — لا يظهر إلّا لحسابِ المدير */
+.oe-wrap { margin-top: 1vh; text-align: center; }
+.oe-bar { display: flex; gap: .8vh; justify-content: center; flex-wrap: wrap; margin-top: .6vh; }
+.oe-btn { font-family: inherit; font-weight: 800; cursor: pointer; border-radius: 1vh;
+  padding: .5vh 1.4vh; font-size: var(--fs-caption, .8125rem); border: 1px solid var(--line, #cbb99c);
+  background: var(--vellum-card, #f7f1e3); color: var(--ink, #2b2b2b); }
+.oe-btn:hover { filter: brightness(.97); }
+.oe-btn-gold { background: #2F5A46; color: #fff; border-color: #2F5A46; }
+.oe-btn-ghost { background: transparent; }
+.oe-box { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center;
+  justify-content: center; background: rgba(0,0,0,.45); padding: 2vh; }
+.oe-box.hidden { display: none; }
+.oe-card { width: min(720px, 94vw); max-height: 86vh; overflow: auto; text-align: start;
+  background: var(--vellum-card, #f7f1e3); border: 1px solid var(--line, #cbb99c);
+  border-radius: 1.6vh; padding: 2vh; box-shadow: 0 2vh 6vh rgba(0,0,0,.35); }
+.oe-title { font-weight: 900; font-size: var(--fs-ui, .9375rem); margin-bottom: 1vh; }
+.oe-lbl { display: block; font-weight: 800; font-size: var(--fs-caption, .8125rem); margin: .4vh 0 .2vh; }
+.oe-ta { width: 100%; font-family: inherit; font-size: var(--fs-ui, .9375rem); line-height: 1.7;
+  border: 1px solid var(--line, #cbb99c); border-radius: .8vh; padding: .6vh .8vh; background: #fff; color: #1f2937; }
+
+/* ============================================================
+   📖 قسمُ القراءة (أمرُ المالك ٢٠٢٦-٠٩-١٨)
+   ============================================================
+   المقطعُ متنٌ يُقرأُ جهرًا لا سؤالٌ يُجاب — فالخطُّ أكبرُ والسطرُ أوسع،
+   والحكمُ للمعلّمِ بأزرارِ المنحِ نفسِها. */
+.qr-note { background: rgba(47,90,70,.10); border: 1px solid rgba(47,90,70,.35);
+  border-radius: 1.2vh; padding: 1vh 1.4vh; margin-bottom: 1vh; text-align: center; }
+.qr-note-t { font-weight: 900; font-size: var(--fs-ui, .9375rem); color: #14532d; }
+.qr-note-d { font-size: var(--fs-caption, .8125rem); font-weight: 700; color: #1f3d2e; margin-top: .3vh; line-height: 1.7; }
+/* ⚑ **ولوحةُ الجوابِ تنكمش في القراءة** (قِيسَ في متصفّح فبانَ فراغٌ أخضرُ
+   يملأ الشاشةَ تحتَ المقطع): لا جوابَ ولا شرحَ ولا أثرَ — فلا يبقى إلّا
+   سطرُ التعليماتِ وسطرُ المصدر، والمقطعُ يأخذ فسحةَ الشاشة. */
+body.qiraa-on #answer-section { flex: 0 0 auto; }
+body.qiraa-on #answer-section > div { height: auto; }
+body.qiraa-on #answer-heading,
+body.qiraa-on #answer-panels,
+body.qiraa-on #answer-origin,
+body.qiraa-on #owner-edit,
+body.qiraa-on #hint-container { display: none !important; }
+/* والمقطعُ يأخذ فسحةَ الشاشةِ الفارغةَ ويتوسَّطها — لا يُزَمُّ في عشرِ الشاشة */
+body.qiraa-on #question-wrap { flex: 1 1 auto; min-height: 0; overflow: auto; }
+/* ✍️ **وخطّا العنوانِ والمتنِ مقلوبان في اللوحةِ كلِّها** (أمرُ المالك
+   ٢٠٢٦-٠٩-١٨: «خطُّ نصِّ القراءةِ صعبٌ على الطالب، فاجعلْ هذا الخطَّ
+   للعنوان، وخطَّ العنوانِ للنصّ» ثمّ «**نفسُ الملاحظةِ لكلِّ أقسامِ
+   اللعبةِ فاعكسِ الخطَّين**»):
+   ⚖️ **والعلّةُ في وسمِ العنصرِ لا في اختيارٍ مقصود**: `#modal-question`
+   وسمُه `h2`، و«قاعدةُ الصاد» تُلبِس كلَّ `h1`/`h2` خطَّ العناوينِ
+   `--f-display` (**Reem Kufi**) — وهو للعناوينِ القصيرةِ لا لنصٍّ يقرؤه
+   الطالبُ؛ وعنوانُ الخانةِ `#modal-category` وسمُه `span` فورِثَ `--f-ui`
+   (**Markazi Text**) وهو الأيسرُ قراءةً. فقُلِبا.
+   ⚑ **والبديلُ `inherit` مقصود**: متغيّرا الخطِّ من «قاعدةِ الصاد»، فإن
+   لُعِبَ خارجَ جلدِ المدرسةِ لم يُعرَّفا — فيرثُ العنصرُ خطَّ الصفحةِ
+   ولا تسقطُ القاعدةُ كلُّها. */
+#modal-question { font-family: var(--f-ui, inherit); }
+#modal-category { font-family: var(--f-display, inherit); }
+
+body.qiraa-on #modal-question { line-height: 2.2; font-size: clamp(1.4rem, 4.2vh, 3rem);
+  max-width: 1100px; padding: 0 2vh; }
+body.qiraa-on #modal-question.qr-verse { white-space: pre-line; }
+.qr-src { font-size: var(--fs-caption, .8125rem); font-weight: 800; color: var(--ink-soft, #5b5b5b); margin-top: .6vh; }

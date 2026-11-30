@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-skin="madrasa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فنون التعبير الكتابي — المرحلة الثانوية</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✍️</text></svg>">
+<link href="../../assets/cairo.css" rel="stylesheet">
+<link href="general.css" rel="stylesheet">
+<link href="school.css" rel="stylesheet">
+<!-- 🪔 مكتبةُ القنديل (مراجعةُ المالك ٢٠٢٦-٠٩-١٨): كانت الملخّصاتُ بقشرةِ الأكاديميةِ
+     (Cairo · general.css) فبدت كيانًا ثالثًا؛ والقشرةُ تعيد تعريفَ رموزِها كلِّها. -->
+<link href="../../assets/deck-fonts.css" rel="stylesheet">
+<link href="../assets/alsad-theme.css" rel="stylesheet">
+<!-- ============================================================
+     فنونُ التعبير الكتابيّ — المقال والقصة والتلخيص (والخطبة).
+     تُبنى من `alsad/data/school-ta3beer.js` (المقروءِ من كتاب الطالب)
+     و`alsad/data/school-plan.js` (موضوعاتُ التعبير المقترَحةُ لكلِّ درس).
+     فلا متنَ مكتوبًا بيدٍ في هذه الصفحة.
+     ============================================================ -->
+<style>
+  .grades { display:flex; justify-content:center; gap:.6rem; margin:0 0 1.4rem; flex-wrap:wrap; }
+  .gbtn { font-family:inherit; font-weight:900; font-size:.95rem; padding:.5rem 1.3rem; border-radius:999px;
+    border:2px solid var(--line); background:var(--card); color:var(--ink-soft); cursor:pointer; }
+  .gbtn.on { border-color:var(--gold); background:rgba(184,134,11,.14); color:var(--gold-deep); }
+  .steps { display:grid; gap:.7rem; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin:.6rem 0; }
+  .step { border:1.5px solid var(--line); border-radius:.8rem; padding:.7rem .9rem; background:var(--card); }
+  .step h4 { margin:0 0 .35rem; color:var(--gold-deep); font-size:.95rem; font-weight:900; }
+  .step ul { margin:0; padding-inline-start:1.1rem; font-size:.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="icon">✍️</div>
+  <h1>فنون التعبير الكتابي</h1>
+  <p>أسسُها الفنّيّةُ من كتاب المقرَّر · وموضوعاتُها المقترَحةُ من خطّة التوزيع</p>
+</header>
+
+<div class="grades" id="grades"></div>
+<div id="body"></div>
+
+<div style="text-align:center"><a class="back" href="../../alsad-qal3a.html">🏰 عودة إلى قلعة المدرسة</a></div>
+</div>
+
+<script src="../data/school-registry.js"></script>
+<script src="../data/school-plan.js"></script>
+<script src="../data/school-ta3beer.js"></script>
+<script>
+(function () {
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  var T = window.FRSAN_SCHOOL_TA3BEER, P = window.FRSAN_SCHOOL_PLAN;
+  var GRADES = [{ n: 10, name: 'الصف العاشر' }, { n: 11, name: 'الصف الحادي عشر' }, { n: 12, name: 'الصف الثاني عشر' }];
+  var cur = 10;
+  var h = (location.hash || '').replace('#g', '');
+  if (h === '11' || h === '12') cur = +h;
+
+  function srcLine(f) {
+    if (!f.src || !f.src.length) return '';
+    return '<div class="src">📖 ' + f.src.map(function (s) {
+      return '<a href="' + esc(T.url(s.page)) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>';
+    }).join(' · ') + ' — ' + esc(T.SOURCE.book) + '</div>';
+  }
+
+  function fannCard(f) {
+    var html = '<section class="card" id="f-' + f.id + '"><h2>' + esc(f.name) + '</h2>';
+    html += '<div class="note">🎯 ' + esc(f.hadaf) + '</div>';
+    if (f.pending) { html += '<div class="excl">⛔ ' + esc(f.pending) + '</div>' + srcLine(f) + '</section>'; return html; }
+    if (f.tarif) html += '<p><span class="term">تعريفُه:</span> ' + esc(f.tarif) + '</p>';
+    if (f.anwa3) {
+      html += '<h3>أنواعُه</h3><ul>' + f.anwa3.map(function (a) {
+        return '<li><span class="term">' + esc(a.name) + '</span>: ' + esc(a.what) + '</li>';
+      }).join('') + '</ul>';
+    }
+    if (f.note) html += '<div class="note">' + esc(f.note).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') + '</div>';
+    if (f.anasir) {
+      html += '<h3>عناصرُ بنائه</h3><table><tr><th>العنصر</th><th>بيانُه</th></tr>' +
+        f.anasir.map(function (c) { return '<tr><td><b>' + esc(c.name) + '</b></td><td>' + esc(c.what) + '</td></tr>'; }).join('') +
+        '</table>';
+    }
+    if (f.mukhattat) {
+      html += '<h3>مخطَّطُ البناء</h3><div class="steps">' + f.mukhattat.map(function (m) {
+        return '<div class="step"><h4>' + esc(m.marhala) + '</h4><ul>' +
+          m.bunood.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div>';
+    }
+    if (f.nihaya) {
+      html += '<h3>النهاية</h3><table><tr><th>النوع</th><th>بيانُه</th></tr>' +
+        f.nihaya.map(function (n) { return '<tr><td><b>' + esc(n.name) + '</b></td><td>' + esc(n.what) + '</td></tr>'; }).join('') + '</table>';
+    }
+    if (f.khutuwat) {
+      html += '<h3>' + esc(f.khutuwat.title) + '</h3><ol>' +
+        f.khutuwat.list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+    }
+    html += srcLine(f) + '</section>';
+    return html;
+  }
+
+  function render() {
+    document.getElementById('grades').innerHTML = GRADES.map(function (g) {
+      return '<button type="button" class="gbtn' + (g.n === cur ? ' on' : '') + '" data-g="' + g.n + '">' + esc(g.name) + '</button>';
+    }).join('');
+    var funoon = T.forGrade(cur);
+    var rows = P.rowsOf(cur, 'ta3beer', 's1');
+    var mawdoo3at = (P.TA3BEER && P.TA3BEER[cur]) || null;
+
+    var html = '<div class="card scope"><h2>📐 ما تطلبه الخطّةُ في هذا الفصل</h2>' +
+      (rows.length
+        ? '<table><tr><th>الأسبوع</th><th>الفنّ</th><th>الحصص</th></tr>' +
+          rows.map(function (r) { return '<tr><td>' + r.week + '</td><td>' + esc(r.row.d) + '</td><td>' + r.row.h + '</td></tr>'; }).join('') +
+          '</table>'
+        : '<p>لا صفوفَ تعبيرٍ في خطّة هذا الصفّ.</p>') +
+      '</div>';
+
+    html += '<nav class="card"><h2>📑 الفنون</h2><ul>' +
+      funoon.map(function (f) { return '<li><a href="#f-' + f.id + '">' + esc(f.name) + '</a></li>'; }).join('') +
+      (mawdoo3at ? '<li><a href="#mawdoo3at">الموضوعاتُ المقترَحة</a></li>' : '') + '</ul></nav>';
+
+    html += funoon.map(fannCard).join('');
+
+    if (mawdoo3at) {
+      html += '<section class="card" id="mawdoo3at"><h2>💡 الموضوعاتُ المقترَحةُ في الخطّة</h2>' +
+        '<table><tr><th>الدرس</th><th>الفنّ</th><th>الموضوع</th></tr>' +
+        mawdoo3at.map(function (m) {
+          return '<tr><td>' + esc(m.dars) + '</td><td>' + esc(m.fan) + '</td><td>' + esc(m.mawdoo3) + '</td></tr>';
+        }).join('') + '</table>' +
+        '<div class="src">📎 ' + esc(P.SOURCE.body) + '</div></section>';
+    }
+
+    document.getElementById('body').innerHTML = html;
+    document.querySelectorAll('.gbtn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        cur = +b.getAttribute('data-g');
+        try { history.replaceState(null, '', '#g' + cur); } catch (e) {}
+        render();
+      });
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

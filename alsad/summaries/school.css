@@ -1,0 +1,41 @@
+/* ============================================================
+   زياداتُ ملخّصات المقرَّر المدرسيّ — تُحمَّل بعد general.css
+   ============================================================
+   ملخّصاتُ الأكاديمية تلخّص كتبًا تراثيّةً، وهذه تلخّص **مقرَّرًا
+   رسميًّا محدودًا بخطّة توزيعٍ**: فلها ما ليس لتلك — حدودُ الصفحات،
+   وما نصَّت الخطّةُ على أنّه **غيرُ مقرَّر**، ورابطُ صفحةِ الكتاب في
+   مكتبة الوزارة. وهذه أصنافُها الثلاثة لا غير.
+   ============================================================ */
+
+/* حدودُ المقرَّر: الصفحاتُ والحصصُ وما استُثني */
+.scope { background: rgba(184,134,11,.10); border: 1px solid var(--gold);
+  border-radius: .8rem; padding: .8rem 1.1rem; margin-bottom: 1.2rem; }
+.scope h2 { margin-top: 0; }
+.scope table { font-size: .9rem; }
+.excl { background: rgba(190,40,40,.08); border-right: .35rem solid #b02a2a;
+  border-radius: .5rem; padding: .55rem .9rem; margin: .6rem 0; font-weight: 800; color: #7a1f1f; }
+.excl b { color: #b02a2a; }
+
+/* عزوُ البطاقة: صفحةُ الكتاب في مكتبة الطالب الرسميّة */
+.src { margin-top: .8rem; padding-top: .5rem; border-top: 1px dashed var(--line);
+  font-size: .85rem; font-weight: 800; color: var(--ink-soft); }
+.src a { color: var(--gold-deep); text-decoration: none; }
+.src a:hover { text-decoration: underline; }
+
+/* إعرابُ نموذجٍ: الكلمةُ ثمّ وجهُها */
+.i3rab { margin: .5rem 0; }
+.i3rab dt { font-weight: 900; color: var(--royal); }
+.i3rab dd { margin: 0 1.2rem .4rem 0; color: var(--ink-soft); font-weight: 700; }
+.shahid { background: rgba(54,46,140,.06); border-radius: .5rem; padding: .5rem .8rem;
+  font-weight: 800; color: var(--royal); margin: .5rem 0; }
+
+/* ============================================================
+   🪔 على ورقِ القنديل (٢٠٢٦-٠٩-١٨): رأسُ الصفحةِ (الأيقونةُ والعنوانُ
+   وسطرُه) يقف على الرفوفِ لا على ورقة — فحبرُه حبرُ الخشبِ الفاتح،
+   كعناوينِ اللوح؛ وما دونَه في بطاقاتٍ فحبرُه حبرُ الورق (العقدُ في
+   `alsad-theme.css`). ولا يُلبَس شيءٌ منها بلا `data-skin`.
+   ============================================================ */
+[data-skin="madrasa"] .wrap > header h1,
+[data-skin="madrasa"] .wrap > header p { color: var(--c-on-shelf-2); }
+[data-skin="madrasa"] .wrap > header p { opacity: .88; }
+[data-skin="madrasa"] .wrap > hr { border-color: var(--c-on-shelf-2); opacity: .35; }

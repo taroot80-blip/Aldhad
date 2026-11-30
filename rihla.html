@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-skin="madrasa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلةُ الملخّصات — دار الصاد</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2210%22 fill=%22%23F1E6CF%22/><text y=%22.9em%22 x=%2250%22 text-anchor=%22middle%22 font-size=%2270%22>🗺️</text></svg>">
+<meta name="theme-color" content="#F1E6CF">
+<link rel="manifest" href="manifest-alsad.json">
+<link rel="apple-touch-icon" href="assets/icons/alsad-apple-touch.png">
+<!-- ============================================================
+     🗺️ رحلةُ الملخّصات — اللعبةُ الثانيةُ في «اللعبِ والتحدّي»
+     ============================================================
+     أمرُ المالك ٢٠٢٦-٠٩-١٩: «هذه منصّةٌ قديمةٌ كنتُ قد أنشأتُها، أريدُ
+     أن أضمِّنَها داخلَ منصّتِنا المدرسيّةِ في قسمِ الألعاب، فيصبح لدينا
+     لعبتان، ونصبغَها بصبغةِ القناديل، ونُكمِلَ فيها ما يجعلنا لعبةً
+     احترافيّةً مع المحافظةِ على بنيتِها».
+
+     ⚖️ **وهي صفحةٌ مدرسيّةٌ خالصة** — فتلبس القنديلَ ابتداءً لا شرطًا
+     (خلافَ `play.html` المشتركةِ بين المنصّتَين، فتلبسه إن جاءها عقدٌ
+     من المدرسة). ولا يُحمَّل فيها من بياناتِ المنصّةِ إلّا ما تحتاجه:
+     بنكُها وحدَه ومعه الرقمُ الهنديُّ والصوتُ والاحتفاءُ والحساب.
+     ⛔ **ولا شيءَ من شبكةٍ**: لا `Tailwind` ولا `FontAwesome` ولا
+     `Chart.js` ولا خطُّ `Google` — فالفصلُ قد يكون بلا إنترنت.
+     ============================================================ -->
+<link rel="stylesheet" href="assets/deck-fonts.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="alsad/assets/alsad-theme.css">
+<link rel="stylesheet" href="alsad/assets/alsad-wheel.css">
+<link rel="stylesheet" href="alsad/assets/rihla.css">
+<style>
+  .frsan-skip { position:absolute; right:1rem; top:-6rem; background:var(--c-brand); color:#fff;
+    padding:.5rem 1rem; border-radius:var(--r-sm); font-weight:700; z-index:100000; text-decoration:none; }
+  .frsan-skip:focus { top:1rem; }
+  body { margin:0; padding:0 1rem 4rem; min-height:100vh; box-sizing:border-box; }
+  .rh-wrap { max-width:56rem; margin:0 auto; }
+  @media print {
+    .rh-top, .rh-boss, .rh-foot, [data-res-close], [data-print] { display:none !important; }
+    .rh-result { position:static; background:none; padding:0; }
+    .rh-card { box-shadow:none; border:1px solid #999; max-width:none; }
+  }
+</style>
+</head>
+<body>
+<a class="frsan-skip" href="#rihla-app">تخطَّ إلى المحتوى</a>
+
+<div class="rh-wrap">
+  <main id="rihla-app" tabindex="-1"></main>
+</div>
+
+<!-- 👑 سؤالُ الحسم -->
+<div class="rh-boss" id="rh-boss" hidden role="dialog" aria-modal="true" aria-label="سؤال الحسم">
+  <div class="rh-boss-card">
+    <div class="rh-boss-head">
+      <h2 class="rh-boss-t">👑 سؤالُ الحسم</h2>
+      <span class="rh-timer" id="rh-timer" aria-label="الوقتُ الباقي">٦٠</span>
+      <button type="button" class="frsan-btn frsan-btn-ghost frsan-btn-sm" data-boss-quit="1">أنهِ الآن</button>
+    </div>
+    <div class="rh-boss-q" id="rh-boss-q"></div>
+    <div class="rh-boss-n" id="rh-boss-n"></div>
+  </div>
+</div>
+
+<!-- 📊 بطاقةُ الحصيلة -->
+<div class="rh-result" id="rh-result" hidden role="dialog" aria-modal="true" aria-label="حصيلةُ الرحلة">
+  <div class="rh-card">
+    <div id="rh-res-body"></div>
+    <div class="rh-row mid" style="margin-top:1rem">
+      <button type="button" class="frsan-btn frsan-btn-gold" data-res-close="1">🗺️ عُدْ إلى الأوراق</button>
+      <button type="button" class="frsan-btn frsan-btn-ghost" data-print="1">🖨️ اطبعْ بطاقتَك</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/arabic-num.js"></script>
+<script src="assets/prefs.js"></script>
+<script src="data/audio-manifest.js"></script>
+<script src="assets/academy/audio-manager.js"></script>
+<script src="assets/confetti.min.js"></script>
+<script src="assets/celebrate.js"></script>
+<script src="alsad/data/alsad-endpoint.js"></script>
+<script src="alsad/assets/account.js"></script>
+<!-- 📜 **المصنِّفُ الواحدُ للعزو** — هو الذي تقرؤه اللوحة، فلا حكمان -->
+<script src="assets/src-kind.js"></script>
+<script src="alsad/data/school-rihla.js"></script>
+<script src="alsad/assets/rihla.js"></script>
+<script src="alsad/assets/sw-update.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('service-worker.js').catch(function (e) { console.warn('SW registration failed', e); });
+  });
+}
+</script>
+</body>
+</html>

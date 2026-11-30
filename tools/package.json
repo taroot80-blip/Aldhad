@@ -1,0 +1,12 @@
+{
+  "name": "frsan-content-tools",
+  "private": true,
+  "description": "أدوات تطوير محلية/CI فقط لتحويل بنك الأسئلة إكسل↔JS — لا تُستهلك من المنصة الحيّة إطلاقًا ولا تُشحَن للمتصفح.",
+  "dependencies": {
+    "xlsx": "0.18.5"
+  },
+  "scripts": {
+    "moe": "node moe/moe.js",
+    "test-moe": "node moe/tests/test-moe.js"
+  }
+}

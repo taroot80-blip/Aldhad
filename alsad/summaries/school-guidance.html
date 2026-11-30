@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-skin="madrasa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>توجيهات الأداء — دليل المعلّم</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+<link href="../../assets/cairo.css" rel="stylesheet">
+<link href="general.css" rel="stylesheet">
+<link href="school.css" rel="stylesheet">
+<!-- 🪔 مكتبةُ القنديل (مراجعةُ المالك ٢٠٢٦-٠٩-١٨): كانت الملخّصاتُ بقشرةِ الأكاديميةِ
+     (Cairo · general.css) فبدت كيانًا ثالثًا؛ والقشرةُ تعيد تعريفَ رموزِها كلِّها. -->
+<link href="../../assets/deck-fonts.css" rel="stylesheet">
+<link href="../assets/alsad-theme.css" rel="stylesheet">
+<!-- ============================================================
+     كيف يُدرَّب على كلِّ مجال — تُبنى الصفحةُ من
+     `alsad/data/school-guidance.js` وحدَه، فلا متنَ مكتوبًا بيدٍ ههنا.
+     ============================================================ -->
+<style>
+  .tabs { display:flex; justify-content:center; gap:.45rem; margin:0 0 1.2rem; flex-wrap:wrap; }
+  .tab { font-family:inherit; font-weight:900; font-size:.85rem; padding:.4rem .95rem; border-radius:999px;
+    border:2px solid var(--line); background:var(--card); color:var(--ink-soft); cursor:pointer; }
+  .tab.on { border-color:var(--gold); background:rgba(184,134,11,.14); color:var(--gold-deep); }
+  .sec { border-right:4px solid var(--gold); padding:.15rem .8rem; margin:.8rem 0; }
+  .sec h3 { margin:0 0 .25rem; font-size:.98rem; color:var(--royal); }
+  .sec p { margin:0; font-size:.94rem; line-height:1.9; }
+  .qayd { border:2px solid var(--bad,#b23); border-radius:.7rem; padding:.6rem .9rem; margin:.7rem 0;
+    background:rgba(178,51,51,.06); }
+  .qayd h3 { margin:0 0 .25rem; color:var(--bad,#b23); font-size:.95rem; }
+  table.g { width:100%; border-collapse:collapse; margin:.6rem 0; font-size:.86rem; }
+  table.g th, table.g td { border:1px solid var(--line); padding:.4rem .55rem; vertical-align:top; text-align:right; }
+  table.g th { background:rgba(184,134,11,.1); font-weight:900; }
+  .min { display:inline-block; background:rgba(54,46,140,.09); border-radius:.5rem; padding:.1rem .5rem;
+    font-weight:900; color:var(--royal); white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="icon">🧭</div>
+  <h1>توجيهات الأداء</h1>
+  <p>الخطّةُ تقول ماذا · والنواتجُ تقول ما يُطالَب به · وهذه تقول كيف يُدرَّب</p>
+</header>
+
+<div class="tabs" id="tabs"></div>
+<div id="body"></div>
+
+<div style="text-align:center"><a class="back" href="../../alsad-qal3a.html">🏰 عودة إلى قلعة المدرسة</a></div>
+</div>
+
+<script src="../data/school-guidance.js"></script>
+<script>
+(function () {
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  var G = window.FRSAN_SCHOOL_GUIDANCE;
+  var cur = (location.hash || '').replace('#', '') || G.ABWAB[0].id;
+  if (!G.byId(cur) && cur !== '_quyood' && cur !== '_namadhij') cur = G.ABWAB[0].id;
+
+  function list(arr, tag) {
+    return '<' + tag + '>' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</' + tag + '>';
+  }
+  function secHtml(s) {
+    if (s.qayd) return '<div class="qayd"><h3>⛔ ' + esc(s.name) + '</h3><p>' + esc(s.what) + '</p></div>';
+    return '<div class="sec"><h3>' + esc(s.name) + '</h3><p>' + esc(s.what) + '</p></div>';
+  }
+
+  function babHtml(b) {
+    var h = '<section class="card"><h2>' + esc(b.title) + '</h2>';
+    if (b.muqaddima) h += '<p>' + esc(b.muqaddima) + '</p>';
+    (b.idaa || []).forEach(function (t) { h += '<div class="note">💡 ' + esc(t) + '</div>'; });
+    if (b.lead) h += '<p>' + esc(b.lead) + '</p>';
+    (b.mabadi || []).forEach(function (t, i) { h += '<div class="sec"><h3>المبدأ ' + (i + 1) + '</h3><p>' + esc(t) + '</p></div>'; });
+    (b.sections || []).forEach(function (s) { h += secHtml(s); });
+    if (b.list) h += list(b.list, 'ul');
+    if (b.khutuwat) h += '<h3>' + esc(b.khutuwat.title) + '</h3>' + list(b.khutuwat.list, 'ol');
+    if (b.irshadat) h += '<h3>' + esc(b.irshadat.title) + '</h3>' + list(b.irshadat.list, 'ul');
+    if (b.talkhis) {
+      h += '<h3>أسس التلخيص <span style="font-weight:700;color:var(--ink-soft)">— ص ' + b.talkhis.page + '</span></h3>' +
+        '<p>' + esc(b.talkhis.lead) + '</p><div class="note">' + esc(b.talkhis.title) + '</div>' +
+        list(b.talkhis.list, 'ol');
+    }
+    if (b.table) {
+      h += '<table class="g"><tr>' + b.table.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>' +
+        b.table.rows.map(function (r) {
+          return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</table>';
+    }
+    if (b.rakaiz) {
+      var tot = b.rakaiz.rows.reduce(function (a, r) { return a + r.min; }, 0);
+      h += '<h3>' + esc(b.rakaiz.title) + ' <span class="min">' + tot + ' دقيقة</span></h3>' +
+        '<table class="g"><tr><th>الركيزة</th><th>الدقائق</th><th>ما يجري فيها</th></tr>' +
+        b.rakaiz.rows.map(function (r) {
+          return '<tr><td><b>' + esc(r.name) + '</b></td><td>' + r.min + '</td><td>' + esc(r.what) + '</td></tr>';
+        }).join('') + '</table>';
+    }
+    (b.asila || []).forEach(function (a) {
+      h += '<div class="sec"><h3>❓ ' + esc(a.q) + '</h3>' + a.a.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>';
+    });
+    if (b.note) h += '<div class="note">' + esc(b.note) + '</div>';
+    if (b.qayd) h += '<div class="qayd"><h3>⛔ قيدٌ على الاختبار</h3><p>' + esc(b.qayd) + '</p></div>';
+    h += '<div class="src">📖 دليل المعلّم — ص ' + b.page + '</div></section>';
+    return h;
+  }
+
+  function namadhijHtml() {
+    return G.NAMADHIJ.map(function (n) {
+      return '<section class="card"><h2>🗣️ نموذج درس التحدّث — ' + esc(n.name) + '</h2>' +
+        '<div class="note">🎯 ' + esc(n.maharah) + '</div>' +
+        '<h3>أولًا: التمهيد</h3><p>' + esc(n.tamhid) + '</p>' +
+        '<h3>ثانيًا: المناقشة والتدريب</h3>' + list(n.khutuwat, 'ol') +
+        '<h3>ثالثًا: التقويم</h3><p>' + esc(n.istimara.head) + '</p>' +
+        '<table class="g"><tr><th>المعيار</th>' + n.istimara.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>' +
+        n.istimara.rows.map(function (r) {
+          return '<tr><td>' + esc(r) + '</td>' + n.istimara.cols.map(function () { return '<td></td>'; }).join('') + '</tr>';
+        }).join('') + '</table>' +
+        '<h3>توصيات وملاحظات</h3>' + list(n.tawsiyat, 'ul') +
+        '<div class="src">📖 دليل المعلّم — ص ' + n.page + '</div></section>';
+    }).join('') +
+    '<section class="card"><h2>📚 نصوص المطالعة <span style="font-weight:700;color:var(--ink-soft)">— ص ' + esc(G.MUTALA3A.page) + '</span></h2>' +
+      '<div class="note">' + esc(G.MUTALA3A.tawjih) + '</div>' +
+      '<table class="g"><tr><th>النصّ</th><th>مصدرُه</th><th>صفحتُه</th></tr>' +
+      G.MUTALA3A.nusoos.map(function (n) {
+        return '<tr><td><b>' + esc(n.name) + '</b></td><td>' + esc(n.src) + '</td><td>' + n.page + '</td></tr>';
+      }).join('') + '</table>' +
+      '<div class="note">⛔ نصوصُها في الدليل نفسِه — ولم تُنقَل ههنا صونًا لضبطها.</div></section>';
+  }
+
+  function quyoodHtml() {
+    return '<section class="card"><h2>⛔ ما نصَّ الدليلُ على ألّا يُسأل عنه</h2>' +
+      '<p>قيودٌ مُلزِمةٌ لواضع الاختبار — من الدليل نفسِه:</p>' +
+      G.quyood().map(function (q) {
+        return '<div class="qayd"><h3>' + esc(q.title) + ' — ص ' + q.page + '</h3><p>' + esc(q.what) + '</p></div>';
+      }).join('') + '</section>';
+  }
+
+  function render() {
+    document.getElementById('tabs').innerHTML =
+      G.ABWAB.map(function (b) {
+        var n = b.title.replace(/^توجيهات حول (التدريب على |كيفية أداء حصة )?/, '');
+        return '<button type="button" class="tab' + (b.id === cur ? ' on' : '') + '" data-b="' + b.id + '">' + esc(n) + '</button>';
+      }).join('') +
+      '<button type="button" class="tab' + (cur === '_namadhij' ? ' on' : '') + '" data-b="_namadhij">🗣️ نموذجا التحدّث والمطالعة</button>' +
+      '<button type="button" class="tab' + (cur === '_quyood' ? ' on' : '') + '" data-b="_quyood">⛔ قيود الاختبار</button>';
+
+    var html = cur === '_quyood' ? quyoodHtml() : (cur === '_namadhij' ? namadhijHtml() : babHtml(G.byId(cur)));
+    html += '<section class="card"><div class="src">📎 ' + esc(G.SOURCE.body) + ' — ' + esc(G.SOURCE.jiha) +
+      ' (' + esc(G.SOURCE.pages) + ')</div></section>';
+    document.getElementById('body').innerHTML = html;
+    document.querySelectorAll('.tab').forEach(function (b) {
+      b.addEventListener('click', function () {
+        cur = b.getAttribute('data-b');
+        try { history.replaceState(null, '', '#' + cur); } catch (e) {}
+        render();
+        window.scrollTo(0, 0);
+      });
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

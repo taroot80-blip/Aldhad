@@ -1,0 +1,43 @@
+# تهيئة نشر دار الصاد (المنصّة المدرسيّة) على Render — موقعٌ ثابت
+#
+#   alsad ← https://alsad.onrender.com المنصّةُ المدرسيّة (alsad.html)
+#           ⚠️ الخدمةُ أُعيدت تسميتُها من `madrasa` إلى `alsad` يدويًّا في
+#           لوحةِ Render (٢٠٢٦-٠٩-٢٠) — Render لا يُغيِّر رابطَ الخدمةِ
+#           بتعديل اسمِها لاحقًا، فحُذفت الخدمةُ القديمةُ وأُنشئت جديدةٌ
+#           بهذا الاسم من أوّلِ يوم. والرابطُ مثبَّتٌ في `ALLOWED_ORIGINS`
+#           بـ`alsad/worker/worker.js` وبـ`tools/feedback-worker/worker.js`
+#           — وكلاهما وركرُ Cloudflare منفصل، يحتاج إعادةَ نشرٍ يدويّة
+#           هناك بعد أيِّ تعديلٍ في مصدره، فدفعُ هذا المستودَع لا ينشرهما.
+#
+# ⛑ انفصلت «دار الصادق» الحوزويّة عن هذا المستودَع إلى مستودَع
+# `alsadeq` المستقلّ (٢٠٢٦-٠٩-٢٠) — فلا خدمةَ `frsan` بعد اليوم، ولا
+# `index.html` ولا `qal3a.html` في هذا الجذر. هذا المستودَعُ بيتُ
+# «دار الصاد» وحدَها الآن.
+#
+# ⛔ و`‎/docs/moe/‎` محجوبٌ: فيه وثائقُ وزارة التربية الرسميّة (خطّةُ
+# المنهج ودليلُ المعلم) محفوظةً أصولًا لا تضيع — والمستودَعُ خاصٌّ،
+# لكنّ الجذرَ منشورٌ، فلولا الحجبُ لكانت قابلةً للتنزيل من الموقع العامّ.
+#
+# ⛔ و`‎/knowledge/‎` محجوبٌ بالحكمِ نفسِه: فيه سجلُّ مكتبةِ الوزارةِ
+# الملتزَم (`catalog.json` وأخواتُه) الذي تستردُّ به الحاويةُ الجديدةُ
+# المكتبةَ بـ`moe restore`.
+# ⛔ و`‎/mudhakkirat/‎` محجوبٌ بالحكمِ نفسِه: فيه مذكّرتا التوجيه.
+services:
+  - type: web
+    name: alsad
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /docs/moe/*
+        destination: /alsad.html
+      - type: rewrite
+        source: /knowledge/*
+        destination: /alsad.html
+      - type: rewrite
+        source: /mudhakkirat/*
+        destination: /alsad.html
+      - type: rewrite
+        source: /
+        destination: /alsad.html
