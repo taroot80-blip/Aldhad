@@ -1,0 +1,53 @@
+/* «دار الضاد» — غلافُ أندرويد: WebView يعرض المنصّةَ نفسَها من داخلِ التطبيق (بلا شبكة).
+   الموقعُ لا يُنسَخ إلى هذا المجلّد: مهمّةُ syncSite تأخذه من جذرِ المستودَع عند البناء،
+   فالتطبيقُ يطابق المنصّةَ في كلِّ بناء. */
+plugins { id 'com.android.application' }
+
+def siteRoot = rootProject.projectDir.parentFile
+def genAssets = layout.buildDirectory.dir('gen-assets')
+def genRes = layout.buildDirectory.dir('gen-res')
+
+android {
+    namespace 'com.almaateeq.aldhad'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.almaateeq.aldhad'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    buildTypes {
+        debug { minifyEnabled false }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets {
+        main {
+            assets.srcDirs += genAssets
+            res.srcDirs += genRes
+        }
+    }
+    /* الصورُ مضغوطةٌ أصلًا: لا يُعاد ضغطُها فيبطؤ الفتح */
+    androidResources { noCompress += ['jpg', 'webp', 'png', 'woff2'] }
+}
+
+tasks.register('syncSite', Sync) {
+    from(siteRoot) {
+        include '*.html', 'manifest-alsad.json'
+        include 'alsad/**', 'assets/**', 'banks/**', 'data/**'
+        exclude 'alsad/worker/**', '**/*.md', '**/.DS_Store'
+    }
+    into genAssets.map { it.dir('www') }
+}
+tasks.register('syncIcon', Copy) {
+    from(new File(siteRoot, 'assets/icons/alsad-192.png')) { rename { 'ic_launcher.png' } }
+    into genRes.map { it.dir('mipmap-xxxhdpi') }
+}
+tasks.named('preBuild') { dependsOn 'syncSite', 'syncIcon' }
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
