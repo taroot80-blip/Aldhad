@@ -1,5 +1,5 @@
 /* ============================================================
-   أدواتُ المعلم — منصّةُ الصاد (في دارِ الصاد)
+   أدواتُ المعلم — منصّةُ الضاد (في دارِ الضاد)
    ============================================================
    كانت في ركنٍ مستقلٍّ (mu3allim.html) **فدُمجت في القلعة** (قرارُ
    المالك ٢٠٢٦-٠٩-٠٥) تحت سويتش «معلّم»، مرتَّبةً على مسار الحصّة:
@@ -5158,7 +5158,7 @@
     if (rootPanel) panel = rootPanel;
     var g = gradeByNum(state.grade), sem = semById(state.sem);
     panel.innerHTML =
-      /* 🧭 **والعنوانُ مرّةً واحدة** (نظامُ الصاد ٢٠٢٦-٠٩-١٦): الصفُّ والفصلُ
+      /* 🧭 **والعنوانُ مرّةً واحدة** (نظامُ الضاد ٢٠٢٦-٠٩-١٦): الصفُّ والفصلُ
          في سطرِ المسارِ فوقَه — فلا يُكرَّران ههنا ولا في رأسِ البطاقة. */
       '<h2>📓 دفتر التحضير</h2>' +
       '<div id="prep-sec"></div>';
@@ -6316,7 +6316,7 @@
     body += '<p class="meta">⚑ ' +
       (moeN ? AR(moeN) + ' من الأسئلة الموضوعيّة معزوَّةٌ إلى <b>مكتبةِ الوزارةِ الإلكترونيّة</b>' : '') +
       (moeN && oursN ? '، و' : '') +
-      (oursN ? AR(oursN) + ' <b>من إعدادِ دارِ الصاد</b> (تُستبدَل بوزاريٍّ عند توفُّره)' : '') +
+      (oursN ? AR(oursN) + ' <b>من إعدادِ دارِ الضاد</b> (تُستبدَل بوزاريٍّ عند توفُّره)' : '') +
       (hasEssay ? '. والقسمُ المقاليُّ من <b>تدريبات الكتاب المقرَّر</b>' : '') + '.</p>';
     body += '<h3>' + (hasEssay ? 'القسمُ الأوّل: أسئلةٌ موضوعيّة' : (state.qmode === 'mcq' ? 'اخترِ الإجابةَ الصحيحة:' : 'أجبْ عمّا يأتي:')) + '</h3>';
     p.items.forEach(function (it, i) {
@@ -7252,7 +7252,7 @@
         });
       });
       /* وسطرُ الختامِ في المحلولةِ وحدَها — فسطرُ «انتهت الأسئلة» كان يدفع الورقةَ إلى ثالثة */
-      if (solved) b += '<p class="meta" style="text-align:center">✓ الخيارُ الصحيح · 🤖 أجوبةُ المقاليِّ صياغةُ دارِ الصاد — يراجعها المعلّم. والأسئلةُ من دفترِ الطالبِ وكتابِه وبنوكِ الوزارة' +
+      if (solved) b += '<p class="meta" style="text-align:center">✓ الخيارُ الصحيح · 🤖 أجوبةُ المقاليِّ صياغةُ دارِ الضاد — يراجعها المعلّم. والأسئلةُ من دفترِ الطالبِ وكتابِه وبنوكِ الوزارة' +
         (anyOurs ? '، وما وُسِم ✎ صياغتُنا' : '') + '.</p>';
       return b;
     }
@@ -7317,7 +7317,7 @@
       r('النحوُ وظيفيٌّ والبلاغةُ على الأمثلة؛ والمقاليُّ لا يبدأ بـ«هل/متى/أين/مَن/كم»؛ ولا «جميع ما سبق»', 'دليلُ التقييم — البابان ٥ و٦',
         AR(func) + ' من ' + AR(funcN) + ' موضوعيّةٍ بمثال · ' + (badOpen ? AR(badOpen) + ' افتتاحٌ مخالف' : 'لا افتتاحَ مخالف') + ' · ' + (allAbove ? AR(allAbove) + ' «جميع ما سبق»' : 'لا «جميع ما سبق»'), func === funcN && !badOpen && !allAbove ? OK : WARN),
       r('الأسئلةُ من دفترِ الطالبِ وكتابِه أوّلًا', 'أمرُ المالك ٢٠٢٦-١٠-٠٧', 'المقاليّ: دفترُ الطالب ' + AR(nbN) + ' · كتابُ الطالب ' + AR(bookN) + ' — الموضوعيّ: بنوكُ الوزارة ' + AR(moeN) + ' من ' + AR(allMcq.length), aiN ? TODO : OK),
-      r('الأسئلةُ كلُّها من الدفترِ والكتابِ وبنوكِ الوزارة — لا تأليفَ بالذكاء', 'أمرُ المالك ٢٠٢٦-١٠-٠٧', (p.short.length ? 'نقص: ' + p.short.join(' · ') : 'لا نقص') + ' · وأجوبةُ المقاليِّ صياغةُ دارِ الصاد (§٣-٦-د) موسومةٌ في النموذج', p.short.length || aiN ? WARN : OK),
+      r('الأسئلةُ كلُّها من الدفترِ والكتابِ وبنوكِ الوزارة — لا تأليفَ بالذكاء', 'أمرُ المالك ٢٠٢٦-١٠-٠٧', (p.short.length ? 'نقص: ' + p.short.join(' · ') : 'لا نقص') + ' · وأجوبةُ المقاليِّ صياغةُ دارِ الضاد (§٣-٦-د) موسومةٌ في النموذج', p.short.length || aiN ? WARN : OK),
       r('الثروةُ من كلماتِ معجمِ الدرس، بسياقِها', 'دليلُ التقييم — الباب الخامس', 'لا تقيسه المنصّة — يُراجَع على معجمِ الدرس', TODO)
     ]);
     /* ورقةُ المعلّمِ لا الطالب: عنوانٌ في سطرٍ بدلَ الترويسة — فيتّسع الجدولان لصفحةٍ واحدة */
@@ -10272,7 +10272,7 @@
      الصاد» ولا يُمَسُّ الملفُّ المولَّد (§٣ الثابت ١). */
   function solBy() {
     var by = (SOL && SOL.BY) || '';
-    return /فرسان/.test(by) || !by ? 'دار الصاد' : by;
+    return /فرسان/.test(by) || !by ? 'دار الضاد' : by;
   }
   function solCardHtml(g, done) {
     if (!SOL) return '';
@@ -11057,13 +11057,13 @@
          الشبكة** (`assets/deck-fonts.css`) — فشاشةُ الفصلِ قد تكون بلا
          إنترنت، والعرضُ يُنزَّل ملفًّا مستقلًّا. و`Cairo` يبقى احتياطًا
          ولحروفِ اللاتينيّةِ والأرقام. */
-      /* 🪔 **مكتبةُ القنديل** (هويّةُ دارِ الصاد ٢٠٢٦-٠٩-١٦): Markazi Text للواجهةِ والسؤال،
+      /* 🪔 **مكتبةُ القنديل** (هويّةُ دارِ الضاد ٢٠٢٦-٠٩-١٦): Markazi Text للواجهةِ والسؤال،
          وReem Kufi للعنوانِ والغلاف، وAmiri للقرآنِ والشعر — محلّيّةٌ في `deck-fonts.css`. */
       ':root{--ui:"Markazi Text",Tajawal,Cairo,"Segoe UI",Tahoma,serif;--display:"Reem Kufi","Markazi Text",Tajawal,sans-serif;' +
         '--quran:Amiri,"Traditional Arabic","Sakkal Majalla",serif;' +
         /* 🎨 **والذهبيُّ ثابتٌ فوق لونِ المجال** (قرارُ المالك ٢٠٢٦-٠٩-١٦:
            «لون لكل مجال») — فالهويّةُ واحدةٌ والمجالُ يُعرَف من لونِه. */
-        /* 🎨 **وذهبُ العرضِ ذهبُ اللوحِ نفسُه** (نظامُ الصاد ٢٠٢٦-٠٩-١٦): كان
+        /* 🎨 **وذهبُ العرضِ ذهبُ اللوحِ نفسُه** (نظامُ الضاد ٢٠٢٦-٠٩-١٦): كان
            `#B08432` (٣٫٢:١ على الكريميّ) فيبهت على جهازِ العرض — فصار سلّمًا
            واحدًا: `--gold` للشرائطِ والزخرف، و`--gold-ink` (٦٫٥:١) لكلِّ نصٍّ ذهبيّ. */
         /* 🪔 **وذهبُ العرضِ صارَ نحاسًا مطفأً وأرضُه ورقًا** (مكتبةُ القنديل ٢٠٢٦-٠٩-١٦):
@@ -11084,7 +11084,7 @@
         'background:radial-gradient(ellipse 80% 60% at 88% -4%,color-mix(in srgb,var(--a) 14%,transparent),transparent 62%),' +
         'radial-gradient(ellipse 70% 55% at 6% 104%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 62%),' +
         'linear-gradient(165deg,var(--card) 0%,var(--cream) 100%)}' +
-      /* 🎞️ **«انزلاق»: الشريحةُ التاليةُ تدخل من اليسار** (نظامُ الصاد ٢٠٢٦-٠٩-١٦) —
+      /* 🎞️ **«انزلاق»: الشريحةُ التاليةُ تدخل من اليسار** (نظامُ الضاد ٢٠٢٦-٠٩-١٦) —
          اتّجاهُ عينِ القارئِ العربيّ، والسابقةُ من اليمين (`.deck.back`). وكانت
          تصعد من الأسفلِ لكلِّ اتّجاهٍ فلا يُحَسُّ التقدّم. و`in` باقيةٌ لصندوقِ الجواب. */
       '.slide.on{display:flex;animation:slin .28s cubic-bezier(.2,.8,.2,1)}.deck.back .slide.on{animation-name:slback}' +
@@ -15175,7 +15175,7 @@
     if (!cd) slides.push('<section class="slide cover" data-ph="tamhid"' + noteAttr(coverNote) + '>' +
       '<div class="cover-sheet">' +
       (artKey ? '<img class="cv-art" src="' + esc(base0 + 'alsad/brand/cover-' + artKey + '.webp') + '" alt="" decoding="async" onerror="this.remove()">' : '') +
-      '<div class="dad">ص</div>' +
+      '<div class="dad">ض</div>' +
       '<h1>' + esc(head1) + '</h1>' +
       (head2 ? '<div class="sub">' + esc(head2) + '</div>' : '') +
       '<div class="chips">' + chips.map(function (c) { return '<span class="chip">' + c + '</span>'; }).join('') + '</div>' +
@@ -16167,7 +16167,7 @@
         var pptx = new PptxGenJS();
         pptx.layout = 'LAYOUT_WIDE';
         pptx.rtlMode = true;
-        pptx.author = 'دارُ الصاد';
+        pptx.author = 'دارُ الضاد';
         pptx.title = title;
         var dp = new DOMParser();
         var doc = dp.parseFromString(html, 'text/html');
@@ -18364,7 +18364,7 @@
           var blob = new Blob([JSON.stringify(o)], { type: 'application/json' });
           var a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
-          a.download = 'نسخة-منصة-الصاد-' + (o.at || '').slice(0, 10) + '.json';
+          a.download = 'نسخة-منصة-الضاد-' + (o.at || '').slice(0, 10) + '.json';
           document.body.appendChild(a); a.click();
           setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
           msg.textContent = '✅ نُزِّلت — ' + TAM((o.users || []).length, 'حساب', 'حسابات', 'حسابًا') + '.';

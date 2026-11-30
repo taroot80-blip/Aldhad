@@ -118,7 +118,7 @@ function draw(grain) {
   c.font = '700 ' + fs0 + "px 'Reem Kufi', serif";
   c.textAlign = 'center'; c.textBaseline = 'middle';
   c.direction = 'rtl';
-  c.fillText('ص', S / 2, FRAME ? at(226) + fs0 / 2 - u(102) : at(150) + fs0 / 2);
+  c.fillText('ض', S / 2, FRAME ? at(226) + fs0 / 2 - u(102) : at(150) + fs0 / 2);
   c.restore();
 
   document.getElementById('png').textContent = cv.toDataURL('image/png').split(',')[1];

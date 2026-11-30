@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================
-   gemini — أدواتُ الذكاءِ الاصطناعيِّ لمنصّةِ دار الصاد
+   gemini — أدواتُ الذكاءِ الاصطناعيِّ لمنصّةِ دار الضاد
    ============================================================
    شغّلْه:  node tools/gemini/gemini.js <أمر>
 
@@ -132,7 +132,7 @@ async function main() {
     case 'answer': return cmdAnswer(args);
     case 'answer-batch': return cmdAnswerBatch(args);
     default:
-      console.log('أدواتُ Gemini AI لمنصّةِ دار الصاد');
+      console.log('أدواتُ Gemini AI لمنصّةِ دار الضاد');
       console.log('');
       console.log('الأوامر:');
       console.log('  doctor                        فحصُ المفتاح');

@@ -114,7 +114,7 @@ async function main() {
             'font-size:.78rem;font-weight:800;opacity:.75;text-align:center';
           d.textContent = foot;
           e.appendChild(d);
-        }, '📑 دار الصاد · الصف ' + AR(pg.g) + ' · ' + pg.label.replace(/^\S+\s/, '').replace(/\s*\(.*\)$/, ''));
+        }, '📑 دار الضاد · الصف ' + AR(pg.g) + ' · ' + pg.label.replace(/^\S+\s/, '').replace(/\s*\(.*\)$/, ''));
         const box = await vis[c.i].boundingBox();
         await vis[c.i].screenshot({ path: path.join(OUT_DIR, name), type: 'jpeg', quality: QUALITY });
         rec.w = Math.round(box.width); rec.h = Math.round(box.height);

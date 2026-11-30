@@ -16,4 +16,4 @@
    «📩 الملاحظات» — ويصلُه إشعارُها. ولا مفتاحَ ولا نشرَ بيدٍ ولا
    وركرَ ثانٍ. (وإن تعذّر الإرسالُ رجع الزرُّ إلى `mailto:` من نفسِه.)
    ============================================================ */
-window.FRSAN_FEEDBACK_ENDPOINT = 'https://wandering-frost-3fd1.7aidaraa.workers.dev/feedback';
+window.FRSAN_FEEDBACK_ENDPOINT = '';   /* «الضاد»: فارغٌ حتى يُنشَر وركرُها الخاصّ */

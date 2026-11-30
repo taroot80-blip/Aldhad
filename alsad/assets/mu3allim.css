@@ -31,7 +31,7 @@
   margin-bottom:.6rem; padding:.7rem .9rem; flex-wrap:wrap; gap:.5rem; align-items:center; }
 .wk-row:hover { border-color:var(--c-border-strong); box-shadow:var(--e-1); }
 .wk-row.holiday { background:repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(0,0,0,.03) 8px, rgba(0,0,0,.03) 16px); }
-/* ‹ سهمُ «افتحْ صفحتَه» — سهمُ الطيِّ نفسُه مُدارًا إلى اتّجاهِ التقدّم (اليسار) — نظامُ الصاد */
+/* ‹ سهمُ «افتحْ صفحتَه» — سهمُ الطيِّ نفسُه مُدارًا إلى اتّجاهِ التقدّم (اليسار) — نظامُ الضاد */
 .wk-row::after { content:''; width:1rem; height:1rem; flex:none; margin-inline-start:auto; background:var(--c-ink-3);
   -webkit-mask:var(--chev) center/contain no-repeat; mask:var(--chev) center/contain no-repeat; transform:rotate(90deg); }
 .wk-t { font-weight:700; font-size:var(--fs-ui); }
@@ -96,7 +96,7 @@
 .lessons li { display:flex; justify-content:space-between; gap:.6rem; align-items:center; padding:.35rem 0; border-top:1px solid var(--line-soft,var(--line)); font-size:var(--fs-ui); font-weight:500; }
 .lessons li:first-child { border-top:none; }
 .paper { background:#fff; color:#111; border:1px solid var(--line); border-radius:.6rem; padding:1rem 1.2rem; overflow-x:auto; font-family:var(--f-quran); font-size:var(--fs-body); line-height:1.9; }
-/* ✒️ **ومعاينةُ الورقةِ بـAmiri المحلّيّ** (نظامُ الصاد ٢٠٢٦-٠٩-١٦): كانت بخطَّي
+/* ✒️ **ومعاينةُ الورقةِ بـAmiri المحلّيّ** (نظامُ الضاد ٢٠٢٦-٠٩-١٦): كانت بخطَّي
    ويندوز وحدَه فتظهر بـArial على آيباد وأندرويد وكروم بوك. ⚖️ **والملفُّ المنزَّلُ
    لوورد يبقى بخطَّيه** (`PAPER_CSS`) — فوورد يقرأ خطوطَ الجهازِ لا خطوطَ المنصّة. */
 .paper .hdr { width:100%; border-collapse:collapse; margin-bottom:.8rem; font-size:var(--fs-caption); }
@@ -198,7 +198,7 @@
 /* ➕📊 **رمزٌ في زاويةِ الرأسِ اليسرى** (أمرُ المالك ٢٠٢٦-٠٩-١٦): في سطرِ
    العنوانِ نفسِه، مدفوعٌ إلى نهايةِ السطر — وهي اليسرى في الاتّجاهِ العربيّ. */
 .card-t .sum-corner, summary.card-t .sum-corner{float:left; float:inline-end; margin-inline-start:.5rem; margin-top:-.15rem}
-/* 📱 **ولا يخرج الزرُّ عن بطاقتِه** (نظامُ الصاد ٢٠٢٦-٠٩-١٦): على الهاتفِ كان
+/* 📱 **ولا يخرج الزرُّ عن بطاقتِه** (نظامُ الضاد ٢٠٢٦-٠٩-١٦): على الهاتفِ كان
    العنوانُ يلتفُّ فيسقط الزرُّ الطافي تحتَه خارجَ الحافّة — فالعنوانُ يحتويه،
    و`float:left` يسبق `inline-end` لتلفازٍ لا يعرفها (وهي اليسارُ في العربيّة). */
 div.card-t::after{content:''; display:block; clear:both}

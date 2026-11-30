@@ -108,7 +108,7 @@
     if (!d || !d.body) { say('⛔ لم تُفتَحِ اللوحةُ في الإطار'); say('DONE'); return; }
     var skin = d.documentElement.getAttribute('data-skin');
     say((skin === 'madrasa' ? '✅' : '⛔') + ' اللوحةُ على جلدِ القنديل (data-skin=' + skin + ')');
-    say((/دار الصاد/.test(d.title) ? '✅' : '⛔') + ' وعنوانُها عنوانُ الدار: «' + d.title + '»');
+    say((/دار الضاد/.test(d.title) ? '✅' : '⛔') + ' وعنوانُها عنوانُ الدار: «' + d.title + '»');
     var sheets = [].map.call(d.querySelectorAll('link[rel="stylesheet"]'), function (l) { return l.getAttribute('href'); });
     say((sheets.some(function (h) { return /alsad-theme\.css/.test(h); }) && sheets.some(function (h) { return /deck-fonts\.css/.test(h); }) ? '✅' : '⛔') +
         ' وتحمل جلدَ المنصّةِ وخطوطَها');

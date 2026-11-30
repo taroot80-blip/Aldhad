@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>فحصُ الجهاز — دارُ الصاد</title>
+<title>فحصُ الجهاز — دارُ الضاد</title>
 <!-- ============================================================
      🩺 صفحةُ فحصِ الجهاز (٢٠٢٦-٠٩-١٢)
      ============================================================
@@ -148,8 +148,8 @@ function run() {
     b.appendChild(document.createTextNode(v)); td.appendChild(b);
   }
 
-  if (typeof fetch === 'function') {
-    var ep = 'https://wandering-frost-3fd1.7aidaraa.workers.dev';
+  if (typeof fetch === 'function' && window.FRSAN_MADRASA_ENDPOINT) {
+    var ep = window.FRSAN_MADRASA_ENDPOINT;
     fetch(ep + '/me', { method: 'GET' }).then(function (r) {
       /* أيُّ ردٍّ — ولو ٤٠١ — دليلُ أنّ الطريقَ سالكةٌ وCORS مأذون */
       setRow(netRows[1], 'وصلَ (ردَّ برمز ' + r.status + ') ✔', 'ok');

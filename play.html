@@ -30,7 +30,7 @@
             var s = JSON.parse(sessionStorage.getItem('frsan-selection') || 'null');
             if (!s || s.source !== 'madrasa') return;
             document.documentElement.setAttribute('data-skin', 'madrasa');
-            document.title = 'تحدّي س&ج — دار الصاد';
+            document.title = 'تحدّي س&ج — دار الضاد';
             ['assets/deck-fonts.css', 'alsad/assets/alsad-theme.css'].forEach(function (h) {
                 var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l);
             });

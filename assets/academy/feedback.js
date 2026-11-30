@@ -17,7 +17,7 @@
    وإرسال فقط.
    ============================================================ */
 (function () {
-  var OWNER_EMAIL = '7aidaraa@gmail.com'; // بريد المالك الفعلي — تصل إليه الملاحظات مباشرة
+  var OWNER_EMAIL = 'taroot80@gmail.com'; // بريد المالك الفعلي — تصل إليه الملاحظات مباشرة
 
   function esc(s) {
     return String(s == null ? '' : s)

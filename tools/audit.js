@@ -25,7 +25,7 @@ const layers = val('--layer', '01234');
 const grade = val('--grade', '10,11,12');
 fs.mkdirSync(OUT, { recursive: true });
 
-const md = ['# 🧪 تقريرُ الفحصِ الشامل — منصّةُ الصاد', '',
+const md = ['# 🧪 تقريرُ الفحصِ الشامل — منصّةُ الضاد', '',
   'التاريخ: ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + '  ·  الطبقات: ' + layers, ''];
 const sum = [];
 function run(label, cmd, args) {

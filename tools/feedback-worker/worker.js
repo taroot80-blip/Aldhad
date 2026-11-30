@@ -18,7 +18,7 @@ const GITHUB_BRANCH = 'main';
 const FEEDBACK_PATH = 'content/feedback.csv';
 const CSV_HEADER = 'التاريخ,الصفحة,معرف السؤال,نص السؤال,الملاحظة\n';
 
-// أصلُ دار الصاد وحدَه (٢٠٢٦-٠٩-٢٠: انفصلت دار الصادق إلى مستودَعِها
+// أصلُ دار الضاد وحدَه (٢٠٢٦-٠٩-٢٠: انفصلت دار الصادق إلى مستودَعِها
 // ووركرِها الخاصّ). عدِّلها إن تبدّل رابطٌ أو أُضيف نطاقٌ خاصّ.
 const ALLOWED_ORIGINS = ['https://alsad.onrender.com'];
 const ALLOWED_ORIGIN = ALLOWED_ORIGINS[0];

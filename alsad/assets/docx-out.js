@@ -513,7 +513,7 @@
     /* ⛔ لا فقرةَ فارغةً في آخرِ الملفِّ تصنع صفحةً بيضاء */
     while (ctx.out.length && /^<w:p><w:pPr>[^]*<\/w:pPr><\/w:p>$/.test(ctx.out[ctx.out.length - 1]) && !/pageBreakBefore/.test(ctx.out[ctx.out.length - 1])) ctx.out.pop();
     var body = ctx.out.join('');
-    var foot = String(title || '').split(' — ')[0] || 'دار الصاد';
+    var foot = String(title || '').split(' — ')[0] || 'دار الضاد';
     var secs = ctx.secs.map(function (sc) { return sc.foot || foot; }), pgs = ctx.secs.map(function (sc) { return sc.pages; });
     var now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
     var files = [
@@ -533,7 +533,7 @@
       { name: 'docProps/core.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
         '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" ' +
         'xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
-        '<dc:title>' + x(title || '') + '</dc:title><dc:creator>دار الصاد</dc:creator><dc:language>ar-KW</dc:language>' +
+        '<dc:title>' + x(title || '') + '</dc:title><dc:creator>دار الضاد</dc:creator><dc:language>ar-KW</dc:language>' +
         '<dcterms:created xsi:type="dcterms:W3CDTF">' + now + '</dcterms:created></cp:coreProperties>' },
       { name: 'word/_rels/document.xml.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
         '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
