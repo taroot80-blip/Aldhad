@@ -149,7 +149,7 @@
       'background:radial-gradient(ellipse,rgba(231,179,102,.34),rgba(231,179,102,0) 66%);opacity:0;' +
       'animation:mi-bloom 2.6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:.35s}' +
     '@keyframes mi-bloom{40%{opacity:1;transform:scale(1)}to{opacity:.7;transform:scale(1.12)}}' +
-    '.mi-name .n{position:relative;font-family:"Reem Kufi","Markazi Text",serif;font-weight:700;' +
+    '.mi-name .n{position:relative;font-family:Amiri,"Markazi Text",serif;font-weight:700;' +
       'font-size:clamp(2.4rem,9vw,4.2rem);line-height:1.15;color:#F4EAD6;opacity:0;' +
       'animation:mi-stamp 1.6s cubic-bezier(.22,1.3,.36,1) forwards;animation-delay:.55s;' +
       'text-shadow:0 0 2.6rem rgba(231,179,102,.42),0 .15rem .5rem rgba(10,6,3,.8)}' +
@@ -261,7 +261,7 @@
       'background:radial-gradient(circle,rgba(231,179,102,.5),rgba(231,179,102,0) 62%);' +
       'animation:mi-flash 2.4s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:1.7s}' +
     '@keyframes mi-flash{35%{opacity:1;transform:scale(1.05)}to{opacity:.45;transform:scale(1)}}' +
-    '.mi-core{position:relative;z-index:2;font-family:"Reem Kufi","Markazi Text",serif;font-weight:700;' +
+    '.mi-core{position:relative;z-index:2;font-family:Amiri,"Markazi Text",serif;font-weight:700;' +
       'font-size:clamp(3.4rem,13vw,5.4rem);line-height:1;color:#8C2F1E;' +
       'background:linear-gradient(170deg,#F8F1E1,#E9DAB9);padding:.1em .3em .18em;border-radius:4px;' +
       'box-shadow:inset 0 0 0 2px #8A6A4A,inset 0 0 0 6px #F1E6CF,inset 0 0 0 7px #CDB58C,0 .9rem 2.4rem rgba(0,0,0,.66);' +
@@ -271,7 +271,7 @@
       'animation:mi-pull 2.3s cubic-bezier(.45,0,.2,1) forwards;animation-delay:var(--dl)}' +
     '@keyframes mi-pull{0%{opacity:0;transform:translate(0,0) scale(1)}12%{opacity:.95}' +
       '100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.45)}}' +
-    '.mi-title{font-family:"Reem Kufi","Markazi Text",serif;font-weight:700;font-size:clamp(1.6rem,6vw,2.4rem);' +
+    '.mi-title{font-family:Amiri,"Markazi Text",serif;font-weight:700;font-size:clamp(1.6rem,6vw,2.4rem);' +
       'color:#F4EAD6;margin-top:.5rem;opacity:0;text-shadow:0 0 1.8rem rgba(231,179,102,.4);' +
       'animation:mi-rise 1.3s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:2.7s}' +
 

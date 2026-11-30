@@ -62,7 +62,7 @@
          وخطّا Amiri وTajawal، وورقةُ النقل. */
       ['✒️ خطُّ القرآنِ Amiri',  function (h) { return /--quran:Amiri/.test(h); }],
       /* 🪔 ثمّ Markazi Text للواجهةِ وReem Kufi للعناوين (مكتبةُ القنديل ٢٠٢٦-٠٩-١٦) */
-      ['✒️ خطُّ الواجهةِ Markazi Text', function (h) { return /--ui:"Markazi Text"/.test(h) && /--display:"Reem Kufi"/.test(h); }],
+      ['✒️ خطُّ الواجهةِ Markazi Text', function (h) { return /--ui:"Markazi Text"/.test(h) && /--display:Amiri/.test(h); }],
       ['🏷️ شارةُ رقمِ السؤال',   function (h) { return /class="qnum"/.test(h); }],
       ['🏷️ وبابُه بجنبِها',      function (h) { return /class="kick"/.test(h); }],
       ['📶 خيطُ التقدّم',        function (h) { return /id="prg"/.test(h); }],

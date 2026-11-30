@@ -8,7 +8,7 @@
    بالهويّةِ الجديدة»): كان صادًا بيضاءَ مائلةً ببرقٍ على تدرُّجٍ أزرقَ كهربائيّ.
    فصارت **ورقةً مصفرّةً بإطارِ خطّين من الجوز، وفي قلبِها صادٌ كوفيّةٌ بحُمرةِ
    المخطوطات، وبقعةُ قنديلٍ أعلى اليمين** — لا برقَ ولا ذهبَ لامعَ ولا تدرّجَ نيون.
-   ⚖️ **والحرفُ Reem Kufi 700** — خطُّ عناوينِ الدارِ نفسُه (`assets/fonts/`).
+   ⚖️ **والحرفُ Amiri 700** — خطُّ عناوينِ «الضاد» (بدّله المالكُ عن الكوفيّ ٢٠٢٦-١١-٣٠) (`assets/fonts/`).
    🎨 **والإطارُ من Canva** (أمرُ المالك ٢٠٢٦-٠٩-٢٧: «استخدمْ كانفا لتطويرِ الهويّةِ البصريّة…
    مع المحافظةِ على نمطِ ولونِ الهويّةِ الحاليّة»): نجمةٌ ثمانيّةٌ بخطَّين من الجوزِ وزخرفةٍ
    ذهبيّةٍ وحُمرةِ مخطوطٍ في الأركان (`alsad/brand/emblem-frame.webp`) — تحلُّ محلَّ الإطارَين
@@ -34,7 +34,7 @@ const PORT = 8794;
 const TEMPLATE = `<!DOCTYPE html>
 <html dir="rtl"><head><meta charset="utf-8">
 <style>
-@font-face{font-family:'Reem Kufi';src:url('/assets/fonts/reem-kufi-arabic-700-normal.woff2') format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:'Amiri';src:url('/assets/fonts/amiri-arabic-700-normal.woff2') format('woff2');font-weight:700;font-display:block}
 html,body{margin:0;padding:0;background:#fff}
 #png{word-break:break-all;font:10px monospace}
 </style></head><body>
@@ -115,7 +115,7 @@ function draw(grain) {
   /* ✒️ الصادُ الكوفيّةُ بحُمرةِ المخطوطات — بخطِّ عناوينِ الدارِ نفسِه، في جوفِ النجمة */
   const fs0 = FRAME ? u(212) : u(250);
   c.fillStyle = '#8C2F1E';
-  c.font = '700 ' + fs0 + "px 'Reem Kufi', serif";
+  c.font = '700 ' + fs0 + "px 'Amiri', serif";
   c.textAlign = 'center'; c.textBaseline = 'middle';
   c.direction = 'rtl';
   c.fillText('ض', S / 2, FRAME ? at(226) + fs0 / 2 - u(102) : at(150) + fs0 / 2);
@@ -128,8 +128,11 @@ function draw(grain) {
 let FRAME = null;
 function go() {
   const img = new Image();
-  img.onload = () => document.fonts.ready.then(() => draw(img));
-  img.onerror = () => document.fonts.ready.then(() => draw(null));
+  /* ✒️ الخطُّ يُطلَب صراحةً: لا عنصرَ في الصفحةِ يستعمله، فانتظارُ fonts.ready وحدَه تنقضي قبل تحميلِه
+     ويُرسَم الحرفُ بخطِّ النظام (قِيسَ في «الضاد» ٢٠٢٦-١١-٣٠). */
+  const font = () => document.fonts.load("700 100px 'Amiri'", 'ض').catch(() => 0);
+  img.onload = () => font().then(() => draw(img));
+  img.onerror = () => font().then(() => draw(null));
   img.src = GRAIN;
 }
 const fr = new Image();

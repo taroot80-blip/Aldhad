@@ -4592,7 +4592,7 @@ ok(!/(weeksFor|total|rowsOf)\([^)]*'s1'\)/.test(read('alsad/assets/mu3allim.js')
   {
     const deck = mu6;
     /* ✒️ خطّانِ محلّيّانِ لا من الشبكة */
-    ok(/--quran:Amiri/.test(deck) && /--ui:"Markazi Text"/.test(deck) && /--display:"Reem Kufi"/.test(deck),
+    ok(/--quran:Amiri/.test(deck) && /--ui:"Markazi Text"/.test(deck) && /--display:Amiri/.test(deck),
        '⛔ خطّا العرضِ ليسا في متغيّراتِ النمط');
     ok(!/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(deck),
        '⛔ العرضُ يجلب خطًّا من الشبكة — وشاشةُ الفصلِ قد تكون بلا إنترنت');
@@ -6635,7 +6635,7 @@ ok(!/(weeksFor|total|rowsOf)\([^)]*'s1'\)/.test(read('alsad/assets/mu3allim.js')
   ok(/--c-border-strong:var\(--walnut-400\)/.test(th) && /--walnut-400:#8A6A4A/.test(th),
      '⛔ حدُّ الحقلِ ليس حافّةَ الجوز `#8A6A4A` (≥٣:١ على الورق)');
   /* ✒️ **ثمّ Markazi Text للواجهة وReem Kufi للعناوين** (مكتبةُ القنديل) — محلّيّان */
-  ok(/--f-ui:'Markazi Text'/.test(th) && /--f-display:'Reem Kufi'/.test(th) && /--f-note:'Aref Ruqaa'/.test(th),
+  ok(/--f-ui:'Markazi Text'/.test(th) && /--f-display:'Amiri'/.test(th) && /--f-note:'Aref Ruqaa'/.test(th),
      '⛔ خطوطُ «مكتبةِ القنديل» ليست خطوطَ الواجهة');
   ['reem-kufi-arabic-700-normal', 'markazi-text-arabic-400-normal', 'markazi-text-arabic-600-normal', 'aref-ruqaa-arabic-400-normal']
     .forEach((n) => ok(exists('assets/fonts/' + n + '.woff2') && sw.indexOf("'assets/fonts/" + n + ".woff2'") > -1 &&

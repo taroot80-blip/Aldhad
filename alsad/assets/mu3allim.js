@@ -11059,7 +11059,7 @@
          ولحروفِ اللاتينيّةِ والأرقام. */
       /* 🪔 **مكتبةُ القنديل** (هويّةُ دارِ الضاد ٢٠٢٦-٠٩-١٦): Markazi Text للواجهةِ والسؤال،
          وReem Kufi للعنوانِ والغلاف، وAmiri للقرآنِ والشعر — محلّيّةٌ في `deck-fonts.css`. */
-      ':root{--ui:"Markazi Text",Tajawal,Cairo,"Segoe UI",Tahoma,serif;--display:"Reem Kufi","Markazi Text",Tajawal,sans-serif;' +
+      ':root{--ui:"Markazi Text",Tajawal,Cairo,"Segoe UI",Tahoma,serif;--display:Amiri,"Markazi Text",Tajawal,sans-serif;' +
         '--quran:Amiri,"Traditional Arabic","Sakkal Majalla",serif;' +
         /* 🎨 **والذهبيُّ ثابتٌ فوق لونِ المجال** (قرارُ المالك ٢٠٢٦-٠٩-١٦:
            «لون لكل مجال») — فالهويّةُ واحدةٌ والمجالُ يُعرَف من لونِه. */
