@@ -29,4 +29,4 @@ keep_vars = true
 
 [[kv_namespaces]]
 binding = "FRSAN_MADRASA"
-id = "PUT_KV_NAMESPACE_ID_HERE"
+id = "aa8d519806774dc8b80fca8dd79d73e2"
