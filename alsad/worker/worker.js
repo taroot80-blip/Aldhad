@@ -92,9 +92,12 @@
 import { aiPrep, aiGen, aiConfig } from './ai.js';
 
 const ALLOWED_ORIGINS = [
-  'https://alsad.onrender.com',        // ← المنصّةُ المدرسيّةُ الفعليّة (٢٠٢٦-٠٩-٢٠)
+  'https://aldhad.almaateeq.com',           // ← منصّةُ «الضاد» على نطاقِ مالكِها (٢٠٢٦-١٢-٠١)
+  'https://aldhad.vercel.app',              // عنوانُ Vercel الأصليّ
+  'https://appassets.androidplatform.net',  // تطبيقُ أندرويد (WebView يخدم الملفّاتِ على هذا الأصل)
 ];
-const ORIGIN_PATTERN = /^https:\/\/[a-z0-9][a-z0-9-]*\.onrender\.com$/;
+/* معايناتُ Vercel لفروعِ المشروعِ نفسِه وحدَها — لا كلُّ موقعٍ على vercel.app */
+const ORIGIN_PATTERN = /^https:\/\/aldhad-[a-z0-9-]+-taroot67\.vercel\.app$/;
 const ORIGIN_FALLBACK = ALLOWED_ORIGINS[0];
 function originAllowed(o) {
   return ALLOWED_ORIGINS.indexOf(o) !== -1 || ORIGIN_PATTERN.test(o);

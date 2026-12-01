@@ -29,7 +29,7 @@ function fakeKV() {
   };
 }
 
-const ORIGIN = 'https://madrasa.onrender.com';
+const ORIGIN = 'https://aldhad.almaateeq.com';
 function makeCall(env) {
   return async function call(method, path, body, tok) {
     const h = { 'Origin': ORIGIN };
