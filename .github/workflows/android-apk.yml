@@ -1,0 +1,38 @@
+# 📱 بناءُ تطبيقِ أندرويد «دار الضاد» (APK) — يدويٌّ، أو عند تغيّرِ مجلّدِ android/ وحدَه.
+# 💰 لا جدولَ فيه (CLAUDE.md §٢)، ولا يعمل مع كلِّ دفعة: التشغيلةُ ≈٣–٥ دقائق.
+# الناتج: Aldhad.apk مُرفَقًا بالتشغيلة (Artifacts) — يقرأ المستودَعَ ولا يكتب فيه.
+name: بناءُ تطبيقِ أندرويد
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/android-apk']
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-apk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: بناء
+        run: gradle -p android assembleDebug --no-daemon --stacktrace
+      - name: تسمية
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Aldhad.apk && ls -la Aldhad.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aldhad-apk
+          path: Aldhad.apk
+          retention-days: 14
