@@ -1,0 +1,17 @@
+# ما يُنشَر هو المنصّةُ وحدَها: أدواتُ التطوير والوثائقُ والمصادرُ تبقى في المستودَع الخاصّ
+tools
+docs
+memory
+knowledge
+content
+mudhakkirat
+sheets_bank
+android
+graphify-out
+alsad/worker
+.claude
+.github
+*.md
+render.yaml
+package.json
+package-lock.json
