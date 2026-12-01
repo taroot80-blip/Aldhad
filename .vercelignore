@@ -15,3 +15,5 @@ alsad/worker
 render.yaml
 package.json
 package-lock.json
+wrangler.toml
+.wrangler
