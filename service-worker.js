@@ -211,7 +211,7 @@
    والفرقُ إعادةُ تنزيل ≈٢ م.ب عند تحديث التطبيق.) */
 self.window = self;
 try { importScripts('data/content-version.js'); } catch (e) { /* بلا بصمةٍ: يبقى رقمُ التطبيق وحدَه */ }
-const APP_VERSION = 'alsad-v959';
+const APP_VERSION = 'alsad-v960';
 const CONTENT_HASH = (self.FRSAN_CONTENT_VERSION && self.FRSAN_CONTENT_VERSION.hash) ? String(self.FRSAN_CONTENT_VERSION.hash) : '0';
 const CACHE_VERSION = APP_VERSION + '-c' + CONTENT_HASH;
 
