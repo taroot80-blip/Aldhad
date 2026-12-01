@@ -13,7 +13,7 @@
 # أمّا السرّانِ `TEACHER_CODE` و`ADMIN_KEY` فيبقيانِ في اللوحةِ ولا
 # يمسُّهما النشر.
 
-name = "wandering-frost-3fd1"
+name = "aldhad"
 main = "worker.js"
 compatibility_date = "2026-09-01"
 workers_dev = true
@@ -29,4 +29,4 @@ keep_vars = true
 
 [[kv_namespaces]]
 binding = "FRSAN_MADRASA"
-id = "f75de9875cbc4c549becf9f21858b5a2"
+id = "aa8d519806774dc8b80fca8dd79d73e2"

@@ -1,0 +1,12 @@
+# ☁️ وركرُ حساباتِ «الضاد» — يُنشَر من جذرِ المستودَع (Cloudflare Workers Builds، الجذر «/»).
+# الشيفرةُ في alsad/worker/؛ وهذا الملفُّ يدلّ wrangler عليها فلا يحتاج المالكُ تغييرَ إعدادِ البناء.
+# ⚠️ يُطابِق alsad/worker/wrangler.toml — من غيَّر أحدَهما غيَّر الآخر.
+name = "aldhad"
+main = "alsad/worker/worker.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+keep_vars = true
+
+[[kv_namespaces]]
+binding = "FRSAN_MADRASA"
+id = "aa8d519806774dc8b80fca8dd79d73e2"
