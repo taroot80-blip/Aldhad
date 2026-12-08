@@ -101,3 +101,9 @@ madrasa/graphify-out/
 # مفاتيحُ API — لا تُدفَع أبدًا
 .env
 .env.*
+
+# 📱 غلافُ أندرويد: نواتجُ البناء لا تُلتزَم
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
