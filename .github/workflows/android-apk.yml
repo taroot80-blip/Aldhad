@@ -1,6 +1,6 @@
 # 📱 بناءُ تطبيقِ أندرويد «دار الضاد» (APK) — يدويٌّ، أو عند تغيّرِ مجلّدِ android/ وحدَه.
 # 💰 لا جدولَ فيه (CLAUDE.md §٢)، ولا يعمل مع كلِّ دفعة: التشغيلةُ ≈٣–٥ دقائق.
-# الناتج: Aldhad.apk مُرفَقًا بالتشغيلة (Artifacts) — يقرأ المستودَعَ ولا يكتب فيه.
+# الناتج: Aldhad.apk مُرفَقًا بالتشغيلة (Artifacts)، ومنشورًا في الإصدار aldhad-latest.
 name: بناءُ تطبيقِ أندرويد
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ on:
       - 'android/**'
       - '.github/workflows/android-apk.yml'
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: android-apk
   cancel-in-progress: true
@@ -36,3 +36,9 @@ jobs:
           name: Aldhad-apk
           path: Aldhad.apk
           retention-days: 14
+      - name: نشر أحدث APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete aldhad-latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create aldhad-latest Aldhad.apk --target "$GITHUB_SHA" --title "الضاد — أحدث APK" --notes "نسخة أندرويد لمنصة «الضاد» للتثبيت المباشر." --latest=false
